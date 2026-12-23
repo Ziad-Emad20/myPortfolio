@@ -15,14 +15,14 @@ const HOME_CONFIG = {
   facebook: "https://www.facebook.com/ZiadEmad2004",
   instagram: "https://www.instagram.com/ziiademad_/",
 
-  // Partner result screenshots for the "See the results" popup: put files in /assets/home/results/
+  // Partner videos: views shown in the list + the screenshot in the "See the results" popup (/assets/home/results/)
   partners: [
-    { name: "stunning.so", views: "300K+", image: "" },
-    { name: "Z5 Code", views: "250K+", image: "" },
-    { name: "Whapi", views: "100K+", image: "" },
-    { name: "Rany AI", views: "70K+", image: "" },
-  ],
-};
+    { name: "stunning.so", views: "229K+", image: "/assets/home/results/stunning.webp" },
+    { name: "Z5 Code", views: "186K+", image: "/assets/home/results/z5-code.webp" },
+    { name: "Ryne AI", views: "69K+", image: "/assets/home/results/ryne-ai.webp" },
+    { name: "School PLUS+", views: "57K+", image: "/assets/home/results/school-plus.webp" },
+    { name: "Whapi", views: "38K+", image: "/assets/home/results/whapi.webp" },
+  ],};
 
 const HOME_LOGOS = {
   // Row 1: stores · Row 2: content partners. `logo` = white PNG/SVG, or text when there is no logo yet
@@ -41,7 +41,8 @@ const HOME_LOGOS = {
     { name: "stunning.so" },
     { name: "Whapi", logo: "/assets/home/logos/whapi.png" },
     { name: "Z5 Code" },
-    { name: "Rany AI" },
+    { name: "Ryne AI" },
+    { name: "School PLUS+" },
     { name: "AdProfit Tracker" },
     { name: "SAFI" },
     { name: "Route Academy", logo: "/assets/home/logos/route.png" },
@@ -339,6 +340,70 @@ function observeHomeMockups(root) {
 }
 
 // =========================
+// Mouse drag for carousels (touch already swipes natively)
+// =========================
+
+function enableDragScroll(el) {
+  if (!el || el.dataset.drag === "on") return;
+  el.dataset.drag = "on";
+
+  let startX = 0;
+  let startScroll = 0;
+  let moved = false;
+  let active = false;
+
+  const updateDraggable = () => el.classList.toggle("is-draggable", el.scrollWidth > el.clientWidth + 2);
+  updateDraggable();
+  window.addEventListener("resize", updateDraggable);
+  new MutationObserver(updateDraggable).observe(el, { childList: true });
+
+  el.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "mouse" || e.button !== 0 || !el.classList.contains("is-draggable")) return;
+    active = true;
+    moved = false;
+    startX = e.clientX;
+    startScroll = el.scrollLeft;
+  });
+
+  el.addEventListener("pointermove", (e) => {
+    if (!active) return;
+    const dx = e.clientX - startX;
+    if (!moved && Math.abs(dx) > 5) {
+      moved = true;
+      el.classList.add("is-dragging");
+      el.setPointerCapture(e.pointerId);
+    }
+    if (moved) el.scrollLeft = startScroll - dx;
+  });
+
+  const end = (e) => {
+    if (!active) return;
+    active = false;
+    if (moved) {
+      el.classList.remove("is-dragging");
+      if (el.hasPointerCapture?.(e.pointerId)) el.releasePointerCapture(e.pointerId);
+    }
+  };
+  el.addEventListener("pointerup", end);
+  el.addEventListener("pointercancel", end);
+
+  // a drag shouldn't open the card it started on
+  el.addEventListener(
+    "click",
+    (e) => {
+      if (moved) {
+        e.preventDefault();
+        e.stopPropagation();
+        moved = false;
+      }
+    },
+    true
+  );
+
+  el.addEventListener("dragstart", (e) => e.preventDefault());
+}
+
+// =========================
 // Results modal
 // =========================
 
@@ -382,6 +447,7 @@ function renderHomePage() {
 document.addEventListener("DOMContentLoaded", () => {
   renderHomePage();
   bindHomeModal();
+  document.querySelectorAll(".hm-rail, .hm-strip").forEach(enableDragScroll);
 
   document.querySelectorAll("#hmReviewTabs .hm-tab").forEach((btn) => {
     btn.addEventListener("click", () => setHomeReviewTab(btn.dataset.tab));
