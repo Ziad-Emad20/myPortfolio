@@ -1,0 +1,112 @@
+/* First-visit loading screen (see the snippet right after <body> on each page) */
+
+.ze-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    background:
+        radial-gradient(circle at 50% 46%, rgba(0, 81, 255, 0.22), transparent 55%),
+        linear-gradient(180deg, #000, #01013b);
+    will-change: transform;
+}
+
+.ze-loader__logo {
+    display: flex;
+    gap: 3px;
+    overflow: hidden;
+    padding: 4px 2px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 60px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    color: #fff;
+}
+
+.ze-loader__logo span {
+    display: inline-block;
+    transform: translateY(110%);
+    opacity: 0;
+    animation: zeChar 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.ze-loader__logo span:nth-child(2) { animation-delay: 0.07s; }
+.ze-loader__logo span:nth-child(3) { animation-delay: 0.14s; }
+.ze-loader__logo span:nth-child(4) { animation-delay: 0.21s; }
+
+.ze-loader__bar {
+    position: relative;
+    width: 180px;
+    height: 3px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.08);
+    opacity: 0;
+    animation: zeFadeIn 0.5s ease 0.25s forwards;
+}
+
+.ze-loader__bar i {
+    position: absolute;
+    inset: 0;
+    transform: scaleX(0);
+    transform-origin: left;
+    background: linear-gradient(90deg, #005fff, #4d8dff 60%, #4ade80);
+    box-shadow: 0 0 12px rgba(77, 141, 255, 0.8);
+    /* fills most of the way while the page loads; .is-done finishes it */
+    animation: zeBar 1.4s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards;
+}
+
+.ze-loader__tag {
+    font-family: Poppins, system-ui, sans-serif;
+    font-size: 13px;
+    color: rgba(224, 232, 255, 0.62);
+    white-space: nowrap;
+    opacity: 0;
+    animation: zeFadeIn 0.5s ease 0.4s forwards;
+}
+
+.ze-loader.is-done .ze-loader__bar i {
+    animation: none;
+    transform: scaleX(1);
+    transition: transform 0.25s ease;
+}
+
+.ze-loader.is-leaving {
+    transform: translateY(-100%);
+    transition: transform 0.75s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.ze-loader.is-leaving .ze-loader__logo,
+.ze-loader.is-leaving .ze-loader__bar,
+.ze-loader.is-leaving .ze-loader__tag {
+    opacity: 0;
+    transform: translateY(-24px);
+    transition: opacity 0.35s ease, transform 0.5s ease;
+}
+
+html.ze-loading {
+    overflow: hidden;
+}
+
+@keyframes zeChar {
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes zeFadeIn {
+    to { opacity: 1; }
+}
+
+@keyframes zeBar {
+    to { transform: scaleX(0.85); }
+}
+
+@media (max-width: 760px) {
+    .ze-loader__logo { font-size: 44px; }
+    .ze-loader__bar { width: 130px; }
+    .ze-loader__tag { font-size: 12px; }
+}
