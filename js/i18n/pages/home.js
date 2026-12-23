@@ -26,10 +26,10 @@
     trusted: { before: "Trusted by", strong: "75+ brands", after: "& partners" },
     services: {
       tag: "What I do",
-      title: "Developer & creator",
+      title: "What I Offer",
       store: { title: "Online Store Developer", text: "Shopify stores built to sell.", unit: "stores", cta: "See store work" },
-      web: { title: "Web Developer", text: "Fast websites & landing pages.", unit: "clients", cta: "Get a quote" },
-      content: { title: "Content Creator", text: "Tech content & app reviews.", unit: "followers", cta: "See my content" },
+      web: { title: "Web Developer", text: "Fast websites & landing pages.", unit: "clients", cta: "Get a quote", pill: "Landing page" },
+      content: { title: "Content Creator", text: "Tech content & app reviews.", unit: "followers", cta: "See my content", viewsLabel: "Partner reel views", viewsNote: "1M+ views for partners", reelTag: "EGP sales" },
     },
     results: {
       tag: "E-commerce results",
@@ -207,10 +207,10 @@
     trusted: { before: "بيثق فيا", strong: "+75 براند", after: "وشريك" },
     services: {
       tag: "بعمل إيه",
-      title: "مطوّر وصانع محتوى",
+      title: "خدماتي",
       store: { title: "مطوّر متاجر إلكترونية", text: "متاجر Shopify مبنية عشان تبيع.", unit: "متجر", cta: "شوف شغل المتاجر" },
-      web: { title: "مطوّر مواقع", text: "مواقع ولاندينج بيدجز سريعة.", unit: "عميل", cta: "اطلب عرض سعر" },
-      content: { title: "صانع محتوى", text: "محتوى تقني وريفيوهات تطبيقات.", unit: "متابع", cta: "شوف المحتوى" },
+      web: { title: "مطوّر مواقع", text: "مواقع ولاندينج بيدجز سريعة.", unit: "عميل", cta: "اطلب عرض سعر", pill: "لاندينج بيدج" },
+      content: { title: "صانع محتوى", text: "محتوى تقني وريفيوهات تطبيقات.", unit: "متابع", cta: "شوف المحتوى", viewsLabel: "مشاهدات ريل لشريك", viewsNote: "+1M مشاهدة للشركاء", reelTag: "جنيه مبيعات" },
     },
     results: {
       tag: "نتايج التجارة الإلكترونية",
