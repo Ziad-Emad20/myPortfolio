@@ -25,29 +25,39 @@ const HOME_CONFIG = {
   ],};
 
 const HOME_LOGOS = {
-  // Row 1: stores · Row 2: content partners. `logo` = white PNG/SVG, or text when there is no logo yet
+  // Row 1: stores · Row 2: content partners. `logo` = white PNG/SVG, or text when there is no logo yet.
+  // `square: true` = a near-square mark, shown a little taller so it reads at the same weight.
   stores: [
-    { name: "sis.sportswear", logo: "/assets/home/logos/sis.png" },
+    { name: "sis.sportswear", logo: "/assets/home/logos/sis.png", square: true },
     { name: "Bananaa", logo: "/assets/home/logos/bananaa.png" },
     { name: "Fur N Fit", logo: "/assets/home/logos/furnfit.png" },
     { name: "One&All", logo: "/assets/home/logos/oneandall.png" },
+    { name: "Legends", logo: "/assets/home/logos/legends.png", square: true },
     { name: "CHANCE", logo: "/assets/home/logos/chance.png" },
-    { name: "LAIL COLLECTIVE", logo: "/assets/home/logos/lail.png" },
-    { name: "NSG", logo: "/assets/home/logos/nsg.png" },
+    { name: "VELIS", logo: "/assets/home/logos/velis.png" },
+    { name: "NSG", logo: "/assets/home/logos/nsg.png", square: true },
     { name: "Ottomani", logo: "/assets/home/logos/ottomani.png" },
-    { name: "Scrubio", logo: "/assets/home/logos/scrubio.png" },
+    { name: "MGT Cotton", logo: "/assets/home/logos/mgt-cotton.png", square: true },
+    { name: "LAIL COLLECTIVE", logo: "/assets/home/logos/lail.png" },
+    { name: "Casa algodón", logo: "/assets/home/logos/casa-algodon.png" },
+    { name: "Scrubio", logo: "/assets/home/logos/scrubio.png", square: true },
+    { name: "GOALDEN", logo: "/assets/home/logos/goalden.png" },
+    { name: "Perfume brand", logo: "/assets/home/logos/perfume-emblem.png", square: true },
+    { name: "Chicago Roadside Assistance", logo: "/assets/home/logos/chicago-roadside.png" },
+    { name: "Vertex Store", logo: "/assets/home/logos/vertex.png" },
+    { name: "marvelmenswear", logo: "/assets/home/logos/marvel.png" },
   ],
   partners: [
     { name: "stunning.so" },
-    { name: "Whapi", logo: "/assets/home/logos/whapi.png" },
+    { name: "Whapi", logo: "/assets/home/logos/whapi.png", square: true },
     { name: "Z5 Code" },
+    { name: "BLACKBOX.AI", logo: "/assets/home/logos/blackbox.png" },
     { name: "Ryne AI" },
+    { name: "AdProfit Tracker", logo: "/assets/home/logos/adprofit.png" },
     { name: "School PLUS+" },
-    { name: "AdProfit Tracker" },
-    { name: "SAFI" },
-    { name: "Route Academy", logo: "/assets/home/logos/route.png" },
-    { name: "Vertex", logo: "/assets/home/logos/vertex.png" },
-    { name: "marvelmenswear", logo: "/assets/home/logos/marvel.png" },
+    { name: "Safi", logo: "/assets/home/logos/safi.png" },
+    { name: "Route AI", logo: "/assets/home/logos/route-ai.png" },
+    { name: "Digital Profit", logo: "/assets/home/logos/digital-profit.png" },
   ],
 };
 
@@ -72,7 +82,7 @@ const HOME_FEATURED = [
   },
   {
     name: "Fur N Fit",
-    logo: "/assets/home/logos/furnfit.png",
+    logo: "/assets/home/logos/furnfit-mark.png",
     logoFit: true,
     typeKey: "furnfit",
     desktop: "/assets/home/furnfit-desktop.webp",
@@ -145,7 +155,7 @@ function homeStars(rating) {
 function renderHomeLogos() {
   const item = (l) =>
     l.logo
-      ? `<img src="${l.logo}" alt="${homeEscape(l.name)}" loading="lazy">`
+      ? `<img src="${l.logo}" alt="${homeEscape(l.name)}" loading="lazy"${l.square ? ' class="is-square"' : ""}>`
       : `<span class="hm-wordmark">${homeEscape(l.name)}</span>`;
 
   [["hmLogosRow1", HOME_LOGOS.stores], ["hmLogosRow2", HOME_LOGOS.partners]].forEach(([id, list]) => {
