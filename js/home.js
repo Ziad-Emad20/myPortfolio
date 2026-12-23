@@ -120,7 +120,6 @@ const HOME_REVIEWS = {
     { key: "scrubio", avatar: "/assets/scrubio.jpg" },
     { feedbackName: "marvelmenswear", roleKey: "marvel" },
     { feedbackName: "Vertex Store", roleKey: "vertex" },
-    { key: "lail", avatar: "/assets/lail.jpg" },
   ],
   content: [
     { feedbackName: "stunning.so", roleKey: "stunning" },
@@ -167,18 +166,156 @@ function homeStars(rating) {
 function renderHomeLogos() {
   const item = (l) =>
     l.logo && l.text
-      ? `<span class="hm-logo-combo" title="${homeEscape(l.name)}"><img src="${l.logo}" alt="" loading="lazy"><span class="hm-wordmark">${homeEscape(l.text)}</span></span>`
+      ? `<span class="hm-logo-combo" title="${homeEscape(l.name)}"><img src="${l.logo}" alt="" decoding="async" draggable="false"><span class="hm-wordmark">${homeEscape(l.text)}</span></span>`
       : l.logo
-      ? `<img src="${l.logo}" alt="${homeEscape(l.name)}" loading="lazy"${l.square ? ' class="is-square"' : ""}>`
+      ? `<img src="${l.logo}" alt="${homeEscape(l.name)}" decoding="async" draggable="false"${l.square ? ' class="is-square"' : ""}>`
       : `<span class="hm-wordmark">${homeEscape(l.name)}</span>`;
 
   [["hmLogosRow1", HOME_LOGOS.stores], ["hmLogosRow2", HOME_LOGOS.partners]].forEach(([id, list]) => {
     const el = document.getElementById(id);
     if (!el) return;
     const set = list.map(item).join("");
-    // two copies so the loop is seamless; the second is hidden from screen readers
+    // the copies make the loop seamless; only the first is read by screen readers
     el.innerHTML = `<div class="hm-marquee__set">${set}</div><div class="hm-marquee__set" aria-hidden="true">${set}</div>`;
   });
+
+  initHomeMarquees();
+}
+
+// =========================
+// Logo marquee: moves on its own, can be dragged with the mouse or a finger,
+// and only runs while it's on screen.
+// =========================
+
+function initHomeMarquees() {
+  const wrap = document.querySelector(".hm-logos__rows");
+  if (!wrap || wrap.dataset.marquee) return;
+  wrap.dataset.marquee = "on";
+
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const rows = [...wrap.querySelectorAll(".hm-marquee")].map((el, i) => ({
+    el,
+    dir: el.classList.contains("hm-marquee--rev") ? 1 : -1,
+    x: 0,
+    v: 0,
+    width: 0,
+    drag: null,
+    hover: false,
+    index: i,
+  }));
+  const SPEED = 38; // px per second
+
+  const measure = () => {
+    rows.forEach((row) => {
+      const sets = row.el.querySelectorAll(".hm-marquee__set");
+      row.width = sets[0]?.offsetWidth || 0;
+      // enough copies to cover wide screens
+      const needed = row.width ? Math.ceil(wrap.clientWidth / row.width) + 1 : 2;
+      for (let n = sets.length; n < needed; n++) {
+        const copy = sets[0].cloneNode(true);
+        copy.setAttribute("aria-hidden", "true");
+        row.el.appendChild(copy);
+      }
+      if (row.dir > 0 && row.x === 0) row.x = -row.width;
+    });
+  };
+
+  const paint = (row) => {
+    if (row.width) row.x = ((row.x % row.width) - row.width) % row.width;
+    row.el.style.transform = `translate3d(${row.x.toFixed(2)}px,0,0)`;
+  };
+
+  let visible = false;
+  let last = 0;
+  let frame = 0;
+
+  const tick = (now) => {
+    const dt = Math.min((now - last) / 1000, 0.05);
+    last = now;
+    rows.forEach((row) => {
+      if (row.drag) return;
+      const target = reduced ? 0 : row.dir * SPEED * (row.hover ? 0.25 : 1);
+      row.v += (target - row.v) * Math.min(1, dt * 2.2);
+      row.x += row.v * dt;
+      paint(row);
+    });
+    frame = visible && !document.hidden ? requestAnimationFrame(tick) : 0;
+  };
+
+  const start = () => {
+    if (frame || !visible || document.hidden) return;
+    last = performance.now();
+    frame = requestAnimationFrame(tick);
+  };
+
+  rows.forEach((row) => {
+    const el = row.el;
+    el.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") row.hover = true; });
+    el.addEventListener("pointerleave", () => { row.hover = false; });
+    el.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      row.drag = { id: e.pointerId, x: e.clientX, t: e.timeStamp, v: 0, moved: false };
+    });
+    el.addEventListener("pointermove", (e) => {
+      const d = row.drag;
+      if (!d || d.id !== e.pointerId) return;
+      const dx = e.clientX - d.x;
+      if (!d.moved) {
+        if (Math.abs(dx) < 4) return;
+        d.moved = true;
+        el.setPointerCapture(e.pointerId);
+        wrap.classList.add("is-dragging");
+      }
+      const dt = Math.max(e.timeStamp - d.t, 1) / 1000;
+      d.v = d.v * 0.6 + (dx / dt) * 0.4;
+      d.x = e.clientX;
+      d.t = e.timeStamp;
+      row.x += dx;
+      paint(row);
+    });
+    const end = (e) => {
+      const d = row.drag;
+      if (!d || d.id !== e.pointerId) return;
+      row.drag = null;
+      wrap.classList.remove("is-dragging");
+      if (d.moved) row.v = Math.max(-2400, Math.min(2400, d.v));
+      start();
+    };
+    el.addEventListener("pointerup", end);
+    el.addEventListener("pointercancel", end);
+  });
+
+  const ready = () => {
+    if (wrap.classList.contains("is-ready")) return;
+    measure();
+    rows.forEach(paint);
+    wrap.classList.add("is-ready");
+    start();
+  };
+
+  const imgs = [...wrap.querySelectorAll(".hm-marquee__set:first-child img")];
+  Promise.all(
+    imgs.map((img) =>
+      img.complete
+        ? (img.decode ? img.decode().catch(() => {}) : null)
+        : new Promise((resolve) => {
+            img.addEventListener("load", resolve, { once: true });
+            img.addEventListener("error", resolve, { once: true });
+          })
+    )
+  ).then(ready);
+  setTimeout(ready, 2500); // never wait forever on a slow logo
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((entries) => {
+      visible = entries[0].isIntersecting;
+      start();
+    }).observe(wrap);
+  } else {
+    visible = true;
+  }
+  document.addEventListener("visibilitychange", start);
+  if ("ResizeObserver" in window) new ResizeObserver(() => wrap.classList.contains("is-ready") && measure()).observe(wrap);
 }
 
 function renderHomeFeatured() {
@@ -273,33 +410,77 @@ function renderHomePartners() {
 
 let homeReviewTab = "stores";
 
-function updateReviewsNav() {
-  const el = document.getElementById("hmReviews");
-  const nav = document.getElementById("hmReviewsNav");
-  if (!el || !nav) return;
-  const max = el.scrollWidth - el.clientWidth;
-  const pos = Math.abs(el.scrollLeft);
-  nav.classList.toggle("is-hidden", max <= 2);
-  const [prev, next] = nav.querySelectorAll(".hm-slider-btn");
-  prev.disabled = pos <= 2;
-  next.disabled = pos >= max - 2;
-}
+// =========================
+// Carousels: arrows + dots under any rail marked data-slider.
+// The nav hides itself when everything fits.
+// =========================
 
-function bindReviewsNav() {
-  const el = document.getElementById("hmReviews");
-  const nav = document.getElementById("hmReviewsNav");
-  if (!el || !nav || nav.dataset.bound) return;
-  nav.dataset.bound = "1";
+function initHomeSlider(rail) {
+  if (!rail || rail.dataset.slider === "on") return;
+  rail.dataset.slider = "on";
+
+  const nav = document.createElement("div");
+  nav.className = "hm-slider-nav";
+  nav.innerHTML = `
+    <div class="hm-dots" role="tablist"></div>
+    <div class="hm-slider-arrows">
+      <button class="hm-slider-btn" type="button" data-dir="-1" aria-label="Previous"><i class="hm-tri hm-tri--back fa-solid fa-play" aria-hidden="true"></i></button>
+      <button class="hm-slider-btn" type="button" data-dir="1" aria-label="Next"><i class="hm-tri fa-solid fa-play" aria-hidden="true"></i></button>
+    </div>`;
+  rail.after(nav);
+
+  const dotsEl = nav.querySelector(".hm-dots");
+  const [prev, next] = nav.querySelectorAll(".hm-slider-btn");
+  let pages = 0;
+  let pending = false;
+
+  const rtl = () => getComputedStyle(rail).direction === "rtl";
+  const step = () => {
+    const card = rail.firstElementChild;
+    if (!card) return rail.clientWidth;
+    const gap = parseFloat(getComputedStyle(rail).columnGap) || 0;
+    return card.getBoundingClientRect().width + gap;
+  };
+  const go = (page) => {
+    rail.scrollTo({ left: page * step() * (rtl() ? -1 : 1), behavior: "smooth" });
+  };
+
+  const update = () => {
+    pending = false;
+    const max = rail.scrollWidth - rail.clientWidth;
+    const s = step();
+    const count = max > 2 ? Math.round(max / s) + 1 : 0;
+    nav.classList.toggle("is-hidden", count < 2);
+    if (count !== pages) {
+      pages = count;
+      dotsEl.innerHTML = Array.from({ length: count }, (_, i) => `<button class="hm-pager-dot" type="button" aria-label="${i + 1}" data-page="${i}"></button>`).join("");
+    }
+    const pos = Math.abs(rail.scrollLeft);
+    const current = Math.min(pages - 1, Math.round(pos / s));
+    dotsEl.querySelectorAll(".hm-pager-dot").forEach((d, i) => d.classList.toggle("is-active", i === current));
+    prev.disabled = pos <= 2;
+    next.disabled = pos >= max - 2;
+  };
+  const schedule = () => {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(update);
+  };
+
   nav.addEventListener("click", (e) => {
+    const dot = e.target.closest(".hm-pager-dot");
+    if (dot) return go(Number(dot.dataset.page));
     const btn = e.target.closest(".hm-slider-btn");
     if (!btn) return;
-    const card = el.firstElementChild;
-    const step = card ? card.getBoundingClientRect().width + 18 : el.clientWidth;
-    const rtl = getComputedStyle(el).direction === "rtl";
-    el.scrollBy({ left: Number(btn.dataset.dir) * step * (rtl ? -1 : 1), behavior: "smooth" });
+    const current = Math.round(Math.abs(rail.scrollLeft) / step());
+    go(Math.max(0, current + Number(btn.dataset.dir)));
   });
-  el.addEventListener("scroll", updateReviewsNav, { passive: true });
-  window.addEventListener("resize", updateReviewsNav);
+
+  rail.addEventListener("scroll", schedule, { passive: true });
+  if ("ResizeObserver" in window) new ResizeObserver(schedule).observe(rail);
+  else window.addEventListener("resize", schedule);
+  new MutationObserver(schedule).observe(rail, { childList: true });
+  schedule();
 }
 
 function renderHomeReviews() {
@@ -352,7 +533,6 @@ function renderHomeReviews() {
     .join("");
 
   el.scrollLeft = 0;
-  updateReviewsNav();
 }
 
 function setHomeReviewTab(tab) {
@@ -417,6 +597,9 @@ function enableDragScroll(el) {
   let startScroll = 0;
   let moved = false;
   let active = false;
+  let lastX = 0;
+  let lastT = 0;
+  let velocity = 0;
 
   const updateDraggable = () => el.classList.toggle("is-draggable", el.scrollWidth > el.clientWidth + 2);
   updateDraggable();
@@ -427,7 +610,9 @@ function enableDragScroll(el) {
     if (e.pointerType !== "mouse" || e.button !== 0 || !el.classList.contains("is-draggable")) return;
     active = true;
     moved = false;
-    startX = e.clientX;
+    startX = lastX = e.clientX;
+    lastT = e.timeStamp;
+    velocity = 0;
     startScroll = el.scrollLeft;
   });
 
@@ -439,7 +624,12 @@ function enableDragScroll(el) {
       el.classList.add("is-dragging");
       el.setPointerCapture(e.pointerId);
     }
-    if (moved) el.scrollLeft = startScroll - dx;
+    if (!moved) return;
+    const dt = Math.max(e.timeStamp - lastT, 1);
+    velocity = velocity * 0.6 + ((e.clientX - lastX) / dt) * 0.4;
+    lastX = e.clientX;
+    lastT = e.timeStamp;
+    el.scrollLeft = startScroll - dx;
   });
 
   const end = (e) => {
@@ -448,6 +638,9 @@ function enableDragScroll(el) {
     if (moved) {
       el.classList.remove("is-dragging");
       if (el.hasPointerCapture?.(e.pointerId)) el.releasePointerCapture(e.pointerId);
+      // a flick carries on, then snaps to the nearest card
+      const fling = Math.max(-1, Math.min(1, velocity)) * 420;
+      el.scrollBy({ left: -fling, behavior: "smooth" });
     }
   };
   el.addEventListener("pointerup", end);
@@ -563,8 +756,8 @@ function bindHomeModal() {
 // Init
 // =========================
 
+// everything that changes with the language (logos don't, so they render once)
 function renderHomePage() {
-  renderHomeLogos();
   renderHomeFeatured();
   renderHomeMore();
   renderHomePlatforms();
@@ -576,9 +769,9 @@ function renderHomePage() {
 document.addEventListener("DOMContentLoaded", () => {
   renderHomePage();
   bindHomeModal();
+  renderHomeLogos();
   document.querySelectorAll(".hm-rail, .hm-strip").forEach(enableDragScroll);
-  bindReviewsNav();
-  updateReviewsNav();
+  document.querySelectorAll("[data-slider]").forEach(initHomeSlider);
 
   document.querySelectorAll("#hmReviewTabs .hm-tab").forEach((btn) => {
     btn.addEventListener("click", () => setHomeReviewTab(btn.dataset.tab));
