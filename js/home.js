@@ -240,14 +240,20 @@ function renderHomePartners() {
   if (grid) {
     grid.innerHTML = HOME_CONFIG.partners
       .map(
-        (p) => `
+        (p, i) =>
+          p.image
+            ? `
+        <button class="hm-result" type="button" data-index="${i}" aria-label="${homeEscape(p.name)}: ${homeEscape(homeT("content.enlarge", "Enlarge"))}">
+          <span class="hm-result__media">
+            <img src="${p.image}" alt="${homeEscape(p.name)} results" loading="lazy">
+            <span class="hm-result__zoom" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+          </span>
+          <span class="hm-result__cap"><span>${homeEscape(p.name)}</span><b class="hm-green">${p.views}</b></span>
+        </button>`
+            : `
         <figure class="hm-result">
-          ${
-            p.image
-              ? `<img src="${p.image}" alt="${homeEscape(p.name)} results" loading="lazy">`
-              : `<div class="hm-result__ph">${homeEscape(homeT("content.soon", "Screenshot soon"))}</div>`
-          }
-          <figcaption><span>${homeEscape(p.name)}</span><b class="hm-green">${p.views}</b></figcaption>
+          <div class="hm-result__ph">${homeEscape(homeT("content.soon", "Screenshot soon"))}</div>
+          <figcaption class="hm-result__cap"><span>${homeEscape(p.name)}</span><b class="hm-green">${p.views}</b></figcaption>
         </figure>`
       )
       .join("");
@@ -424,9 +430,35 @@ function enableDragScroll(el) {
 function bindHomeModal() {
   const modal = document.getElementById("hmResultsModal");
   const openBtn = document.getElementById("hmResultsOpen");
+  const viewer = document.getElementById("hmViewer");
   if (!modal || !openBtn) return;
 
+  const items = () => HOME_CONFIG.partners.filter((p) => p.image);
+  let index = 0;
+
+  const showViewer = (i) => {
+    const list = items();
+    if (!viewer || !list.length) return;
+    index = (i + list.length) % list.length;
+    const p = list[index];
+    viewer.querySelector(".hm-viewer__img").src = p.image;
+    viewer.querySelector(".hm-viewer__img").alt = `${p.name} results`;
+    viewer.querySelector(".hm-viewer__name").textContent = p.name;
+    viewer.querySelector(".hm-viewer__views").textContent = p.views;
+    viewer.querySelector(".hm-viewer__count").textContent = `${index + 1} / ${list.length}`;
+    viewer.hidden = false;
+    viewer.querySelector(".hm-viewer__close").focus();
+  };
+
+  const closeViewer = () => {
+    if (!viewer || viewer.hidden) return false;
+    viewer.hidden = true;
+    modal.querySelector(`.hm-result[data-index="${HOME_CONFIG.partners.indexOf(items()[index])}"]`)?.focus();
+    return true;
+  };
+
   const close = () => {
+    closeViewer();
     modal.hidden = true;
     document.body.classList.remove("hm-modal-open");
     openBtn.focus();
@@ -439,8 +471,45 @@ function bindHomeModal() {
   });
 
   modal.querySelectorAll("[data-close]").forEach((el) => el.addEventListener("click", close));
+
+  // open the viewer from a thumbnail
+  modal.addEventListener("click", (e) => {
+    const card = e.target.closest(".hm-result[data-index]");
+    if (!card) return;
+    const partner = HOME_CONFIG.partners[Number(card.dataset.index)];
+    showViewer(items().indexOf(partner));
+  });
+
+  if (viewer) {
+    const rtl = () => document.documentElement.dir === "rtl";
+    viewer.querySelector(".hm-viewer__prev").addEventListener("click", () => showViewer(index - 1));
+    viewer.querySelector(".hm-viewer__next").addEventListener("click", () => showViewer(index + 1));
+    viewer.querySelectorAll("[data-viewer-close]").forEach((el) => el.addEventListener("click", closeViewer));
+
+    // swipe on touch screens
+    let startX = null;
+    viewer.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse") startX = e.clientX;
+    });
+    viewer.addEventListener("pointerup", (e) => {
+      if (startX === null) return;
+      const dx = e.clientX - startX;
+      startX = null;
+      if (Math.abs(dx) < 40) return;
+      const forward = rtl() ? dx > 0 : dx < 0;
+      showViewer(index + (forward ? 1 : -1));
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (viewer.hidden) return;
+      if (e.key === "ArrowRight") showViewer(index + (rtl() ? -1 : 1));
+      if (e.key === "ArrowLeft") showViewer(index + (rtl() ? 1 : -1));
+    });
+  }
+
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !modal.hidden) close();
+    if (e.key !== "Escape" || modal.hidden) return;
+    if (!closeViewer()) close();
   });
 }
 

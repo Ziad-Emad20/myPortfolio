@@ -376,6 +376,17 @@
         </div>
         <div class="hm-modal__grid" id="hmResultsGrid"></div>
       </div>
+
+      <div class="hm-viewer" id="hmViewer" hidden role="dialog" aria-modal="true" aria-label="Result screenshot">
+        <div class="hm-viewer__backdrop" data-viewer-close></div>
+        <button class="hm-viewer__close" type="button" data-viewer-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        <button class="hm-viewer__nav hm-viewer__prev" type="button" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+        <figure class="hm-viewer__stage">
+          <img class="hm-viewer__img" src="" alt="">
+          <figcaption><span class="hm-viewer__name"></span><b class="hm-green hm-viewer__views"></b><span class="hm-viewer__count" dir="ltr"></span></figcaption>
+        </figure>
+        <button class="hm-viewer__nav hm-viewer__next" type="button" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
     </div>
   </main>
 

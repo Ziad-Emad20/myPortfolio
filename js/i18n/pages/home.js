@@ -76,6 +76,7 @@
       modalSub: "Real screenshots from partners",
       close: "Close",
       soon: "Screenshot soon",
+      enlarge: "Enlarge",
     },
     academy: {
       tag: "ZE Academy",
@@ -235,6 +236,7 @@
       modalSub: "سكرينشوتس حقيقية من الشركاء",
       close: "إغلاق",
       soon: "السكرين قريب",
+      enlarge: "تكبير",
     },
     academy: {
       tag: "ZE Academy",
