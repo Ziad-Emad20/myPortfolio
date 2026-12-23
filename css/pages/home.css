@@ -109,7 +109,7 @@
 }
 
 .hm-tri {
-    font-size: 8px;
+    font-size: 14px;
     margin-inline-start: 8px;
     opacity: 0.9;
 }
@@ -988,13 +988,13 @@ body.rtl .hm-float--views {
     justify-content: center;
     border-radius: 50%;
     color: #fff;
-    background: linear-gradient(180deg, #005fff, #003eac);
-    border: 1px solid rgba(115, 161, 255, 0.32);
-    box-shadow: 0 8px 20px rgba(0, 68, 255, 0.25);
-    transition: box-shadow 0.25s ease;
+    background: transparent;
+    border: 1.5px solid rgba(224, 232, 255, 0.5);
+    transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .hm-go {
+    font-size: 18px;
     transition: transform 0.25s ease;
 }
 
@@ -1002,16 +1002,23 @@ body.rtl .hm-go {
     transform: scaleX(-1);
 }
 
-.hm-offer:hover .hm-offer__go {
-    box-shadow: 0 10px 26px rgba(0, 81, 255, 0.45);
+.hm-offer:hover a.hm-offer__go {
+    background: #0051ff;
+    border-color: #0051ff;
+    box-shadow: 0 10px 26px rgba(0, 81, 255, 0.4);
 }
 
-.hm-offer:hover .hm-go {
-    transform: translate(2px, -2px);
+.hm-offer:hover a.hm-offer__go .hm-go {
+    transform: translateX(3px);
 }
 
-body.rtl .hm-offer:hover .hm-go {
-    transform: scaleX(-1) translate(2px, -2px);
+body.rtl .hm-offer:hover a.hm-offer__go .hm-go {
+    transform: scaleX(-1) translateX(3px);
+}
+
+.hm-offer__go.is-disabled {
+    opacity: 0.32;
+    cursor: default;
 }
 
 @media (max-width: 760px) {
@@ -1833,21 +1840,22 @@ a.hm-platform:hover {
 }
 
 .hm-slider-btn {
-    width: 44px;
-    height: 44px;
+    width: 46px;
+    height: 46px;
     border-radius: 50%;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     color: #fff;
     cursor: pointer;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(124, 151, 255, 0.22);
+    background: transparent;
+    border: 1.5px solid rgba(224, 232, 255, 0.45);
     transition: background 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
 }
 
 .hm-slider-btn:hover:not(:disabled) {
-    background: rgba(0, 81, 255, 0.3);
+    background: #0051ff;
+    border-color: #0051ff;
 }
 
 .hm-slider-btn:active:not(:disabled) {
@@ -1871,11 +1879,17 @@ a.hm-platform:hover {
 }
 
 .hm-chev {
-    font-size: 14px;
+    font-size: 18px;
+    transition: transform 0.25s ease;
 }
 
+.hm-chev--back,
 body.rtl .hm-chev {
     transform: scaleX(-1);
+}
+
+body.rtl .hm-chev--back {
+    transform: none;
 }
 
 /* ---------- CTA ---------- */

@@ -423,8 +423,8 @@ function initHomeSlider(rail) {
   nav.innerHTML = `
     <div class="hm-dots" role="tablist"></div>
     <div class="hm-slider-arrows">
-      <button class="hm-slider-btn" type="button" data-dir="-1" aria-label="Previous"><i class="hm-chev fa-solid fa-chevron-left" aria-hidden="true"></i></button>
-      <button class="hm-slider-btn" type="button" data-dir="1" aria-label="Next"><i class="hm-chev fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+      <button class="hm-slider-btn" type="button" data-dir="-1" aria-label="Previous"><i class="hm-chev hm-chev--back ic-arrow" aria-hidden="true"></i></button>
+      <button class="hm-slider-btn" type="button" data-dir="1" aria-label="Next"><i class="hm-chev ic-arrow" aria-hidden="true"></i></button>
     </div>`;
   rail.after(nav);
 
