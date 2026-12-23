@@ -126,16 +126,29 @@
       },
       students: [
         {
+          name: "Youssef Ehab",
+          avatar: "/assets/home/students/youssef-ehab.webp",
+          text: "The course made a real difference from the first few sessions. What I liked most is that it isn't just theory: I applied most of it to my own work and saw a big difference in results. The freelancing session showed me how to handle clients and run a project from start to delivery.",
+        },
+        {
+          name: "Riad Ramadan",
+          avatar: "/assets/home/students/riad-ramadan.webp",
+          text: "I joined expecting to learn a lot, and it delivered that and more. Honestly one of the best steps I've taken. The last session, on freelancing, changed how I see many things I had wrong. One of the best sessions in the course.",
+        },
+        {
+          name: "Karim Samir",
+          avatar: "/assets/home/students/karim-samir.webp",
+          text: "Credit where it's due, Ziad: whenever I ask you something or need help, at any time, you reply right away. That's the opposite of my experience with many people whose courses I took, where I could barely ask during the session.",
+        },
+        {
+          name: "T Mohamed",
+          avatar: "/assets/home/students/t-mohamed.webp",
+          text: "If there's a Round 3, I'm joining again 😂",
+        },
+        {
           name: "Tarek Makhloufi",
+          avatar: "",
           text: "Ziad's Shopify course was practical, and it even covers what comes after the course: it builds a freelancer mindset. The explanation is light and simple, and it made a real difference for me.",
-        },
-        {
-          name: "Live round student",
-          text: "I joined with no Shopify background. Your explanation is very detailed, and the course changed how I think, from a regular person to a developer who thinks the right way.",
-        },
-        {
-          name: "Live round student",
-          text: "Honestly, if someone abroad made a course with this content, it would cost $300 or more. And the way you explain is easy and light, it just clicks.",
         },
       ],
     },
@@ -272,16 +285,29 @@
       },
       students: [
         {
+          name: "Youssef Ehab",
+          avatar: "/assets/home/students/youssef-ehab.webp",
+          text: "بجد الكورس فرق معايا جدًا من أول كام سيشن. أكتر حاجة عجبتني إن المحتوى مش مجرد كلام نظري، أغلب الحاجات قدرت أطبقها على شغلي فعلًا وشوفت فرق كبير في النتايج. وسيشن الفريلانس وضحتلي إزاي أتعامل مع العميل صح وأدير المشروع من أوله لحد ما أسلّم الشغل.",
+        },
+        {
+          name: "Riad Ramadan",
+          avatar: "/assets/home/students/riad-ramadan.webp",
+          text: "الصراحة كنت جاي أشترك ومتأكد إني هطلع باستفادة كبيرة، وفعلًا زي ما كنت متوقع وأكتر كمان. من أفضل الخطوات اللي خدتها في حياتي. وسيشن الفريلانس الصراحة غيرت مفهومي في حاجات كتير كانت غلط عندي، وكانت من أجمل سيشنز الكورس.",
+        },
+        {
+          name: "Karim Samir",
+          avatar: "/assets/home/students/karim-samir.webp",
+          text: "والله كلمة حق في حقك يا زياد: لما بسألك أو أحتاجك في حاجة في أي وقت بلاقيك بترد عليا على طول، وده عكس تجربتي مع ناس كتير حضرت معاهم كورسات وكنت يادوب أعرف أسألهم وقت السيشن بس.",
+        },
+        {
+          name: "T Mohamed",
+          avatar: "/assets/home/students/t-mohamed.webp",
+          text: "أنا لو في راوند 3 هشترك تاني، مش لو رجع بيا الزمن 😂",
+        },
+        {
           name: "Tarek Makhloufi",
+          avatar: "",
           text: "الصراحة كورس زياد الخاص بـShopify Store Development كان عملي، وحتى بيركز على المرحلة اللي بعد الكورس وبيبنيلك عقلية كفريلانسر. الشرح خفيف وسهل ومبسط وفرق معايا جدًا.",
-        },
-        {
-          name: "طالبة في الراوند اللايف",
-          text: "أنا كنت داخلة الكورس معنديش خلفية عن Shopify، بس الكورس فرق معايا كتير. شرحك مفصل أوي وبيطور طريقة التفكير من شخص عادي لديفيلوبر بيفكر صح.",
-        },
-        {
-          name: "طالب في الراوند اللايف",
-          text: "والله المعلومات اللي في الكورس لو واحد أجنبي كان عملها كان هيبقى بـ300 دولار وفوق. وحتى الشرح اللي بتقدمه سهل وخفيف وبيدخل العقل.",
         },
       ],
     },

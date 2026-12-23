@@ -268,6 +268,7 @@ function renderHomeReviews() {
     cards = (homeT("reviews.students", []) || []).map((s) => ({
       name: s.name,
       text: s.text,
+      avatar: s.avatar,
       rating: 5,
       role: homeT("reviews.roles.student"),
     }));
