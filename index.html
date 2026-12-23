@@ -8,7 +8,7 @@
 
   <meta
     name="description"
-    content="Ziad Emad is a Shopify Developer, Web Developer, and Content Creator helping brands build high-converting stores, modern websites, and effective marketing content."
+    content="Ziad Emad is an online store developer and content creator. Full-time freelancer building Shopify stores and websites for 75+ clients in 13+ countries."
   >
   <meta
     name="keywords"
@@ -18,7 +18,8 @@
   <meta name="robots" content="index, follow">
 
   <link rel="canonical" href="https://ziademad.co/">
-  <link rel="icon" href="/assets/me.jpg" type="image/x-icon">
+  <link rel="icon" href="/assets/me.jpg" type="image/jpeg">
+  <link rel="preload" as="image" href="/assets/home/ziad-portrait.webp">
 
   <meta property="og:title" content="Ziad Emad | Shopify Developer, Web Developer & Content Creator">
   <meta
@@ -42,15 +43,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
   <link rel="stylesheet" href="/css/base/variables.css">
   <link rel="stylesheet" href="/css/base/global.css">
   <link rel="stylesheet" href="/css/layout/header.css">
   <link rel="stylesheet" href="/css/layout/footer.css">
-  <link rel="stylesheet" href="/css/components/buttons.css">
-  <link rel="stylesheet" href="/css/pages/home.css">
+    <link rel="stylesheet" href="/css/pages/home.css">
 
   <script type="application/ld+json">
   {
@@ -107,81 +106,285 @@
   </script>
 </head>
 
-<body>
-    <div id="navbar-container"></div>
-    <main>
-      <section class="hero" id="home">
-    <div class="container">
-        <div class="hero-card-wrapper">
-            <div class="hero-avatar">
-                <img src="assets/me.jpg" alt="Ziad Emad">
+<body class="home-page">
+  <div id="navbar-container"></div>
+
+  <main class="hm">
+    <!-- HERO -->
+    <section class="hm-hero hm-wrap" id="home">
+      <div class="hm-hero__grid">
+        <div class="hm-hero__copy">
+          <div class="hm-hero__photo-mobile">
+            <img src="/assets/home/ziad-portrait.webp" alt="Ziad Emad" width="1000" height="1000" fetchpriority="high">
+            <div class="hm-glass hm-hero__avail-m">
+              <span class="hm-dot"></span><span data-i18n="home.hero.availableShort">Available · Freelancer since 2023</span>
             </div>
-
-            <div class="hero-card">
-                <h1 class="hero-title" data-i18n="hero.title">Ziad Emad</h1>
-
-                <p class="hero-role" data-i18n="hero.role">Web &amp; Shopify Developer</p>
-
-                <p class="hero-description" data-i18n="hero.description">
-                    I build Shopify stores and modern web experiences that look premium,
-                    feel smooth, and help brands grow with better performance and stronger conversions.
-                </p>
-
-                <div class="hero-socials">
-                    <a href="https://www.youtube.com/@ziademad2023" class="hero-social" aria-label="YouTube" target="_blank" rel="noopener noreferrer">
-                        <i class="fa-brands fa-youtube"></i>
-                    </a>
-
-                    
-                    <a href="https://www.instagram.com/ziiademad_/" class="hero-social" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
-                        <i class="fa-brands fa-instagram"></i>
-                    </a>
-                    
-                    <a href="https://www.facebook.com/ZiadEmad2004" class="hero-social" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
-                        <i class="fa-brands fa-facebook-f"></i>
-                    </a>
-                    <a href="https://www.linkedin.com/in/ziad-emad2004/" class="hero-social" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
-                        <i class="fa-brands fa-linkedin-in"></i>
-                    </a>
-                </div>
+            <div class="hm-glass hm-hero__sales-m">
+              <b class="hm-green" data-i18n="home.hero.salesValue">250M+ EGP</b>
+              <span data-i18n="home.hero.salesLabelShort">Yearly store sales</span>
             </div>
+          </div>
+
+          <div class="hm-hero__avail">
+            <span class="hm-dot"></span>
+            <span data-i18n="home.hero.available">Available for new projects</span>
+            <span class="hm-dim">·</span>
+            <span class="hm-dim" data-i18n="home.hero.since">Freelancer since 2023</span>
+          </div>
+
+          <p class="hm-hero__roles" data-i18n="home.hero.roles">Online Store Developer · Content Creator</p>
+          <h1 class="hm-hero__title">
+            <span data-i18n="home.hero.title1">I build e-commerce stores and content</span>
+            <span class="hm-grad" data-i18n="home.hero.title2">that grow brands.</span>
+          </h1>
+          <p class="hm-hero__text" data-i18n="home.hero.text">Full-time freelancer building Shopify stores and websites for 75+ clients in 13+ countries.</p>
+
+          <div class="hm-hero__chips">
+            <span class="hm-chip hm-chip--shopify"><i class="fa-brands fa-shopify"></i><span data-i18n="home.hero.chipShopify">Shopify expert</span></span>
+            <span class="hm-chip" data-i18n="home.hero.chipCro">CRO</span>
+            <span class="hm-chip" data-i18n="home.hero.chipCode">Custom code</span>
+          </div>
+
+          <div class="hm-hero__ctas">
+            <a class="hm-btn hm-btn--primary" href="#work" data-i18n="home.hero.ctaWork">See my work</a>
+            <a class="hm-btn hm-btn--ghost js-whatsapp" href="#" target="_blank" rel="noopener noreferrer" data-i18n="home.hero.ctaConsult">Free consultation</a>
+          </div>
         </div>
+
+        <div class="hm-hero__visual">
+          <div class="hm-hero__glow"></div>
+          <div class="hm-hero__frame">
+            <img src="/assets/home/ziad-portrait.webp" alt="Ziad Emad" width="1000" height="1000">
+          </div>
+          <div class="hm-card hm-float hm-float--sales">
+            <span class="hm-float__icon hm-float__icon--green"><i class="fa-solid fa-arrow-trend-up"></i></span>
+            <span><b class="hm-green" data-i18n="home.hero.salesValue">250M+ EGP</b><small data-i18n="home.hero.salesLabel">Yearly sales of my stores</small></span>
+          </div>
+          <div class="hm-card hm-float hm-float--views">
+            <span class="hm-float__icon hm-float__icon--green"><i class="fa-solid fa-play"></i></span>
+            <span><b class="hm-green" data-i18n="home.hero.viewsValue">1M+ views</b><small data-i18n="home.hero.viewsLabel">On partner videos</small></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hm-card hm-stats">
+        <div class="hm-stats__item"><b>75+</b><span data-i18n="home.hero.stats.clients">Clients</span></div>
+        <div class="hm-stats__item"><b>13+</b><span data-i18n="home.hero.stats.countries">Countries</span></div>
+        <div class="hm-stats__item"><b>45+</b><span data-i18n="home.hero.stats.stores">Stores</span></div>
+        <div class="hm-stats__item"><b>80K+</b><span data-i18n="home.hero.stats.followers">Followers</span></div>
+      </div>
+    </section>
+
+    <!-- LOGOS -->
+    <section class="hm-logos" aria-label="Brands and partners">
+      <p class="hm-wrap hm-logos__label">
+        <span data-i18n="home.trusted.before">Trusted by</span>
+        <b data-i18n="home.trusted.strong">75+ brands</b>
+        <span data-i18n="home.trusted.after">&amp; partners</span>
+      </p>
+      <div class="hm-logos__rows" dir="ltr">
+        <div class="hm-marquee" id="hmLogosRow1"></div>
+        <div class="hm-marquee hm-marquee--rev" id="hmLogosRow2"></div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="hm-sec hm-wrap" id="services">
+      <div class="hm-head"><div><span class="hm-tag" data-i18n="home.services.tag">What I do</span><h2 class="hm-h2" data-i18n="home.services.title">Developer &amp; creator</h2></div></div>
+      <div class="hm-rail">
+        <article class="hm-card hm-service">
+          <span class="hm-service__num">01</span>
+          <h3 data-i18n="home.services.store.title">Online Store Developer</h3>
+          <p data-i18n="home.services.store.text">Shopify stores built to sell.</p>
+          <div class="hm-service__foot">
+            <span><b class="hm-green">45+</b> <small data-i18n="home.services.store.unit">stores</small></span>
+            <a class="hm-arrow" href="/pages/shopify" aria-label="See store work"><i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </article>
+        <article class="hm-card hm-service">
+          <span class="hm-service__num">02</span>
+          <h3 data-i18n="home.services.web.title">Web Developer</h3>
+          <p data-i18n="home.services.web.text">Fast websites &amp; landing pages.</p>
+          <div class="hm-service__foot">
+            <span><b class="hm-green">5+</b> <small data-i18n="home.services.web.unit">clients</small></span>
+            <a class="hm-arrow js-whatsapp" href="#" target="_blank" rel="noopener noreferrer" aria-label="Get a quote"><i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </article>
+        <article class="hm-card hm-service">
+          <span class="hm-service__num">03</span>
+          <h3 data-i18n="home.services.content.title">Content Creator</h3>
+          <p data-i18n="home.services.content.text">Tech content &amp; app reviews.</p>
+          <div class="hm-service__foot">
+            <span><b class="hm-green">80K+</b> <small data-i18n="home.services.content.unit">followers</small></span>
+            <a class="hm-arrow" href="#content" aria-label="See my content"><i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section class="hm-sec hm-wrap">
+      <div class="hm-card hm-results">
+        <div class="hm-results__main">
+          <span class="hm-tag" data-i18n="home.results.tag">E-commerce results</span>
+          <div class="hm-results__big"><span class="hm-green">250M+</span> <small data-i18n="home.results.unit">EGP</small></div>
+          <p class="hm-results__line" data-i18n="home.results.line">Yearly sales of stores I've worked on</p>
+          <p class="hm-sub" data-i18n="home.results.sub">Every store follows CRO best practices.</p>
+        </div>
+        <div class="hm-results__list">
+          <div class="hm-tile"><b><span class="hm-green">3–4%</span> <span data-i18n="home.results.conv">conversion rate</span></b><span data-i18n="home.results.convSub">Where my stores typically land</span></div>
+          <div class="hm-tile"><b data-i18n="home.results.upsell">Upsell &amp; cross-sell built in</b><span data-i18n="home.results.upsellSub">Bundles, cart offers &amp; add-ons</span></div>
+          <div class="hm-tile"><b data-i18n="home.results.mobile">Mobile-first &amp; fast</b><span data-i18n="home.results.mobileSub">Designed for phones first</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section class="hm-sec hm-wrap" id="work">
+      <div class="hm-head">
+        <div><span class="hm-tag" data-i18n="home.work.tag">Featured work</span><h2 class="hm-h2" data-i18n="home.work.title">Stores I've built</h2></div>
+        <a class="hm-btn hm-btn--ghost hm-desk" href="/pages/shopify" data-i18n="home.work.all">All projects →</a>
+      </div>
+      <div class="hm-rail" id="hmFeatured"></div>
+      <div class="hm-more-head"><h3 data-i18n="home.work.more">More stores</h3><span data-i18n="home.work.swipe">Swipe →</span></div>
+      <div class="hm-strip" id="hmMore"></div>
+      <a class="hm-btn hm-btn--ghost hm-mob hm-full" href="/pages/shopify" data-i18n="home.work.all">All projects →</a>
+    </section>
+
+    <!-- CONTENT -->
+    <section class="hm-sec hm-wrap hm-content" id="content">
+      <div class="hm-head"><div><span class="hm-tag" data-i18n="home.content.tag">Content creator</span><h2 class="hm-h2" data-i18n="home.content.title">80K+ follow my content</h2><p class="hm-sub" data-i18n="home.content.sub">Coding, freelancing &amp; e-commerce, in Arabic.</p></div></div>
+
+      <div class="hm-platforms" id="hmPlatforms"></div>
+
+      <div class="hm-content__grid">
+        <div class="hm-card hm-yt">
+          <span class="hm-tag hm-tag--red" data-i18n="home.content.ytTag">Free on YouTube</span>
+          <h3 data-i18n="home.content.ytTitle">Learn with me on YouTube</h3>
+          <p class="hm-sub" data-i18n="home.content.ytSub">Shopify, coding &amp; freelancing lessons.</p>
+          <div class="hm-yt__topics" id="hmTopics"></div>
+          <div class="hm-yt__stat">
+            <span class="hm-yt__icon"><i class="fa-solid fa-play"></i></span>
+            <span><b data-i18n="home.content.ytSubs">41K subscribers</b><small data-i18n="home.content.ytNew">New lessons in Arabic</small></span>
+          </div>
+          <a class="hm-btn hm-btn--red hm-full" href="https://www.youtube.com/@ziademad2023?sub_confirmation=1" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i><span data-i18n="home.content.subscribe">Subscribe · 41K</span></a>
+        </div>
+
+        <div class="hm-card hm-partners">
+          <span class="hm-tag" data-i18n="home.content.partnerTag">Partner videos</span>
+          <div class="hm-partners__big"><span class="hm-green">1M+</span> <b data-i18n="home.content.views">views</b></div>
+          <p class="hm-sub" data-i18n="home.content.partnerSub">Useful apps &amp; sites I share with users.</p>
+          <div class="hm-partners__list" id="hmPartners"></div>
+          <button class="hm-btn hm-btn--primary hm-full" type="button" id="hmResultsOpen" data-i18n="home.content.results">See the results</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACADEMY -->
+    <section class="hm-sec hm-wrap" id="academy">
+      <div class="hm-head"><div><span class="hm-tag" data-i18n="home.academy.tag">ZE Academy</span><h2 class="hm-h2" data-i18n="home.academy.title">Learn to build stores</h2><p class="hm-sub" data-i18n="home.academy.sub">Recorded in Arabic · Launching April 2027</p></div></div>
+
+      <div class="hm-academy-stats">
+        <div class="hm-tile"><b>2</b><span data-i18n="home.academy.rounds">Live rounds</span></div>
+        <div class="hm-tile"><b class="hm-green">50+</b><span data-i18n="home.academy.grads">Graduates</span></div>
+        <div class="hm-tile"><b>3</b><span data-i18n="home.academy.stores">Real stores</span></div>
+        <a class="hm-tile js-students-tab" href="#reviews"><b class="hm-stars">★★★★★</b><span data-i18n="home.academy.reviews">Reviews ↓</span></a>
+      </div>
+
+      <div class="hm-rail hm-rail--2">
+        <article class="hm-card hm-course hm-course--main">
+          <div class="hm-course__badges"><span class="hm-badge hm-badge--blue" data-i18n="home.academy.bundleBadge">Best value · Bundle</span><span class="hm-badge hm-badge--green" data-i18n="home.academy.bundleSave">Save 3,500 EGP</span></div>
+          <h3 data-i18n="home.academy.bundleTitle">Shopify + AI Course</h3>
+          <ul class="hm-checks">
+            <li data-i18n="home.academy.b1">Build 3 real stores</li>
+            <li data-i18n="home.academy.b2">CRO that makes stores sell</li>
+            <li data-i18n="home.academy.b3">Edit the theme's code</li>
+            <li data-i18n="home.academy.b4">Land your first client</li>
+          </ul>
+          <div class="hm-price-table">
+            <div><span data-i18n="home.academy.shopifyCourse">Shopify Store Building</span><span class="hm-dim"><span class="js-shopify-price">4,500</span> <span data-i18n="home.academy.currency">EGP</span></span></div>
+            <div><span data-i18n="home.academy.aiCourse">Build Your Store with AI</span><span class="hm-dim">2,499 <span data-i18n="home.academy.currency">EGP</span></span></div>
+            <div><span class="hm-dim" data-i18n="home.academy.totalValue">Total value</span><s class="hm-dim">6,999 <span data-i18n="home.academy.currency">EGP</span></s></div>
+          </div>
+          <div class="hm-course__buy">
+            <div class="hm-course__price">3,499 <small data-i18n="home.academy.currency">EGP</small></div>
+            <a class="hm-btn hm-btn--primary js-waitlist" href="#" target="_blank" rel="noopener noreferrer" data-i18n="home.academy.join">Join waitlist</a>
+          </div>
+          <p class="hm-course__note hm-green-soft" data-i18n="home.academy.launchNote">Waitlist gets a one-time launch price</p>
+        </article>
+
+        <article class="hm-card hm-course">
+          <div class="hm-course__badges"><span class="hm-badge" data-i18n="home.academy.aiBadge">Course only</span><span class="hm-badge hm-badge--green" data-i18n="home.academy.aiSave">Save 1,000 EGP</span></div>
+          <h3 data-i18n="home.academy.aiCourse">Build Your Store with AI</h3>
+          <ul class="hm-checks">
+            <li data-i18n="home.academy.a1">Shopify dashboard essentials</li>
+            <li data-i18n="home.academy.a2">Connect Shopify to Claude</li>
+            <li data-i18n="home.academy.a3">From mockup to full store</li>
+            <li data-i18n="home.academy.a4">Products &amp; SEO with AI</li>
+          </ul>
+          <div class="hm-price-table">
+            <div><span data-i18n="home.academy.official">Official price</span><s class="hm-dim">2,499 <span data-i18n="home.academy.currency">EGP</span></s></div>
+            <div><span data-i18n="home.academy.upgrade">Upgrade to bundle</span><span class="hm-dim">+2,000 <span data-i18n="home.academy.currency">EGP</span></span></div>
+            <div><span class="hm-dim" data-i18n="home.academy.forLabel">For</span><span class="hm-dim" data-i18n="home.academy.forValue">Owners &amp; freelancers</span></div>
+          </div>
+          <div class="hm-course__buy">
+            <div class="hm-course__price">1,499 <small data-i18n="home.academy.currency">EGP</small></div>
+            <a class="hm-btn hm-btn--ghost js-waitlist" href="#" target="_blank" rel="noopener noreferrer" data-i18n="home.academy.join">Join waitlist</a>
+          </div>
+          <p class="hm-course__note hm-dim" data-i18n="home.academy.upgradeNote">Upgrade anytime, pay only the difference</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="hm-sec hm-wrap" id="reviews">
+      <div class="hm-head">
+        <div><span class="hm-tag" data-i18n="home.reviews.tag">Reviews</span><h2 class="hm-h2" data-i18n="home.reviews.title">What people say</h2></div>
+        <div class="hm-tabs" role="tablist" id="hmReviewTabs">
+          <button class="hm-tab is-active" type="button" role="tab" aria-selected="true" data-tab="stores" data-i18n="home.reviews.tabs.stores">Store owners</button>
+          <button class="hm-tab" type="button" role="tab" aria-selected="false" data-tab="content" data-i18n="home.reviews.tabs.content">Partners</button>
+          <button class="hm-tab" type="button" role="tab" aria-selected="false" data-tab="students" data-i18n="home.reviews.tabs.students">Students</button>
+        </div>
+      </div>
+      <div class="hm-rail" id="hmReviews"></div>
+    </section>
+
+    <!-- CTA -->
+    <section class="hm-sec hm-wrap">
+      <div class="hm-card hm-cta">
+        <div>
+          <span class="hm-tag" data-i18n="home.cta.tag">Let's talk</span>
+          <h2 class="hm-h2" data-i18n="home.cta.title">Let's build something</h2>
+          <p class="hm-sub" data-i18n="home.cta.sub">Tell me about your store, website or video.</p>
+        </div>
+        <div class="hm-cta__btns">
+          <a class="hm-btn hm-btn--primary js-whatsapp" href="#" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i><span data-i18n="home.cta.whatsapp">Chat on WhatsApp</span></a>
+          <a class="hm-btn hm-btn--ghost" href="#academy" data-i18n="home.cta.learn">I want to learn</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS MODAL -->
+    <div class="hm-modal" id="hmResultsModal" hidden>
+      <div class="hm-modal__backdrop" data-close></div>
+      <div class="hm-card hm-modal__box" role="dialog" aria-modal="true" aria-labelledby="hmModalTitle">
+        <div class="hm-modal__head">
+          <div><h3 id="hmModalTitle" data-i18n="home.content.modalTitle">Partner video results</h3><p class="hm-dim" data-i18n="home.content.modalSub">Real screenshots from partners</p></div>
+          <button class="hm-modal__close" type="button" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="hm-modal__grid" id="hmResultsGrid"></div>
+      </div>
     </div>
-</section>
+  </main>
 
-  <section class="stats-section">
-  <div class="container">
-    <div class="stats-card" id="statsCard"></div>
-  </div>
-</section>
+  <footer id="footer-container"></footer>
 
-        <section class="offers-section" id="services">
-            <div class="container">
-                <div id="offers-container"></div>
-            </div>
-        </section>
-
-
-        <section class="feedback-section" id="feedback">
-  <div class="container">
-    <div id="feedback-container"></div>
-  </div>
-</section>
-
-<footer id="footer-container"></footer>
-    </main>
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-   <script src="/js/i18n/translations.js" defer></script>
-<script src="/js/i18n/i18n.js" defer></script>
-<script src="/js/components/navbar.js" defer></script>
-    <script src="/js/components/footer.js" defer></script>
-    <script src="/js/components/offers.js" defer></script>
-    <script src="/js/components/stats.js" defer></script>
-    <script src="/js/components/feedback.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
-<script src="/js/home-animations.js" defer></script>
-    <script src="/js/main.js"></script>
+  <script src="/js/i18n/translations.js" defer></script>
+  <script src="/js/i18n/pages/home.js" defer></script>
+  <script src="/js/i18n/i18n.js" defer></script>
+  <script src="/js/components/navbar.js" defer></script>
+  <script src="/js/components/footer.js" defer></script>
+  <script src="/js/home.js" defer></script>
 </body>
 
 </html>

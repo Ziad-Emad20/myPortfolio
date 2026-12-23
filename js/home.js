@@ -1,0 +1,395 @@
+// =========================
+// Home page
+// Edit HOME_CONFIG to update links and content without touching the markup.
+// =========================
+
+const HOME_CONFIG = {
+  // Course waitlist group link. Empty = falls back to WhatsApp with a waitlist message.
+  waitlistUrl: "",
+
+  // Shopify Store Building course price on its own (shown in the bundle breakdown)
+  shopifyCoursePrice: "4,500",
+
+  youtube: "https://www.youtube.com/@ziademad2023",
+  tiktok: "", // add the TikTok profile link here
+  facebook: "https://www.facebook.com/ZiadEmad2004",
+  instagram: "https://www.instagram.com/ziiademad_/",
+
+  // Partner result screenshots for the "See the results" popup: put files in /assets/home/results/
+  partners: [
+    { name: "stunning.so", views: "300K+", image: "" },
+    { name: "Z5 Code", views: "250K+", image: "" },
+    { name: "Whapi", views: "100K+", image: "" },
+    { name: "Rany AI", views: "70K+", image: "" },
+  ],
+};
+
+const HOME_LOGOS = {
+  // Row 1: stores · Row 2: content partners. `logo` = white PNG/SVG, or text when there is no logo yet
+  stores: [
+    { name: "sis.sportswear", logo: "/assets/home/logos/sis.png" },
+    { name: "Bananaa", logo: "/assets/home/logos/bananaa.png" },
+    { name: "Fur N Fit", logo: "/assets/home/logos/furnfit.png" },
+    { name: "One&All", logo: "/assets/home/logos/oneandall.png" },
+    { name: "CHANCE", logo: "/assets/home/logos/chance.png" },
+    { name: "LAIL COLLECTIVE", logo: "/assets/home/logos/lail.png" },
+    { name: "NSG", logo: "/assets/home/logos/nsg.png" },
+    { name: "Ottomani", logo: "/assets/home/logos/ottomani.png" },
+    { name: "Scrubio", logo: "/assets/home/logos/scrubio.png" },
+  ],
+  partners: [
+    { name: "stunning.so" },
+    { name: "Whapi", logo: "/assets/home/logos/whapi.png" },
+    { name: "Z5 Code" },
+    { name: "Rany AI" },
+    { name: "AdProfit Tracker" },
+    { name: "SAFI" },
+    { name: "Route Academy", logo: "/assets/home/logos/route.png" },
+    { name: "Vertex", logo: "/assets/home/logos/vertex.png" },
+    { name: "marvelmenswear", logo: "/assets/home/logos/marvel.png" },
+  ],
+};
+
+const HOME_FEATURED = [
+  {
+    name: "sis.sportswear",
+    logo: "/assets/sis.jpg",
+    typeKey: "sis",
+    desktop: "/assets/projects/sis-desktop.webp",
+    mobile: "/assets/projects/sis-mobile.webp",
+    href: "/pages/shopify",
+  },
+  {
+    name: "Bananaa",
+    logo: "/assets/home/logos/bananaa.png",
+    logoFit: true,
+    typeKey: "bananaa",
+    desktop: "/assets/home/bananaa-desktop.webp",
+    mobile: "/assets/home/bananaa-mobile.webp",
+    still: true,
+    href: "https://bananaajoo.myshopify.com/",
+  },
+  {
+    name: "Fur N Fit",
+    logo: "/assets/home/logos/furnfit.png",
+    logoFit: true,
+    typeKey: "furnfit",
+    desktop: "/assets/home/furnfit-desktop.webp",
+    mobile: "/assets/home/furnfit-mobile.webp",
+    still: true,
+    href: "https://furnfit.store/",
+  },
+];
+
+const HOME_MORE = [
+  { name: "One&All", typeKey: "oneandall", image: "/assets/home/oneandall-thumb.webp", href: "https://oneandalleg1.myshopify.com/" },
+  { name: "CHANCE", typeKey: "chance", image: "/assets/home/chance-thumb.webp", href: "/pages/shopify" },
+  { name: "LAIL", typeKey: "lail", image: "/assets/home/lail-thumb.webp", href: "/pages/shopify" },
+  { name: "NSG", typeKey: "nsg", image: "/assets/home/nsg-thumb.webp", href: "/pages/shopify" },
+];
+
+const HOME_PLATFORMS = [
+  { key: "youtube", name: "YouTube", count: "41K", icon: "fa-brands fa-youtube", color: "#ff0033" },
+  { key: "tiktok", name: "TikTok", count: "17K", icon: "fa-brands fa-tiktok", color: "#20203a" },
+  { key: "facebook", name: "Facebook", count: "16K", icon: "fa-brands fa-facebook-f", color: "#1877f2" },
+  { key: "instagram", name: "Instagram", count: "6K", icon: "fa-brands fa-instagram", color: "#c13584" },
+];
+
+// Reviews: store owners and partners reuse the existing feedback texts (translations.<lang>.feedback.items)
+const HOME_REVIEWS = {
+  stores: [
+    { feedbackName: "sis.sportswear", roleKey: "sis" },
+    { feedbackName: "marvelmenswear", roleKey: "marvel" },
+    { feedbackName: "Vertex Store", roleKey: "vertex" },
+  ],
+  content: [
+    { feedbackName: "stunning.so", roleKey: "stunning" },
+    { feedbackName: "Whapi App", roleKey: "whapi" },
+    { feedbackName: "Route Academy", roleKey: "route" },
+  ],
+};
+
+// =========================
+// Helpers
+// =========================
+
+function homeLang() {
+  return typeof getCurrentLanguage === "function" ? getCurrentLanguage() : localStorage.getItem("lang") || "en";
+}
+
+function homeT(path, fallback = "") {
+  const dict = typeof translations !== "undefined" ? translations[homeLang()] : null;
+  const value = path.split(".").reduce((acc, key) => acc?.[key], dict?.home);
+  return value ?? fallback;
+}
+
+function homeEscape(str) {
+  return String(str).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function homeWhatsApp(message) {
+  const base = typeof whatsappLink !== "undefined" ? whatsappLink : "https://wa.me/201225699265";
+  if (!message) return base;
+  return `https://wa.me/201225699265?text=${encodeURIComponent(message)}`;
+}
+
+function homeStars(rating) {
+  return "★★★★★".slice(0, rating) + "☆☆☆☆☆".slice(0, 5 - rating);
+}
+
+// =========================
+// Renderers
+// =========================
+
+function renderHomeLogos() {
+  const item = (l) =>
+    l.logo
+      ? `<img src="${l.logo}" alt="${homeEscape(l.name)}" loading="lazy">`
+      : `<span class="hm-wordmark">${homeEscape(l.name)}</span>`;
+
+  [["hmLogosRow1", HOME_LOGOS.stores], ["hmLogosRow2", HOME_LOGOS.partners]].forEach(([id, list]) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const set = list.map(item).join("");
+    // two copies so the loop is seamless; the second is hidden from screen readers
+    el.innerHTML = `<div class="hm-marquee__set">${set}</div><div class="hm-marquee__set" aria-hidden="true">${set}</div>`;
+  });
+}
+
+function renderHomeFeatured() {
+  const el = document.getElementById("hmFeatured");
+  if (!el) return;
+
+  el.innerHTML = HOME_FEATURED.map(
+    (p) => `
+      <a class="hm-card hm-project" href="${p.href}" ${p.href.startsWith("http") ? 'target="_blank" rel="noopener noreferrer"' : ""}>
+        <div class="hm-mockup${p.still ? " is-still" : ""}" aria-hidden="true">
+          <div class="hm-laptop">
+            <div class="hm-laptop__screen"><div class="hm-screen" style="background-image:url('${p.desktop}')"></div></div>
+            <div class="hm-laptop__base"></div>
+          </div>
+          <div class="hm-phone"><div class="hm-screen hm-screen--mobile" style="background-image:url('${p.mobile}')"></div></div>
+        </div>
+        <div class="hm-project__body">
+          <span class="hm-project__logo${p.logoFit ? " is-fit" : ""}"><img src="${p.logo}" alt="" loading="lazy"></span>
+          <span class="hm-project__info"><b>${homeEscape(p.name)}</b><small>${homeEscape(homeT(`work.${p.typeKey}`))}</small></span>
+        </div>
+      </a>`
+  ).join("");
+
+  observeHomeMockups(el);
+}
+
+function renderHomeMore() {
+  const el = document.getElementById("hmMore");
+  if (!el) return;
+
+  el.innerHTML = HOME_MORE.map(
+    (p) => `
+      <a class="hm-card hm-thumb" href="${p.href}" ${p.href.startsWith("http") ? 'target="_blank" rel="noopener noreferrer"' : ""}>
+        <img src="${p.image}" alt="${homeEscape(p.name)}" loading="lazy">
+        <span><b>${homeEscape(p.name)}</b><small>${homeEscape(homeT(`work.${p.typeKey}`))}</small></span>
+      </a>`
+  ).join("");
+}
+
+function renderHomePlatforms() {
+  const el = document.getElementById("hmPlatforms");
+  if (!el) return;
+
+  el.innerHTML = HOME_PLATFORMS.map((p) => {
+    const href = HOME_CONFIG[p.key];
+    const tag = href ? "a" : "div";
+    const attrs = href ? `href="${href}" target="_blank" rel="noopener noreferrer"` : "";
+    return `
+      <${tag} class="hm-tile hm-platform" ${attrs}>
+        <span class="hm-platform__icon" style="background:${p.color}"><i class="${p.icon}"></i></span>
+        <span><b>${p.count}</b><small>${p.name}</small></span>
+      </${tag}>`;
+  }).join("");
+
+  const topics = document.getElementById("hmTopics");
+  if (topics) {
+    topics.innerHTML = (homeT("content.topics", []) || []).map((t) => `<span class="hm-chip">${homeEscape(t)}</span>`).join("");
+  }
+}
+
+function renderHomePartners() {
+  const list = document.getElementById("hmPartners");
+  if (list) {
+    list.innerHTML = HOME_CONFIG.partners
+      .map((p) => `<div class="hm-partner-row"><span>${homeEscape(p.name)}</span><b class="hm-green">${p.views}</b></div>`)
+      .join("");
+  }
+
+  const grid = document.getElementById("hmResultsGrid");
+  if (grid) {
+    grid.innerHTML = HOME_CONFIG.partners
+      .map(
+        (p) => `
+        <figure class="hm-result">
+          ${
+            p.image
+              ? `<img src="${p.image}" alt="${homeEscape(p.name)} results" loading="lazy">`
+              : `<div class="hm-result__ph">${homeEscape(homeT("content.soon", "Screenshot soon"))}</div>`
+          }
+          <figcaption><span>${homeEscape(p.name)}</span><b class="hm-green">${p.views}</b></figcaption>
+        </figure>`
+      )
+      .join("");
+  }
+}
+
+let homeReviewTab = "stores";
+
+function renderHomeReviews() {
+  const el = document.getElementById("hmReviews");
+  if (!el) return;
+
+  const lang = homeLang();
+  const feedback = (typeof translations !== "undefined" && translations[lang]?.feedback?.items) || [];
+  let cards = [];
+
+  if (homeReviewTab === "students") {
+    cards = (homeT("reviews.students", []) || []).map((s) => ({
+      name: s.name,
+      text: s.text,
+      rating: 5,
+      role: homeT("reviews.roles.student"),
+    }));
+  } else {
+    cards = HOME_REVIEWS[homeReviewTab]
+      .map((r) => {
+        const f = feedback.find((item) => item.name === r.feedbackName);
+        if (!f) return null;
+        return { name: f.name, text: f.text, rating: f.rating, avatar: f.avatar, role: homeT(`reviews.roles.${r.roleKey}`) };
+      })
+      .filter(Boolean);
+  }
+
+  el.innerHTML = cards
+    .map(
+      (c) => `
+      <article class="hm-card hm-review">
+        <span class="hm-stars" aria-label="${c.rating}/5">${homeStars(c.rating)}</span>
+        <p>“${homeEscape(c.text)}”</p>
+        <div class="hm-review__who">
+          ${
+            c.avatar
+              ? `<img src="${c.avatar}" alt="" loading="lazy">`
+              : `<span class="hm-review__initial">${homeEscape(c.name.charAt(0))}</span>`
+          }
+          <span><b>${homeEscape(c.name)}</b><small>${homeEscape(c.role)}</small></span>
+        </div>
+      </article>`
+    )
+    .join("");
+
+  el.scrollLeft = 0;
+}
+
+function setHomeReviewTab(tab) {
+  homeReviewTab = tab;
+  document.querySelectorAll("#hmReviewTabs .hm-tab").forEach((btn) => {
+    const on = btn.dataset.tab === tab;
+    btn.classList.toggle("is-active", on);
+    btn.setAttribute("aria-selected", String(on));
+  });
+  renderHomeReviews();
+}
+
+function applyHomeLinks() {
+  const lang = homeLang();
+  document.querySelectorAll(".js-whatsapp").forEach((a) => {
+    a.href = homeWhatsApp();
+  });
+
+  const waitlistMsg =
+    lang === "ar"
+      ? "السلام عليكم، عايز أنضم للويت ليست بتاعة كورس Shopify."
+      : "Hi Ziad, I'd like to join the Shopify course waitlist.";
+  document.querySelectorAll(".js-waitlist").forEach((a) => {
+    a.href = HOME_CONFIG.waitlistUrl || homeWhatsApp(waitlistMsg);
+  });
+
+  document.querySelectorAll(".js-shopify-price").forEach((el) => {
+    el.textContent = HOME_CONFIG.shopifyCoursePrice;
+  });
+}
+
+// =========================
+// Mockup playback: screens scroll only while visible
+// =========================
+
+let homeMockupObserver = null;
+
+function observeHomeMockups(root) {
+  const mockups = root.querySelectorAll(".hm-mockup:not(.is-still)");
+  if (!("IntersectionObserver" in window)) {
+    mockups.forEach((m) => m.classList.add("is-playing"));
+    return;
+  }
+  if (!homeMockupObserver) {
+    homeMockupObserver = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.target.classList.toggle("is-playing", e.isIntersecting)),
+      { threshold: 0.4 }
+    );
+  }
+  mockups.forEach((m) => homeMockupObserver.observe(m));
+}
+
+// =========================
+// Results modal
+// =========================
+
+function bindHomeModal() {
+  const modal = document.getElementById("hmResultsModal");
+  const openBtn = document.getElementById("hmResultsOpen");
+  if (!modal || !openBtn) return;
+
+  const close = () => {
+    modal.hidden = true;
+    document.body.classList.remove("hm-modal-open");
+    openBtn.focus();
+  };
+
+  openBtn.addEventListener("click", () => {
+    modal.hidden = false;
+    document.body.classList.add("hm-modal-open");
+    modal.querySelector(".hm-modal__close")?.focus();
+  });
+
+  modal.querySelectorAll("[data-close]").forEach((el) => el.addEventListener("click", close));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modal.hidden) close();
+  });
+}
+
+// =========================
+// Init
+// =========================
+
+function renderHomePage() {
+  renderHomeLogos();
+  renderHomeFeatured();
+  renderHomeMore();
+  renderHomePlatforms();
+  renderHomePartners();
+  renderHomeReviews();
+  applyHomeLinks();
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderHomePage();
+  bindHomeModal();
+
+  document.querySelectorAll("#hmReviewTabs .hm-tab").forEach((btn) => {
+    btn.addEventListener("click", () => setHomeReviewTab(btn.dataset.tab));
+  });
+
+  document.querySelectorAll(".js-students-tab").forEach((a) => {
+    a.addEventListener("click", () => setHomeReviewTab("students"));
+  });
+});
+
+document.addEventListener("languagechange", renderHomePage);

@@ -9,6 +9,13 @@ const translations = {
       homeAriaLabel: "Go to home",
       menuAriaLabel: "Open menu",
       changeLanguageAriaLabel: "Change language",
+      work: "Work",
+      content: "Content",
+      academy: "Academy",
+      reviews: "Reviews",
+      letsTalk: "Let's talk",
+      menu: "Menu",
+      closeMenu: "Close menu",
     },
 
     hero: {
@@ -120,8 +127,21 @@ const translations = {
 
     footer: {
       text: "Building modern websites, Shopify experiences, and digital content with a clean premium touch.",
-      copy: "© 2024 - All Rights Reserved.",
+      copy: "© 2026 Ziad Emad",
+      tagline: "E-commerce stores, websites & content.",
+      madeIn: "Made in Egypt · ziademad.co",
+      explore: "Explore",
+      services: "Services",
+      contactTitle: "Contact",
+      linkStores: "E-commerce stores",
+      linkWebsites: "Websites",
+      linkVideos: "App reviews",
+      linkCourse: "ZE Academy",
+      linkWhatsapp: "WhatsApp",
+      linkConsult: "Free consultation",
+      linkContact: "Contact page",
       socials: {
+        tiktok: "TikTok",
         youtube: "YouTube",
         linkedin: "LinkedIn",
         instagram: "Instagram",
@@ -537,6 +557,13 @@ studentFeedback: {
       homeAriaLabel: "اذهب إلى الرئيسية",
       menuAriaLabel: "افتح القائمة",
       changeLanguageAriaLabel: "تغيير اللغة",
+      work: "أعمالي",
+      content: "المحتوى",
+      academy: "الأكاديمية",
+      reviews: "التقييمات",
+      letsTalk: "يلا نتكلم",
+      menu: "القائمة",
+      closeMenu: "اقفل القائمة",
     },
 
     hero: {
@@ -647,8 +674,21 @@ studentFeedback: {
 
     footer: {
       text: "ببني مواقع عصرية وتجارب Shopify ومحتوى رقمي بشكل احترافي وبلمسة نظيفة ومميزة.",
-      copy: "© 2024 - جميع الحقوق محفوظة.",
+      copy: "© 2026 زياد عماد",
+      tagline: "متاجر إلكترونية ومواقع ومحتوى.",
+      madeIn: "صُنع في مصر · ziademad.co",
+      explore: "استكشف",
+      services: "الخدمات",
+      contactTitle: "تواصل",
+      linkStores: "متاجر إلكترونية",
+      linkWebsites: "مواقع",
+      linkVideos: "ريفيوهات تطبيقات",
+      linkCourse: "ZE Academy",
+      linkWhatsapp: "واتساب",
+      linkConsult: "استشارة مجانية",
+      linkContact: "صفحة التواصل",
       socials: {
+        tiktok: "تيك توك",
         youtube: "يوتيوب",
         linkedin: "لينكد إن",
         instagram: "إنستجرام",

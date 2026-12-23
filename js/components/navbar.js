@@ -1,14 +1,19 @@
+// =========================
+// Navbar (shared by every page)
+// =========================
+
 const navLinks = [
-  {
-    labelKey: "nav.services",
-    fallback: "Services",
-    href: "/#services",
-    children: [
-      { labelKey: "nav.shopifyWork", fallback: "Shopify Work", href: "/pages/shopify", icon: "fa-brands fa-shopify" },
-    ],
-  },
-  { labelKey: "nav.courses", fallback: "Courses", href: "/pages/course" },
-  { labelKey: "nav.contact", fallback: "Contact", href: "/pages/contact" },
+  { id: "work", labelKey: "nav.work", fallback: "Work", href: "/#work" },
+  { id: "content", labelKey: "nav.content", fallback: "Content", href: "/#content" },
+  { id: "academy", labelKey: "nav.academy", fallback: "Academy", href: "/#academy" },
+  { id: "reviews", labelKey: "nav.reviews", fallback: "Reviews", href: "/#reviews" },
+];
+
+// Extra links shown only in the mobile menu
+const navMenuExtras = [
+  { labelKey: "nav.shopifyWork", fallback: "Shopify Work", href: "/pages/shopify", icon: "fa-brands fa-shopify" },
+  { labelKey: "nav.courses", fallback: "Courses", href: "/pages/course", icon: "fa-solid fa-graduation-cap" },
+  { labelKey: "nav.contact", fallback: "Contact", href: "/pages/contact", icon: "fa-regular fa-envelope" },
 ];
 
 const homeLink = "/#home";
@@ -63,49 +68,12 @@ function getTranslatedText(dict, key, fallback) {
 }
 
 function getLanguageToggleLabel(lang) {
-  return lang === "en" ? "العربية" : "EN";
+  return lang === "en" ? "عربي" : "EN";
 }
 
-// =========================
-// Generate Links
-// =========================
-
-function generateLinks(className, dict) {
-  const isMobile = className === "mobile-menu-link";
-
-  return navLinks
-    .map((link) => {
-      const label = getTranslatedText(dict, link.labelKey, link.fallback);
-
-      if (!link.children || !link.children.length) {
-        return `<a href="${link.href}" class="${className}">${label}</a>`;
-      }
-
-      const children = link.children
-        .map((child) => {
-          const childLabel = getTranslatedText(dict, child.labelKey, child.fallback);
-          const icon = child.icon ? `<i class="${child.icon}"></i>` : "";
-
-          return isMobile
-            ? `<a href="${child.href}" class="mobile-menu-link mobile-menu-sublink">${icon}<span>${childLabel}</span></a>`
-            : `<a href="${child.href}" class="nav-dropdown__link">${icon}<span>${childLabel}</span></a>`;
-        })
-        .join("");
-
-      if (isMobile) {
-        return `<a href="${link.href}" class="${className}">${label}</a>${children}`;
-      }
-
-      return `
-        <div class="nav-dropdown">
-          <a href="${link.href}" class="${className} nav-dropdown__toggle">
-            ${label}
-            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
-          </a>
-          <div class="nav-dropdown__menu">${children}</div>
-        </div>`;
-    })
-    .join("");
+function isHomePage() {
+  const path = window.location.pathname.replace(/\/index(\.html)?$/, "/");
+  return path === "/" || path === "";
 }
 
 // =========================
@@ -115,64 +83,54 @@ function generateLinks(className, dict) {
 function getNavbarTemplate() {
   const lang = safeGetCurrentLanguage();
   const dict = getNavbarDictionary();
-
-  const consultationText = getTranslatedText(
-    dict,
-    "nav.freeConsultation",
-    "Free Consultation"
-  );
-
-  const homeAria = getTranslatedText(dict, "nav.homeAriaLabel", "Go to home");
-  const menuAria = getTranslatedText(dict, "nav.menuAriaLabel", "Open menu");
-  const changeLanguageAria = getTranslatedText(
-    dict,
-    "nav.changeLanguageAriaLabel",
-    "Change language"
-  );
+  const t = (key, fallback) => getTranslatedText(dict, key, fallback);
 
   const languageLabel = getLanguageToggleLabel(lang);
+  const changeLanguageAria = t("nav.changeLanguageAriaLabel", "Change language");
+  const onHome = isHomePage();
+
+  const links = navLinks
+    .map((link) => {
+      const href = onHome ? `#${link.id}` : link.href;
+      return `<a href="${href}" class="nav-link" data-section="${link.id}">${t(link.labelKey, link.fallback)}</a>`;
+    })
+    .join("");
+
+  const menuLinks = navLinks
+    .map((link) => {
+      const href = onHome ? `#${link.id}` : link.href;
+      return `<a href="${href}" class="mobile-menu-link">${t(link.labelKey, link.fallback)}</a>`;
+    })
+    .join("");
+
+  const menuExtras = navMenuExtras
+    .map(
+      (link) =>
+        `<a href="${link.href}" class="mobile-menu-link mobile-menu-link--extra"><i class="${link.icon}" aria-hidden="true"></i>${t(link.labelKey, link.fallback)}</a>`
+    )
+    .join("");
 
   return `
     <header class="site-header">
-      <div class="container">
-        <div class="navbar">
-          <a href="${homeLink}" class="logo">ZIAD</a>
+      <div class="nav-pill">
+        <a href="${onHome ? "#home" : homeLink}" class="logo" aria-label="${t("nav.homeAriaLabel", "Go to home")}">ZIAD</a>
 
-          <nav class="nav-desktop">
-            ${generateLinks("nav-link", dict)}
-            <a href="${whatsappLink}" class="consultation-btn" target="_blank" rel="noopener noreferrer">
-              ${consultationText}
-            </a>
-          </nav>
+        <nav class="nav-desktop" aria-label="Main">${links}</nav>
 
-          <button id="langToggle" class="lang-toggle-btn" type="button" aria-label="${changeLanguageAria}">
-            <span>${languageLabel}</span>
+        <div class="nav-actions">
+          <button class="lang-toggle-btn" type="button" aria-label="${changeLanguageAria}" lang="${lang === "en" ? "ar" : "en"}">${languageLabel}</button>
+          <a href="${whatsappLink}" class="nav-cta" target="_blank" rel="noopener noreferrer">${t("nav.letsTalk", "Let's talk")}</a>
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="${t("nav.menuAriaLabel", "Open menu")}">
+            <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span></span>
+            <span class="menu-toggle__label">${t("nav.menu", "Menu")}</span>
           </button>
-
-          <div class="nav-mobile">
-            <a href="${homeLink}" class="mobile-icon-btn home-btn" aria-label="${homeAria}">
-              <i class="fa-solid fa-house"></i>
-            </a>
-
-            <a href="${whatsappLink}" class="consultation-btn" target="_blank" rel="noopener noreferrer">
-              ${consultationText}
-            </a>
-
-            <div class="mobile-actions-group">
-              <button class="mobile-icon-btn menu-toggle" type="button" aria-label="${menuAria}">
-                <i class="fa-solid fa-ellipsis"></i>
-              </button>
-
-              <button id="langToggleMobile" class="lang-toggle-btn lang-toggle-btn--mobile" type="button" aria-label="${changeLanguageAria}">
-                <span>${languageLabel}</span>
-              </button>
-            </div>
-          </div>
         </div>
+      </div>
 
-        <div class="mobile-menu" id="mobileMenu">
-          ${generateLinks("mobile-menu-link", dict)}
-        </div>
+      <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu__links">${menuLinks}</div>
+        <div class="mobile-menu__extras">${menuExtras}</div>
+        <a href="${whatsappLink}" class="mobile-menu__cta" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>${t("nav.letsTalk", "Let's talk")}</a>
       </div>
     </header>
   `;
@@ -182,23 +140,48 @@ function getNavbarTemplate() {
 // Events
 // =========================
 
+let navSectionObserver = null;
+
+function bindActiveSection(navbarContainer) {
+  if (!isHomePage() || !("IntersectionObserver" in window)) return;
+
+  const links = navbarContainer.querySelectorAll(".nav-link[data-section]");
+  const setActive = (id) => links.forEach((a) => a.classList.toggle("is-active", a.dataset.section === id));
+
+  if (navSectionObserver) navSectionObserver.disconnect();
+  navSectionObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) setActive(entry.target.id);
+      });
+    },
+    { rootMargin: "-45% 0px -50% 0px" }
+  );
+
+  navLinks.forEach((link) => {
+    const section = document.getElementById(link.id);
+    if (section) navSectionObserver.observe(section);
+  });
+}
+
 function bindNavbarEvents(navbarContainer) {
   const header = navbarContainer.querySelector(".site-header");
-  const langBtns = navbarContainer.querySelectorAll("#langToggle, #langToggleMobile");
+  const langBtn = navbarContainer.querySelector(".lang-toggle-btn");
   const menuToggle = navbarContainer.querySelector(".menu-toggle");
   const mobileMenu = navbarContainer.querySelector("#mobileMenu");
+  const dict = getNavbarDictionary();
 
   if (header) {
     const handleScroll = () => {
-      header.classList.toggle("scrolled", window.scrollY > 40);
+      header.classList.toggle("scrolled", window.scrollY > 20);
     };
 
     handleScroll();
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
   }
 
-  langBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
+  if (langBtn) {
+    langBtn.addEventListener("click", () => {
       const current = safeGetCurrentLanguage();
       const next = current === "en" ? "ar" : "en";
 
@@ -221,25 +204,36 @@ function bindNavbarEvents(navbarContainer) {
       if (typeof initFooter === "function") {
         initFooter();
       }
-    });
-  });
 
-  if (menuToggle && mobileMenu) {
-    menuToggle.addEventListener("click", (e) => {
-      e.stopPropagation();
-      mobileMenu.classList.toggle("active");
-    });
-
-    mobileMenu.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        mobileMenu.classList.remove("active");
-      });
-    });
-
-    document.addEventListener("click", () => {
-      mobileMenu.classList.remove("active");
+      document.dispatchEvent(new CustomEvent("languagechange", { detail: next }));
     });
   }
+
+  if (menuToggle && mobileMenu) {
+    const setOpen = (open) => {
+      mobileMenu.classList.toggle("active", open);
+      header.classList.toggle("menu-open", open);
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute(
+        "aria-label",
+        open ? getTranslatedText(dict, "nav.closeMenu", "Close menu") : getTranslatedText(dict, "nav.menuAriaLabel", "Open menu")
+      );
+    };
+
+    menuToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setOpen(!mobileMenu.classList.contains("active"));
+    });
+
+    mobileMenu.addEventListener("click", (e) => e.stopPropagation());
+    mobileMenu.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setOpen(false)));
+    document.addEventListener("click", () => setOpen(false));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") setOpen(false);
+    });
+  }
+
+  bindActiveSection(navbarContainer);
 }
 
 // =========================
