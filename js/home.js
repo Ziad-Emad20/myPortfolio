@@ -25,7 +25,7 @@ const HOME_CONFIG = {
   ],};
 
 const HOME_LOGOS = {
-  // Row 1: stores · Row 2: content partners. `logo` = white PNG/SVG, or text when there is no logo yet.
+  // Row 1: stores · Row 2: content partners. `logo` = white PNG/SVG; `text` = a wordmark shown next to an icon-only logo.
   // `square: true` = a near-square mark, shown a little taller so it reads at the same weight.
   stores: [
     { name: "sis.sportswear", logo: "/assets/home/logos/sis.png", square: true },
@@ -42,19 +42,20 @@ const HOME_LOGOS = {
     { name: "Casa algodón", logo: "/assets/home/logos/casa-algodon.png" },
     { name: "Scrubio", logo: "/assets/home/logos/scrubio.png", square: true },
     { name: "GOALDEN", logo: "/assets/home/logos/goalden.png" },
-    { name: "Perfume brand", logo: "/assets/home/logos/perfume-emblem.png", square: true },
+    { name: "Essence Perfume", logo: "/assets/home/logos/essence.png", square: true },
+    { name: "NAMARQ", logo: "/assets/home/logos/namarq.png" },
     { name: "Chicago Roadside Assistance", logo: "/assets/home/logos/chicago-roadside.png" },
     { name: "Vertex Store", logo: "/assets/home/logos/vertex.png" },
     { name: "marvelmenswear", logo: "/assets/home/logos/marvel.png" },
   ],
   partners: [
-    { name: "stunning.so" },
+    { name: "stunning.so", logo: "/assets/home/logos/stunning.png", text: "stunning" },
     { name: "Whapi", logo: "/assets/home/logos/whapi.png", square: true },
-    { name: "Z5 Code" },
+    { name: "Z5 Code", logo: "/assets/home/logos/z5-code.png", text: "Code" },
     { name: "BLACKBOX.AI", logo: "/assets/home/logos/blackbox.png" },
-    { name: "Ryne AI" },
+    { name: "Ryne AI", logo: "/assets/home/logos/ryne-ai.png", text: "Ryne" },
     { name: "AdProfit Tracker", logo: "/assets/home/logos/adprofit.png" },
-    { name: "School PLUS+" },
+    { name: "School PLUS+", logo: "/assets/home/logos/school-plus.png", text: "School PLUS+" },
     { name: "Safi", logo: "/assets/home/logos/safi.png" },
     { name: "Route AI", logo: "/assets/home/logos/route-ai.png" },
     { name: "Digital Profit", logo: "/assets/home/logos/digital-profit.png" },
@@ -154,7 +155,9 @@ function homeStars(rating) {
 
 function renderHomeLogos() {
   const item = (l) =>
-    l.logo
+    l.logo && l.text
+      ? `<span class="hm-logo-combo" title="${homeEscape(l.name)}"><img src="${l.logo}" alt="" loading="lazy"><span class="hm-wordmark">${homeEscape(l.text)}</span></span>`
+      : l.logo
       ? `<img src="${l.logo}" alt="${homeEscape(l.name)}" loading="lazy"${l.square ? ' class="is-square"' : ""}>`
       : `<span class="hm-wordmark">${homeEscape(l.name)}</span>`;
 

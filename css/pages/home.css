@@ -581,6 +581,16 @@ body.rtl .hm-float--views {
     height: 50px;
 }
 
+.hm-logo-combo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.hm-marquee .hm-logo-combo img {
+    height: 36px;
+}
+
 .hm-wordmark {
     font-size: 23px;
     font-weight: 700;
@@ -1776,7 +1786,17 @@ body.hm-modal-open {
         height: 38px;
     }
 
-    .hm-wordmark {
+    .hm-logo-combo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.hm-marquee .hm-logo-combo img {
+    height: 36px;
+}
+
+.hm-wordmark {
         font-size: 18px;
     }
 
