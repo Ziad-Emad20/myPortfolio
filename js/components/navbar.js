@@ -2,19 +2,32 @@
 // Navbar (shared by every page)
 // =========================
 
+// Section links (id) scroll on the home page; page links (page) always open their page.
 const navLinks = [
   { id: "work", labelKey: "nav.work", fallback: "Work", href: "/#work" },
   { id: "content", labelKey: "nav.content", fallback: "Content", href: "/#content" },
-  { id: "academy", labelKey: "nav.academy", fallback: "Academy", href: "/#academy" },
+  { page: "course", labelKey: "nav.course", fallback: "Course", href: "/pages/course" },
   { id: "reviews", labelKey: "nav.reviews", fallback: "Reviews", href: "/#reviews" },
+  { page: "contact", labelKey: "nav.contact", fallback: "Contact", href: "/pages/contact" },
 ];
 
 // Extra links shown only in the mobile menu
 const navMenuExtras = [
   { labelKey: "nav.shopifyWork", fallback: "Shopify Work", href: "/pages/shopify", icon: "fa-brands fa-shopify" },
-  { labelKey: "nav.courses", fallback: "Courses", href: "/pages/course", icon: "fa-solid fa-graduation-cap" },
-  { labelKey: "nav.contact", fallback: "Contact", href: "/pages/contact", icon: "fa-regular fa-envelope" },
 ];
+
+function currentPageKey() {
+  const path = window.location.pathname.replace(/\.html$/, "").replace(/\/$/, "");
+  if (path.endsWith("/pages/course")) return "course";
+  if (path.endsWith("/pages/contact")) return "contact";
+  if (path.endsWith("/pages/shopify")) return "shopify";
+  return "";
+}
+
+function navHref(link, onHome) {
+  if (link.page) return link.href;
+  return onHome ? `#${link.id}` : link.href;
+}
 
 const homeLink = "/#home";
 
@@ -89,17 +102,19 @@ function getNavbarTemplate() {
   const changeLanguageAria = t("nav.changeLanguageAriaLabel", "Change language");
   const onHome = isHomePage();
 
+  const pageKey = currentPageKey();
   const links = navLinks
     .map((link) => {
-      const href = onHome ? `#${link.id}` : link.href;
-      return `<a href="${href}" class="nav-link" data-section="${link.id}">${t(link.labelKey, link.fallback)}</a>`;
+      const active = link.page && link.page === pageKey;
+      const attrs = link.id ? ` data-section="${link.id}"` : "";
+      return `<a href="${navHref(link, onHome)}" class="nav-link${active ? " is-active" : ""}"${attrs}${active ? ' aria-current="page"' : ""}>${t(link.labelKey, link.fallback)}</a>`;
     })
     .join("");
 
   const menuLinks = navLinks
     .map((link) => {
-      const href = onHome ? `#${link.id}` : link.href;
-      return `<a href="${href}" class="mobile-menu-link">${t(link.labelKey, link.fallback)}</a>`;
+      const active = link.page && link.page === pageKey;
+      return `<a href="${navHref(link, onHome)}" class="mobile-menu-link${active ? " is-active" : ""}"${active ? ' aria-current="page"' : ""}>${t(link.labelKey, link.fallback)}</a>`;
     })
     .join("");
 
