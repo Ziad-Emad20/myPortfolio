@@ -434,7 +434,6 @@ function initHomeSlider(rail) {
   let pages = 0;
   let pending = false;
 
-  const rtl = () => getComputedStyle(rail).direction === "rtl";
   const step = () => {
     const card = rail.firstElementChild;
     if (!card) return rail.clientWidth;
@@ -442,7 +441,8 @@ function initHomeSlider(rail) {
     return card.getBoundingClientRect().width + gap;
   };
   const go = (page) => {
-    rail.scrollTo({ left: page * step() * (rtl() ? -1 : 1), behavior: "smooth" });
+    const points = homeSnapPoints(rail);
+    if (points.length) homeGlide(rail, points[Math.max(0, Math.min(points.length - 1, page))]);
   };
 
   const update = () => {
@@ -586,8 +586,62 @@ function observeHomeMockups(root) {
 }
 
 // =========================
-// Mouse drag for carousels (touch already swipes natively)
+// Carousel motion: one eased glide used by mouse drag, arrows and dots,
+// so every move lands softly on a card instead of jumping.
+// (Touch keeps the phone's own native scrolling.)
 // =========================
+
+const homeEase = (t) => 1 - Math.pow(1 - t, 4);
+
+function homeIsRtl(el) {
+  return getComputedStyle(el).direction === "rtl";
+}
+
+// scrollLeft values where a card lines up with the start of the rail
+function homeSnapPoints(el) {
+  const rtl = homeIsRtl(el);
+  const box = el.getBoundingClientRect();
+  const pad = parseFloat(getComputedStyle(el).scrollPaddingInlineStart) || 0;
+  const max = el.scrollWidth - el.clientWidth;
+  const clamp = (v) => (rtl ? Math.min(0, Math.max(-max, v)) : Math.max(0, Math.min(max, v)));
+  return [...el.children].map((child) => {
+    const r = child.getBoundingClientRect();
+    const delta = rtl ? r.right - (box.right - pad) : r.left - (box.left + pad);
+    return clamp(el.scrollLeft + delta);
+  });
+}
+
+function homeGlide(el, target, duration) {
+  cancelAnimationFrame(el._glide || 0);
+  const from = el.scrollLeft;
+  const dist = target - from;
+  if (Math.abs(dist) < 1) {
+    el.classList.remove("is-gliding");
+    return;
+  }
+  const time = duration || Math.min(820, 380 + Math.abs(dist) * 0.45);
+  const start = performance.now();
+  el.classList.add("is-gliding");
+  const step = (now) => {
+    const t = Math.min(1, (now - start) / time);
+    el.scrollLeft = from + dist * homeEase(t);
+    if (t < 1) el._glide = requestAnimationFrame(step);
+    else el.classList.remove("is-gliding");
+  };
+  el._glide = requestAnimationFrame(step);
+}
+
+function homeStopGlide(el) {
+  cancelAnimationFrame(el._glide || 0);
+  el.classList.remove("is-gliding");
+}
+
+function homeGlideToNearest(el, projected) {
+  const points = homeSnapPoints(el);
+  if (!points.length) return;
+  const target = points.reduce((best, p) => (Math.abs(p - projected) < Math.abs(best - projected) ? p : best), points[0]);
+  homeGlide(el, target);
+}
 
 function enableDragScroll(el) {
   if (!el || el.dataset.drag === "on") return;
@@ -597,54 +651,57 @@ function enableDragScroll(el) {
   let startScroll = 0;
   let moved = false;
   let active = false;
-  let lastX = 0;
-  let lastT = 0;
-  let velocity = 0;
+  let samples = [];
 
   const updateDraggable = () => el.classList.toggle("is-draggable", el.scrollWidth > el.clientWidth + 2);
   updateDraggable();
-  window.addEventListener("resize", updateDraggable);
+  if ("ResizeObserver" in window) new ResizeObserver(updateDraggable).observe(el);
   new MutationObserver(updateDraggable).observe(el, { childList: true });
 
   el.addEventListener("pointerdown", (e) => {
     if (e.pointerType !== "mouse" || e.button !== 0 || !el.classList.contains("is-draggable")) return;
+    homeStopGlide(el);
     active = true;
     moved = false;
-    startX = lastX = e.clientX;
-    lastT = e.timeStamp;
-    velocity = 0;
+    startX = e.clientX;
     startScroll = el.scrollLeft;
+    samples = [{ x: e.clientX, t: e.timeStamp }];
   });
 
   el.addEventListener("pointermove", (e) => {
     if (!active) return;
     const dx = e.clientX - startX;
-    if (!moved && Math.abs(dx) > 5) {
+    if (!moved) {
+      if (Math.abs(dx) < 5) return;
       moved = true;
       el.classList.add("is-dragging");
       el.setPointerCapture(e.pointerId);
     }
-    if (!moved) return;
-    const dt = Math.max(e.timeStamp - lastT, 1);
-    velocity = velocity * 0.6 + ((e.clientX - lastX) / dt) * 0.4;
-    lastX = e.clientX;
-    lastT = e.timeStamp;
+    samples.push({ x: e.clientX, t: e.timeStamp });
+    if (samples.length > 6) samples.shift();
+    // a little resistance past the ends feels better than a hard stop
     el.scrollLeft = startScroll - dx;
   });
 
   const end = (e) => {
     if (!active) return;
     active = false;
-    if (moved) {
-      el.classList.remove("is-dragging");
-      if (el.hasPointerCapture?.(e.pointerId)) el.releasePointerCapture(e.pointerId);
-      // a flick carries on, then snaps to the nearest card
-      const fling = Math.max(-1, Math.min(1, velocity)) * 420;
-      el.scrollBy({ left: -fling, behavior: "smooth" });
-    }
+    if (!moved) return;
+    if (el.hasPointerCapture?.(e.pointerId)) el.releasePointerCapture(e.pointerId);
+    // velocity from the last ~100ms of movement, in px per ms
+    const last = samples[samples.length - 1];
+    const first = samples.find((s) => last.t - s.t <= 100) || samples[0];
+    const v = last.t > first.t ? (last.x - first.x) / (last.t - first.t) : 0;
+    const projected = el.scrollLeft - Math.max(-3, Math.min(3, v)) * 260;
+    el.classList.remove("is-dragging");
+    homeGlideToNearest(el, projected);
   };
   el.addEventListener("pointerup", end);
   el.addEventListener("pointercancel", end);
+
+  // the user's own wheel or touch stops a glide right away
+  el.addEventListener("wheel", () => homeStopGlide(el), { passive: true });
+  el.addEventListener("touchstart", () => homeStopGlide(el), { passive: true });
 
   // a drag shouldn't open the card it started on
   el.addEventListener(
