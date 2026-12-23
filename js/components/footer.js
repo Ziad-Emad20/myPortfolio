@@ -6,7 +6,7 @@
 const socialLinks = [
   {
     key: "tiktok",
-    href: "",
+    href: "https://www.tiktok.com/@ziademad2023",
     icon: "fa-brands fa-tiktok",
   },
   {

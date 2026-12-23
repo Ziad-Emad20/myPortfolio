@@ -11,7 +11,7 @@ const HOME_CONFIG = {
   shopifyCoursePrice: "4,500",
 
   youtube: "https://www.youtube.com/@ziademad2023",
-  tiktok: "", // add the TikTok profile link here
+  tiktok: "https://www.tiktok.com/@ziademad2023",
   facebook: "https://www.facebook.com/ZiadEmad2004",
   instagram: "https://www.instagram.com/ziiademad_/",
 
