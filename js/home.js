@@ -73,7 +73,7 @@ const HOME_FEATURED = [
   },
   {
     name: "Bananaa",
-    logo: "/assets/home/logos/bananaa.png",
+    logo: "/assets/home/avatars/bananaa.png",
     logoFit: true,
     typeKey: "bananaa",
     desktop: "/assets/home/bananaa-desktop.webp",
@@ -83,8 +83,7 @@ const HOME_FEATURED = [
   },
   {
     name: "Fur N Fit",
-    logo: "/assets/home/logos/furnfit-mark.png",
-    logoFit: true,
+    logo: "/assets/home/avatars/furnfit.png",
     typeKey: "furnfit",
     desktop: "/assets/home/furnfit-desktop.webp",
     mobile: "/assets/home/furnfit-mobile.webp",
@@ -123,9 +122,9 @@ const HOME_REVIEWS = {
   ],
   content: [
     { feedbackName: "stunning.so", roleKey: "stunning" },
-    { key: "z5", avatar: "/assets/home/logos/z5-code.png", logo: true },
-    { key: "ryne", avatar: "/assets/home/logos/ryne-ai.png", logo: true },
-    { key: "school", avatar: "/assets/home/logos/school-plus.png", logo: true },
+    { key: "z5", avatar: "/assets/home/avatars/z5.png" },
+    { key: "ryne", avatar: "/assets/home/avatars/ryne.png" },
+    { key: "school", avatar: "/assets/home/avatars/school.png" },
     { feedbackName: "Whapi App", roleKey: "whapi" },
     { feedbackName: "Route Academy", roleKey: "route" },
   ],
@@ -424,8 +423,8 @@ function initHomeSlider(rail) {
   nav.innerHTML = `
     <div class="hm-dots" role="tablist"></div>
     <div class="hm-slider-arrows">
-      <button class="hm-slider-btn" type="button" data-dir="-1" aria-label="Previous"><i class="hm-tri hm-tri--back fa-solid fa-play" aria-hidden="true"></i></button>
-      <button class="hm-slider-btn" type="button" data-dir="1" aria-label="Next"><i class="hm-tri fa-solid fa-play" aria-hidden="true"></i></button>
+      <button class="hm-slider-btn" type="button" data-dir="-1" aria-label="Previous"><i class="hm-chev fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+      <button class="hm-slider-btn" type="button" data-dir="1" aria-label="Next"><i class="hm-chev fa-solid fa-chevron-right" aria-hidden="true"></i></button>
     </div>`;
   rail.after(nav);
 
@@ -636,13 +635,6 @@ function homeStopGlide(el) {
   el.classList.remove("is-gliding");
 }
 
-function homeGlideToNearest(el, projected) {
-  const points = homeSnapPoints(el);
-  if (!points.length) return;
-  const target = points.reduce((best, p) => (Math.abs(p - projected) < Math.abs(best - projected) ? p : best), points[0]);
-  homeGlide(el, target);
-}
-
 function enableDragScroll(el) {
   if (!el || el.dataset.drag === "on") return;
   el.dataset.drag = "on";
@@ -692,9 +684,14 @@ function enableDragScroll(el) {
     const last = samples[samples.length - 1];
     const first = samples.find((s) => last.t - s.t <= 100) || samples[0];
     const v = last.t > first.t ? (last.x - first.x) / (last.t - first.t) : 0;
-    const projected = el.scrollLeft - Math.max(-3, Math.min(3, v)) * 260;
+    const speed = Math.max(-3, Math.min(3, v));
     el.classList.remove("is-dragging");
-    homeGlideToNearest(el, projected);
+    // carry on with the flick and ease to a stop where it lands (no snapping back)
+    const max = el.scrollWidth - el.clientWidth;
+    const rtl = homeIsRtl(el);
+    const target = el.scrollLeft - speed * 280;
+    const clamped = rtl ? Math.min(0, Math.max(-max, target)) : Math.max(0, Math.min(max, target));
+    homeGlide(el, clamped, Math.min(900, 300 + Math.abs(speed) * 220));
   };
   el.addEventListener("pointerup", end);
   el.addEventListener("pointercancel", end);
