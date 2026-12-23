@@ -125,7 +125,24 @@
         route: "Tech academy",
         student: "Course student",
       },
+      items: {
+        sis: { name: "sis.sportswear", role: "Activewear brand", text: "Great work Ziad, really clean and well done. Looking forward to working together consistently." },
+        chance: { name: "CHANCE", role: "Perfume brand", text: "Mashallah, a really great result and the design fits the brand identity perfectly. God willing, you will always be the one handling our store. Literally everyone who sees it is impressed." },
+        oneandall: { name: "One&All", role: "Toys & stationery", text: "Mashallah Ziad, truly professional work: using all 7 brand identity colors and organizing more than 25,000 products. This is world-class work." },
+        nsg: { name: "NSG", role: "Egyptian streetwear", text: "The store is honestly amazing and the whole team is happy with it. Mashallah Ziad, you're really talented." },
+        ottomani: { name: "Ottomani", role: "Islamic décor & gifts", text: "Great work Ziad, you delivered what was needed and more, mashallah. This won't be our last project together; we'll be handing you any projects that come to the agency, God willing." },
+        scrubio: { name: "Scrubio", role: "Medical scrubs", text: "Mashallah, engineer, the result is beyond what we expected. Great work, you deserve an Oscar for best Shopify developer." },
+        lail: { name: "LAIL COLLECTIVE", role: "Jewelry brand", text: "My partners say the store is amazing, mashallah. To be fair, I'm one of the partners, so it really didn't have a choice 😄" },
+        z5: { name: "Z5 Code", role: "Open-source code platform", text: "Mashallah, thank you, really. The video is better than I imagined. World-class!" },
+        ryne: { name: "Ryne AI", role: "AI platform", text: "God willing, we'll be working together on the next campaign. The video is beyond amazing." },
+        school: { name: "School PLUS+", role: "Education platform", text: "Mashallah Ziad, the team is really happy with the videos." },
+      },
       students: [
+        {
+          name: "Loay Kassem",
+          avatar: "",
+          text: "I swear I've joined more than one course, and this is the first time I've been this happy. The content, the follow-up, everything is on point, mashallah. If I could go back in time, I'd join again without a second thought.",
+        },
         {
           name: "Youssef Ehab",
           avatar: "/assets/home/students/youssef-ehab.webp",
@@ -147,9 +164,14 @@
           text: "If there's a Round 3, I'm joining again 😂",
         },
         {
+          name: "Moaz",
+          avatar: "",
+          text: "I joined with no Shopify background. Your explanation is very detailed, and the course changed how I think, from a regular person to a developer who thinks the right way.",
+        },
+        {
           name: "Tarek Makhloufi",
           avatar: "",
-          text: "Ziad's Shopify course was practical, and it even covers what comes after the course: it builds a freelancer mindset. The explanation is light and simple, and it made a real difference for me.",
+          text: "Honestly, if someone abroad made a course with this content, it would cost $300 or more. It's practical, it builds a freelancer mindset for after the course, and the explanation is light and easy. It made a real difference for me.",
         },
       ],
     },
@@ -285,7 +307,24 @@
         route: "أكاديمية تقنية",
         student: "طالب في الكورس",
       },
+      items: {
+        sis: { name: "sis.sportswear", role: "براند ملابس رياضية", text: "شغل جميل يا زياد، نضيف ومتظبط. مستني نكمّل شغل مع بعض على طول." },
+        chance: { name: "CHANCE", role: "براند عطور", text: "ما شاء الله نتيجة كويسة جداً، والتصميم ماشي على هوية البراند. وإن شاء الله إنت المسؤول دايماً عن الاستور، حرفياً كل اللي بيشوف الاستور بينبهر." },
+        oneandall: { name: "One&All", role: "ألعاب وأدوات مكتبية", text: "ما شاء الله يا زياد، شغل احترافي إنك تعرف تستخدم الـ 7 ألوان الخاصين بالهوية وتنظّم أكتر من 25 ألف منتج. ده شغل عالمي والله." },
+        nsg: { name: "NSG", role: "ملابس مصرية", text: "الاستور تحفة بجد، والتيم كله مبسوط منه. ما شاء الله يا زياد، إنت شاطر جداً." },
+        ottomani: { name: "Ottomani", role: "ديكور وهدايا إسلامية", text: "تسلم إيدك يا زياد، قدرت تقوم بالمطلوب وزيادة، ما شاء الله. ومش آخر تعامل بينا إن شاء الله، هنسلّمك أي مشاريع تيجي للإيجنسي." },
+        scrubio: { name: "Scrubio", role: "سكرابات طبية", text: "ما شاء الله يا بشمهندس، نتيجة فوق المتوقعة والله. تسلم إيدك، تاخد أوسكار أفضل شوبيفاي ديفلوبر." },
+        lail: { name: "LAIL COLLECTIVE", role: "براند إكسسوارات", text: "شركائي بيقولوا الاستور تحفة ما شاء الله… وبصراحة أنا شريك في البراند أصلاً، فمكانش قدامه اختيار غير إنه يطلع تحفة 😄" },
+        z5: { name: "Z5 Code", role: "منصة أكواد ومشاريع", text: "ما شاء الله، والله تسلم بجد. الفيديو أفضل من ما تخيلت، عالمييي!" },
+        ryne: { name: "Ryne AI", role: "منصة AI", text: "إن شاء الله هنكون مع بعض في الكامبين الجاية. الفيديو أكثر من رائع." },
+        school: { name: "School PLUS+", role: "منصة تعليمية", text: "ما شاء الله يا زياد، التيم مبسوط جداً من الفيديوهات." },
+      },
       students: [
+        {
+          name: "Loay Kassem",
+          avatar: "",
+          text: "أقسم بالله اشتركت في أكتر من كورس، وأول مرة أكون مبسوط جداً كده. سواء المحتوى أو المتابعة، كل حاجة مظبوطة ما شاء الله عليك. لو رجع بيا الزمن هشترك من غير ما أفكر والله.",
+        },
         {
           name: "Youssef Ehab",
           avatar: "/assets/home/students/youssef-ehab.webp",
@@ -307,9 +346,14 @@
           text: "أنا لو في راوند 3 هشترك تاني، مش لو رجع بيا الزمن 😂",
         },
         {
+          name: "Moaz",
+          avatar: "",
+          text: "دخلت الكورس من غير أي خلفية عن شوبيفاي. شرحك مفصّل جداً، والكورس غيّر طريقة تفكيري من شخص عادي لديفلوبر بيفكر صح.",
+        },
+        {
           name: "Tarek Makhloufi",
           avatar: "",
-          text: "الصراحة كورس زياد الخاص بـShopify Store Development كان عملي، وحتى بيركز على المرحلة اللي بعد الكورس وبيبنيلك عقلية كفريلانسر. الشرح خفيف وسهل ومبسط وفرق معايا جدًا.",
+          text: "بصراحة لو حد برا عمل كورس بالمحتوى ده كان هيبقى بـ 300 دولار أو أكتر. الكورس عملي، وبيبنيلك عقلية فريلانسر لما بعد الكورس، والشرح خفيف وسهل وبيوصل. فرق معايا جداً.",
         },
       ],
     },

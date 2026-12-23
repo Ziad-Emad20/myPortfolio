@@ -1383,6 +1383,14 @@ a.hm-platform:hover {
     object-fit: cover;
 }
 
+.hm-review__who img.is-logo {
+    object-fit: contain;
+    padding: 8px;
+    box-sizing: border-box;
+    background: #0b1433;
+    border: 1px solid rgba(124, 151, 255, 0.2);
+}
+
 .hm-review__initial {
     display: flex;
     align-items: center;
@@ -1400,6 +1408,79 @@ a.hm-platform:hover {
 .hm-review__who small {
     font-size: 13px;
     color: var(--hm-text-dim);
+}
+
+/* ---------- Reviews slider (desktop) ---------- */
+
+@media (min-width: 761px) {
+    .hm-rail--slider {
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: calc((100% - 36px) / 3);
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        padding-bottom: 4px;
+    }
+
+    .hm-rail--slider > * {
+        scroll-snap-align: start;
+    }
+}
+
+@media (min-width: 761px) and (max-width: 1100px) {
+    .hm-rail--slider {
+        grid-template-columns: none;
+        grid-auto-columns: calc((100% - 18px) / 2);
+    }
+}
+
+.hm-slider-nav {
+    display: none;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+@media (min-width: 761px) {
+    .hm-slider-nav.hm-desk {
+        display: flex;
+    }
+}
+
+.hm-slider-nav.is-hidden {
+    visibility: hidden;
+}
+
+.hm-slider-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(124, 151, 255, 0.22);
+    transition: background 0.2s ease, opacity 0.2s ease;
+}
+
+.hm-slider-btn:hover:not(:disabled) {
+    background: rgba(0, 81, 255, 0.3);
+}
+
+.hm-slider-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.hm-tri--back {
+    transform: scaleX(-1);
+}
+
+body.rtl .hm-tri--back {
+    transform: none;
 }
 
 /* ---------- CTA ---------- */

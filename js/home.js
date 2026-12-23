@@ -108,14 +108,25 @@ const HOME_PLATFORMS = [
 ];
 
 // Reviews: store owners and partners reuse the existing feedback texts (translations.<lang>.feedback.items)
+// Each entry is either an existing site review (feedbackName, from translations.feedback.items)
+// or a home review (key, from home.reviews.items). Text and roles live in js/i18n/pages/home.js.
 const HOME_REVIEWS = {
   stores: [
-    { feedbackName: "sis.sportswear", roleKey: "sis" },
+    { key: "sis", avatar: "/assets/sis.jpg" },
+    { key: "chance", avatar: "/assets/chance.jpg" },
+    { key: "oneandall", avatar: "/assets/oneandall.jpg" },
+    { key: "nsg", avatar: "/assets/nsg.jpg" },
+    { key: "ottomani", avatar: "/assets/ottomani.jpg" },
+    { key: "scrubio", avatar: "/assets/scrubio.jpg" },
     { feedbackName: "marvelmenswear", roleKey: "marvel" },
     { feedbackName: "Vertex Store", roleKey: "vertex" },
+    { key: "lail", avatar: "/assets/lail.jpg" },
   ],
   content: [
     { feedbackName: "stunning.so", roleKey: "stunning" },
+    { key: "z5", avatar: "/assets/home/logos/z5-code.png", logo: true },
+    { key: "ryne", avatar: "/assets/home/logos/ryne-ai.png", logo: true },
+    { key: "school", avatar: "/assets/home/logos/school-plus.png", logo: true },
     { feedbackName: "Whapi App", roleKey: "whapi" },
     { feedbackName: "Route Academy", roleKey: "route" },
   ],
@@ -262,6 +273,35 @@ function renderHomePartners() {
 
 let homeReviewTab = "stores";
 
+function updateReviewsNav() {
+  const el = document.getElementById("hmReviews");
+  const nav = document.getElementById("hmReviewsNav");
+  if (!el || !nav) return;
+  const max = el.scrollWidth - el.clientWidth;
+  const pos = Math.abs(el.scrollLeft);
+  nav.classList.toggle("is-hidden", max <= 2);
+  const [prev, next] = nav.querySelectorAll(".hm-slider-btn");
+  prev.disabled = pos <= 2;
+  next.disabled = pos >= max - 2;
+}
+
+function bindReviewsNav() {
+  const el = document.getElementById("hmReviews");
+  const nav = document.getElementById("hmReviewsNav");
+  if (!el || !nav || nav.dataset.bound) return;
+  nav.dataset.bound = "1";
+  nav.addEventListener("click", (e) => {
+    const btn = e.target.closest(".hm-slider-btn");
+    if (!btn) return;
+    const card = el.firstElementChild;
+    const step = card ? card.getBoundingClientRect().width + 18 : el.clientWidth;
+    const rtl = getComputedStyle(el).direction === "rtl";
+    el.scrollBy({ left: Number(btn.dataset.dir) * step * (rtl ? -1 : 1), behavior: "smooth" });
+  });
+  el.addEventListener("scroll", updateReviewsNav, { passive: true });
+  window.addEventListener("resize", updateReviewsNav);
+}
+
 function renderHomeReviews() {
   const el = document.getElementById("hmReviews");
   if (!el) return;
@@ -281,7 +321,12 @@ function renderHomeReviews() {
   } else {
     cards = HOME_REVIEWS[homeReviewTab]
       .map((r) => {
-        const f = feedback.find((item) => item.name === r.feedbackName);
+        if (r.key) {
+          const item = homeT(`reviews.items.${r.key}`, null);
+          if (!item) return null;
+          return { name: item.name, text: item.text, rating: 5, avatar: r.avatar, logo: r.logo, role: item.role };
+        }
+        const f = feedback.find((entry) => entry?.name === r.feedbackName);
         if (!f) return null;
         return { name: f.name, text: f.text, rating: f.rating, avatar: f.avatar, role: homeT(`reviews.roles.${r.roleKey}`) };
       })
@@ -297,7 +342,7 @@ function renderHomeReviews() {
         <div class="hm-review__who">
           ${
             c.avatar
-              ? `<img src="${c.avatar}" alt="" loading="lazy">`
+              ? `<img src="${c.avatar}" alt="" loading="lazy"${c.logo ? ' class="is-logo"' : ""}>`
               : `<span class="hm-review__initial">${homeEscape(c.name.charAt(0))}</span>`
           }
           <span><b>${homeEscape(c.name)}</b><small>${homeEscape(c.role)}</small></span>
@@ -307,6 +352,7 @@ function renderHomeReviews() {
     .join("");
 
   el.scrollLeft = 0;
+  updateReviewsNav();
 }
 
 function setHomeReviewTab(tab) {
@@ -531,6 +577,8 @@ document.addEventListener("DOMContentLoaded", () => {
   renderHomePage();
   bindHomeModal();
   document.querySelectorAll(".hm-rail, .hm-strip").forEach(enableDragScroll);
+  bindReviewsNav();
+  updateReviewsNav();
 
   document.querySelectorAll("#hmReviewTabs .hm-tab").forEach((btn) => {
     btn.addEventListener("click", () => setHomeReviewTab(btn.dataset.tab));
