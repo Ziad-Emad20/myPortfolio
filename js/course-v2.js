@@ -33,7 +33,7 @@
 
   function setMode(m, scroll) {
     state.mode = m;
-    $all(".cp-mode").forEach((el) => (el.hidden = el.dataset.mode !== m));
+    $all(".cp-mode").forEach((el) => { const show = el.dataset.mode === m; if (show && el.hidden) enter(el); el.hidden = !show; });
     $all(".mtab").forEach((b) => b.classList.toggle("on", (b.dataset.act === "toA") === (m === "ai")));
     const url = new URL(location.href);
     if (m === "ai") url.searchParams.set("course", "ai"); else url.searchParams.delete("course");
@@ -55,7 +55,7 @@
         if (a.classList.contains("btn--g") && a.closest(".ctas") && a.closest(".hero")) { a.href = "#cp-cur"; a.dataset.go = "cur"; return; }
         if (a.classList.contains("btn--p")) { a.href = wa(m === "ai" ? T.ai : T.wait); a.target = "_blank"; a.rel = "noopener"; }
       });
-      root.querySelectorAll("a.stud--you").forEach((a) => { a.href = wa(T.wait); a.target = "_blank"; a.rel = "noopener"; });
+      root.querySelectorAll("a.stud--you").forEach((a) => { a.href = "#cp-final"; a.removeAttribute("target"); a.dataset.go = "final"; });
     });
     // instagram links in student heads and popups
     $all('.sc[data-sc="sp"]').forEach((p) => {
@@ -94,6 +94,10 @@
       e.preventDefault();
       if (go.dataset.go === "ai") setMode("ai", true);
       else if (go.dataset.go === "bundle") setMode("bundle", true);
+      else if (go.dataset.go === "final") {
+        const fin = modeEl(state.mode)?.querySelector(".final");
+        if (fin) { fin.scrollIntoView({ behavior: "smooth", block: "center" }); fin.classList.remove("cp-ping"); void fin.offsetWidth; fin.classList.add("cp-ping"); }
+      }
       else if (go.dataset.go === "cur") {
         const sec = host.querySelector(`[data-cur="${state.mode}"]`);
         if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -107,13 +111,13 @@
       if (a === "pick") {
         const wrap = act.closest(".cur") || host;
         wrap.querySelectorAll(".stage").forEach((s) => s.classList.toggle("on", s === act));
-        wrap.querySelectorAll('.sc[data-sc="show"]').forEach((p) => (p.hidden = p.dataset.i !== i));
+        wrap.querySelectorAll('.sc[data-sc="show"]').forEach((p) => { p.hidden = p.dataset.i !== i; if (!p.hidden) enter(p); });
         return;
       }
       if (a === "who") {
         const sec = act.closest(".studsec") || host;
         sec.querySelectorAll(".stud[data-act]").forEach((s) => s.classList.toggle("on", s === act));
-        sec.querySelectorAll('.sc[data-sc="sp"]').forEach((p) => (p.hidden = p.dataset.i !== i));
+        sec.querySelectorAll('.sc[data-sc="sp"]').forEach((p) => { p.hidden = p.dataset.i !== i; if (!p.hidden) enter(p); });
         return;
       }
       if (a === "op") return showPop(i);
@@ -205,6 +209,39 @@
     });
   }
 
+
+  function enter(el) { el.classList.remove("cp-enter"); void el.offsetWidth; el.classList.add("cp-enter"); setTimeout(() => el.classList.remove("cp-enter"), 700); }
+
+  /* hero entrance waits for the loader */
+  function heroGo() {
+    const pgEl = host.querySelector(".pg.cp"); if (!pgEl) return;
+    const root = document.documentElement;
+    const go = () => pgEl.classList.add("cp-go");
+    if (!root.classList.contains("ze-loading")) return requestAnimationFrame(go);
+    const mo = new MutationObserver(() => { if (!root.classList.contains("ze-loading")) { mo.disconnect(); setTimeout(go, 120); } });
+    mo.observe(root, { attributes: true, attributeFilter: ["class"] });
+    setTimeout(go, 3000);
+  }
+
+  /* numbers count up when they come into view */
+  function countUp() {
+    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver((ents) => ents.forEach((e) => {
+      if (!e.isIntersecting) return; io.unobserve(e.target);
+      const el = e.target, raw = el.textContent, m = raw.match(/(\d+(?:\.\d+)?)/);
+      if (!m) return;
+      const end = parseFloat(m[1]), dec = (m[1].split(".")[1] || "").length, pre = raw.slice(0, m.index), post = raw.slice(m.index + m[1].length);
+      const t0 = performance.now(), dur = 1100;
+      const step = (now) => {
+        const k = Math.min(1, (now - t0) / dur), v = end * (1 - Math.pow(1 - k, 3));
+        el.textContent = pre + v.toFixed(dec) + post;
+        if (k < 1) requestAnimationFrame(step); else el.textContent = raw;
+      };
+      requestAnimationFrame(step);
+    }), { threshold: 0.6 });
+    $all(".trust b, .istats b, .eq__row b").forEach((b) => { if (!b.__cu && /\d/.test(b.textContent) && b.textContent.length < 12) { b.__cu = 1; io.observe(b); } });
+  }
+
   /* sticky bar */
   let sticky;
   function renderSticky() {
@@ -240,7 +277,7 @@
     host.innerHTML = CACHE[L];
     state.lang = L;
     document.title = L === "ar" ? "كورس بناء متاجر Shopify بالعربي | زياد عماد" : "Shopify Store Building Course in Arabic | Ziad Emad";
-    wireLinks(); lecInit(); enableDrag(); syncDots(); setMode(state.mode);
+    wireLinks(); lecInit(); enableDrag(); syncDots(); setMode(state.mode); heroGo(); countUp();
     if (window.__revealScan) setTimeout(window.__revealScan, 50);
   }
 
@@ -261,5 +298,5 @@
   document.addEventListener("languagechange", (e) => render(e.detail === "en" ? "en" : "ar"));
 
   state.lang = "ar";
-  if (lang() === "en") render("en"); else { wireLinks(); lecInit(); enableDrag(); syncDots(); setMode(state.mode); }
+  if (lang() === "en") render("en"); else { wireLinks(); lecInit(); enableDrag(); syncDots(); setMode(state.mode); heroGo(); countUp(); }
 })();
