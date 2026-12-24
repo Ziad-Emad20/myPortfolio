@@ -883,6 +883,11 @@
 .pg .aio__l{padding:14px 12px!important;gap:8px!important}
 .pg .aio__l>p{display:none}
 .pg .aio__l .btn{align-self:stretch}}
+@media (max-width:960px){.pg .proj--real{display:flex!important;gap:10px!important;padding:10px!important;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6px,#000 calc(100% - 46px),transparent);mask-image:linear-gradient(90deg,transparent,#000 6px,#000 calc(100% - 46px),transparent)}
+.pg[dir=rtl] .proj--real,.pg [dir=rtl] .proj--real{-webkit-mask-image:linear-gradient(270deg,transparent,#000 6px,#000 calc(100% - 46px),transparent);mask-image:linear-gradient(270deg,transparent,#000 6px,#000 calc(100% - 46px),transparent)}
+.pg .proj--real::-webkit-scrollbar{display:none}
+.pg .proj--real .pj--real{flex:0 0 74%;scroll-snap-align:start}
+.pg .proj--real .pj--real:only-child{flex-basis:100%}}
 .pg [hidden]{display:none!important}
 
 body{background:#000}

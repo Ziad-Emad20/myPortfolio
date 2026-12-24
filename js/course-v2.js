@@ -167,7 +167,7 @@
 
   /* mouse drag for the horizontal rows (touch already swipes natively) */
   function enableDrag() {
-    $all(".revs, .studs, .out, .stages, .flow__row").forEach((row) => {
+    $all(".revs, .studs, .out, .stages, .flow__row, .proj--real").forEach((row) => {
       if (row.__drag) return; row.__drag = true;
       let down = false, sx = 0, sl = 0, moved = false;
       row.addEventListener("pointerdown", (e) => {
