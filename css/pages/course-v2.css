@@ -859,6 +859,30 @@
 .pg .pop__f--cur{flex-direction:column;align-items:stretch}
 .pg .pop__f--cur .pop__go2{justify-content:center}}
 @media (max-width:960px){.pg .hero__copy{margin-top:16px!important}}
+.pg .for{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:start}
+.pg .for .for__ic{grid-row:1/3}
+.pg .for b{margin-top:2px!important}
+.pg .flow__row{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 70px),transparent)!important;mask-image:linear-gradient(90deg,#000 calc(100% - 70px),transparent)!important}
+.pg[dir=rtl] .flow__row{-webkit-mask-image:linear-gradient(270deg,#000 calc(100% - 70px),transparent)!important;mask-image:linear-gradient(270deg,#000 calc(100% - 70px),transparent)!important}
+@media (min-width:601px){.pg .aio{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)!important}}
+.pg .aio__l{gap:9px!important;padding:22px!important;background:rgba(255,255,255,.015)}
+.pg .aio__l h3{font-size:18px!important}
+.pg .aio__l>p{font-size:13px!important;line-height:1.6!important}
+.pg .aio__l .eq{padding:9px 10px}
+.pg .aio__l .eq small{font-size:11.5px;margin-bottom:6px}
+.pg .aio__l .eq__row span{padding:6px 3px}
+.pg .aio__l .eq__row b{font-size:14px}
+.pg .aio__l .eq__row em{font-size:10px}
+.pg .aio__p b{font-size:20px!important}
+.pg .aio__p s{font-size:13px}
+.pg .aio__l .btn{height:42px!important;padding:0 18px!important;font-size:13.5px!important}
+.pg .aio__l .pill{font-size:11px}
+@media (max-width:960px){.pg .for{column-gap:11px}
+.pg .for .for__ic{width:36px;height:36px}
+.pg .flow__row .fl{padding:0 14px!important;height:32px!important;font-size:12.5px!important}
+.pg .aio__l{padding:14px 12px!important;gap:8px!important}
+.pg .aio__l>p{display:none}
+.pg .aio__l .btn{align-self:stretch}}
 .pg [hidden]{display:none!important}
 
 body{background:#000}
