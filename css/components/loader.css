@@ -110,3 +110,6 @@ html.ze-loading {
     .ze-loader__bar { width: 130px; }
     .ze-loader__tag { font-size: 12px; }
 }
+
+/* keep the ZIAD letters left-to-right on Arabic pages */
+.ze-loader__logo,.ze-loader__tag{direction:ltr;unicode-bidi:isolate}

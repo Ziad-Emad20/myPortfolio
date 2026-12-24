@@ -55,7 +55,7 @@
 
   const style = document.createElement("style"); style.textContent = css; document.head.appendChild(style);
   const el = document.createElement("div");
-  el.className = "lsg"; el.dir = c.dir; el.setAttribute("role", "dialog"); el.setAttribute("aria-live", "polite");
+  el.className = "lsg"; el.dir = c.dir; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", c.t); el.setAttribute("aria-live", "polite");
   el.lang = suggest;
   el.innerHTML = `<div class="lsg__top"><span class="lsg__ic"><i class="fa-solid fa-language"></i></span>
     <span class="lsg__tx"><b>${c.t}</b><small>${c.s}</small></span>

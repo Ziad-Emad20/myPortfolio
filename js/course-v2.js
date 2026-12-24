@@ -22,8 +22,7 @@
 
   const host = document.getElementById("cp-root");
   if (!host) return;
-  const AR_HTML = host.innerHTML;
-  let EN_HTML = null;
+  const CACHE = {};
   const state = { lang: null, mode: new URLSearchParams(location.search).get("course") === "ai" ? "ai" : "bundle" };
 
   const wa = (t) => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
@@ -124,15 +123,28 @@
       const lec = lh.parentNode, parts = lec.querySelector(".parts"), tog = lh.querySelector(".tog");
       if (!parts) return;
       const open = parts.hidden;
+      if (open) {
+        lec.parentNode.querySelectorAll(":scope > .lec").forEach((o) => {
+          if (o === lec) return;
+          const op = o.querySelector(".parts"), ot = o.querySelector(".tog");
+          if (op && !op.hidden) { op.hidden = true; o.classList.remove("open"); if (ot) ot.textContent = "+"; }
+        });
+      }
       parts.hidden = !open; lec.classList.toggle("open", open);
       if (tog) tog.textContent = open ? "−" : "+";
+      if (open) { const r = lh.getBoundingClientRect(); if (r.top < 70) window.scrollBy({ top: r.top - 90, behavior: "smooth" }); }
       return;
     }
     const qh = e.target.closest(".q__h");
     if (qh) {
       const p = qh.parentNode.querySelector("p"), sign = qh.lastElementChild;
       if (!p) return;
-      p.hidden = !p.hidden; if (sign) sign.textContent = p.hidden ? "+" : "−";
+      const opening = p.hidden;
+      if (opening) qh.closest(".faq")?.querySelectorAll(".q").forEach((q) => {
+        const qp = q.querySelector("p"), qs = q.querySelector(".q__h")?.lastElementChild;
+        if (qp && q !== qh.parentNode && !qp.hidden) { qp.hidden = true; if (qs) qs.textContent = "+"; }
+      });
+      p.hidden = !opening; if (sign) sign.textContent = opening ? "−" : "+";
       return;
     }
     const arr = e.target.closest(".arrows > span");
@@ -144,6 +156,51 @@
       const step = row.clientWidth * 0.85 * (first ? -1 : 1) * (dirRtl ? -1 : 1);
       row.scrollBy({ left: step, behavior: "smooth" });
     }
+  }
+
+
+  /* mouse drag for the horizontal rows (touch already swipes natively) */
+  function enableDrag() {
+    $all(".revs, .studs, .out, .stages, .flow__row").forEach((row) => {
+      if (row.__drag) return; row.__drag = true;
+      let down = false, sx = 0, sl = 0, moved = false;
+      row.addEventListener("pointerdown", (e) => {
+        if (e.pointerType !== "mouse" || row.scrollWidth <= row.clientWidth + 2) return;
+        down = true; moved = false; sx = e.clientX; sl = row.scrollLeft; row.style.scrollSnapType = "none"; row.style.cursor = "grabbing";
+      });
+      window.addEventListener("pointermove", (e) => {
+        if (!down) return; const dx = e.clientX - sx;
+        if (Math.abs(dx) > 4) moved = true;
+        row.scrollLeft = sl - dx;
+      });
+      window.addEventListener("pointerup", () => {
+        if (!down) return; down = false; row.style.cursor = ""; row.style.scrollSnapType = "";
+      });
+      row.addEventListener("click", (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+      row.addEventListener("dragstart", (e) => e.preventDefault());
+    });
+  }
+
+
+  function syncDots() {
+    $all(".revs").forEach((row) => {
+      if (row.__dots) return; row.__dots = true;
+      const dots = row.closest(".wrap")?.querySelectorAll(".pdots i"); if (!dots || !dots.length) return;
+      const upd = () => {
+        const card = row.querySelector(".rev"); if (!card) return;
+        const step = card.getBoundingClientRect().width + 16;
+        const max = row.scrollWidth - row.clientWidth;
+        let i = Math.round(Math.abs(row.scrollLeft) / step);
+        if (max > 0 && Math.abs(row.scrollLeft) >= max - 4) i = dots.length - 1;
+        dots.forEach((d, k) => d.classList.toggle("on", k === Math.min(i, dots.length - 1)));
+      };
+      row.addEventListener("scroll", () => requestAnimationFrame(upd), { passive: true });
+      dots.forEach((d, k) => { d.style.cursor = "pointer"; d.addEventListener("click", () => {
+        const card = row.querySelector(".rev"); const step = card.getBoundingClientRect().width + 16;
+        const sign = getComputedStyle(row).direction === "rtl" ? -1 : 1;
+        row.scrollTo({ left: sign * step * k, behavior: "smooth" });
+      }); });
+    });
   }
 
   /* sticky bar */
@@ -175,17 +232,13 @@
 
   async function render(L) {
     if (L === state.lang) return;
-    if (L === "en") {
-      if (!EN_HTML) {
-        try { EN_HTML = await fetch("/assets/course/course-en.html").then((r) => r.text()); } catch (e) { return; }
-      }
-      host.innerHTML = EN_HTML;
-    } else {
-      host.innerHTML = AR_HTML;
+    if (!CACHE[L]) {
+      try { CACHE[L] = await fetch(`/assets/course/course-${L}.html`).then((r) => r.text()); } catch (e) { return; }
     }
+    host.innerHTML = CACHE[L];
     state.lang = L;
     document.title = L === "ar" ? "كورس بناء متاجر Shopify بالعربي | زياد عماد" : "Shopify Store Building Course in Arabic | Ziad Emad";
-    wireLinks(); lecInit(); setMode(state.mode);
+    wireLinks(); lecInit(); enableDrag(); syncDots(); setMode(state.mode);
   }
 
   host.addEventListener("click", onClick);
@@ -205,5 +258,5 @@
   document.addEventListener("languagechange", (e) => render(e.detail === "en" ? "en" : "ar"));
 
   state.lang = "ar";
-  if (lang() === "en") render("en"); else { wireLinks(); lecInit(); setMode(state.mode); }
+  if (lang() === "en") render("en"); else { wireLinks(); lecInit(); enableDrag(); syncDots(); setMode(state.mode); }
 })();
