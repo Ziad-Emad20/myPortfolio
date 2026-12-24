@@ -843,6 +843,8 @@
 .pg .stud{flex:0 0 80%!important}
 .pg .out .card{flex:0 0 80%!important}
 .pg .rev{flex:0 0 84%!important}}
+@media (max-width:960px){.pg .pop__stage{padding-top:30px!important}
+.pg .pcol__dv .dv__ph{width:23%!important}}
 .pg [hidden]{display:none!important}
 
 body{background:#000}
