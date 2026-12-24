@@ -898,6 +898,7 @@ body{background:#000}
 .pg [hidden]{display:none!important}
 .pg .sc{display:contents}
 .pg.cp{overflow:visible;padding-top:84px;padding-bottom:40px}
+.pg.cp .hero{padding-top:6px!important}.pg.cp .mtabs{margin-top:0!important}
 .pg a{cursor:pointer}
 .pg button{font-family:inherit;color:inherit}
 .pg .stage,.pg .stud,.pg .mtab,.pg .lec__h,.pg .q__h,.pg .pj--real{cursor:pointer}
