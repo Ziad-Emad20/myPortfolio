@@ -339,3 +339,8 @@ body.rtl .nav-link.is-active::after {
     right: 50%;
     transform: translateX(50%);
 }
+
+/* Arabic keeps the same navbar layout as English: logo on the left, actions on the right */
+body.rtl .site-header .nav-pill { direction: ltr; }
+body.rtl .site-header .nav-desktop,
+body.rtl .site-header .nav-actions { direction: rtl; }

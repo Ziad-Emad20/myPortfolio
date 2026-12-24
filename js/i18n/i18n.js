@@ -39,11 +39,6 @@ function setLanguage(lang) {
   localStorage.setItem("lang", lang);
 
   applyLanguage(lang);
-
-  // Re-render dynamic Student Feedback section
-  if (typeof initStudentFeedbackSection === "function") {
-    initStudentFeedbackSection();
-  }
 }
 
 document.addEventListener("DOMContentLoaded", () => {

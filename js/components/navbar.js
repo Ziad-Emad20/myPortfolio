@@ -207,14 +207,7 @@ function bindNavbarEvents(navbarContainer) {
         applyLanguage(next);
       }
 
-      if (typeof renderCoursePage === "function") {
-        renderCoursePage();
-      } else {
-        if (typeof initStatsSection === "function") initStatsSection();
-        if (typeof initOffersSection === "function") initOffersSection();
-        if (typeof initFeedbackSection === "function") initFeedbackSection();
-        if (typeof initContactSection === "function") initContactSection();
-      }
+      if (typeof initContactSection === "function") initContactSection();
 
       if (typeof initFooter === "function") {
         initFooter();

@@ -55,6 +55,7 @@
         if (a.classList.contains("btn--g") && a.closest(".ctas") && a.closest(".hero")) { a.href = "#cp-cur"; a.dataset.go = "cur"; return; }
         if (a.classList.contains("btn--p")) { a.href = wa(m === "ai" ? T.ai : T.wait); a.target = "_blank"; a.rel = "noopener"; }
       });
+      root.querySelectorAll("a.stud--you").forEach((a) => { a.href = wa(T.wait); a.target = "_blank"; a.rel = "noopener"; });
     });
     // instagram links in student heads and popups
     $all('.sc[data-sc="sp"]').forEach((p) => {
@@ -81,8 +82,8 @@
     });
   }
 
-  function showPop(j) {
-    $all('.sc[data-sc="pp"]').forEach((p) => (p.hidden = p.dataset.i !== String(j)));
+  function showPop(j, kind = "pp") {
+    $all('.sc[data-sc="pp"], .sc[data-sc="pc"]').forEach((p) => (p.hidden = !(p.dataset.sc === kind && p.dataset.i === String(j))));
     document.documentElement.style.overflow = j === null ? "" : "hidden";
   }
 
@@ -116,6 +117,7 @@
         return;
       }
       if (a === "op") return showPop(i);
+      if (a === "oc") return showPop(i, "pc");
       if (a === "cl") return showPop(null);
     }
     const lh = e.target.closest(".lec__h");
@@ -226,7 +228,7 @@
     const vh = window.innerHeight;
     const pastHero = heroCta ? heroCta.getBoundingClientRect().bottom < 0 : window.scrollY > 600;
     const nearFinal = fin ? fin.getBoundingClientRect().top < vh - 40 : false;
-    const popOpen = $all('.sc[data-sc="pp"]').some((p) => !p.hidden);
+    const popOpen = $all('.sc[data-sc="pp"], .sc[data-sc="pc"]').some((p) => !p.hidden);
     sticky.classList.toggle("show", pastHero && !nearFinal && !popOpen);
   }
 
@@ -239,6 +241,7 @@
     state.lang = L;
     document.title = L === "ar" ? "كورس بناء متاجر Shopify بالعربي | زياد عماد" : "Shopify Store Building Course in Arabic | Ziad Emad";
     wireLinks(); lecInit(); enableDrag(); syncDots(); setMode(state.mode);
+    if (window.__revealScan) setTimeout(window.__revealScan, 50);
   }
 
   host.addEventListener("click", onClick);
