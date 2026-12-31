@@ -484,3 +484,6 @@ body.rtl .mobile-menu { direction: rtl; }
 .mega .mg-price { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.15; }
 .mega .mg-price small { margin: 0; }
 @media (max-width: 1100px) and (min-width: 901px) { .mega[data-mega="course"] { grid-template-columns: 1fr 1fr; } }
+/* price sits at the far edge of its row (space-between), in both directions */
+.mg-row .mg-tx { flex: 1 1 auto; min-width: 0; }
+.mega[dir="rtl"] .mg-price { align-items: flex-start; }
