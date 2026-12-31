@@ -2041,3 +2041,9 @@ body.rtl .svc-learn__cta .fa-arrow-right { transform: scaleX(-1); }
 .svc-project__done { display: flex; gap: 10px; align-items: flex-start; }
 .svc-project__done i { flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: .62rem; color: #06240f; background: #4ade80; margin-top: 2px; }
 .svc-project__done p { margin: 0; font-size: .9rem; line-height: 1.6; color: rgba(224, 232, 255, .74); }
+/* the focus tab never makes the card taller than the store view */
+.svc-views { position: relative; }
+.svc-view[data-view="focus"] { position: absolute; inset: 0; }
+.svc-focus { height: 100%; padding: 12px 10px 6px; gap: 16px; }
+.svc-focus__ph { width: auto; max-width: none; height: 100%; justify-content: flex-end; }
+.svc-focus__ph img { width: auto; height: calc(100% - 34px); max-width: 100%; }
