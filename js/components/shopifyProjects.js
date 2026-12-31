@@ -12,6 +12,63 @@
 
 const shopifyProjects = [
   {
+    name: "NSG",
+    logo: "/assets/nsg.jpg",
+    typeKey: "work.nsg",
+    desktop: "/assets/projects/nsg-desktop.webp",
+    mobile: "/assets/projects/nsg-mobile.webp",
+    rating: 5,
+    quoteKey: "testimonials.nsg",
+    featured: true, // shown first in the hero (latest work)
+    // second tab: the new cart and product page, side by side
+    focus: { shots: ["/assets/projects/nsg-pdp.webp", "/assets/projects/nsg-cart.webp"], labelKey: "work.tabFocus", captionsKey: "work.nsgFocus" },
+  },
+  {
+    name: "Legends",
+    logo: "/assets/legends.jpg",
+    typeKey: "work.legends",
+    desktop: "/assets/projects/legends-desktop.webp",
+    mobile: "/assets/projects/legends-mobile.webp",
+    rating: 5,
+    doneKey: "work.legendsDone",
+  },
+  {
+    name: "BNA · bananaa.joo",
+    logo: "/assets/bananaa.jpg",
+    typeKey: "work.bananaa",
+    desktop: "/assets/projects/bananaa-desktop.webp",
+    mobile: "/assets/projects/bananaa-mobile.webp",
+    rating: 5,
+    doneKey: "work.bananaaDone",
+  },
+  {
+    name: "Namarq",
+    logo: "/assets/namarq.jpg",
+    typeKey: "work.namarq",
+    desktop: "/assets/projects/namarq-desktop.webp",
+    mobile: "/assets/projects/namarq-mobile.webp",
+    rating: 5,
+    doneKey: "work.namarqDone",
+  },
+  {
+    name: "Essence",
+    logo: "/assets/essence.jpg",
+    typeKey: "work.essence",
+    desktop: "/assets/projects/essence-desktop.webp",
+    mobile: "/assets/projects/essence-mobile.webp",
+    rating: 5,
+    doneKey: "work.essenceDone",
+  },
+  {
+    name: "Fur N Fit",
+    logo: "/assets/furnfit.jpg",
+    typeKey: "work.furnfit",
+    desktop: "/assets/projects/furnfit-desktop.webp",
+    mobile: "/assets/projects/furnfit-mobile.webp",
+    rating: 5,
+    doneKey: "work.furnfitDone",
+  },
+  {
     name: "Ottomani",
     logo: "/assets/ottomani.jpg",
     typeKey: "work.ottomani",
@@ -77,7 +134,6 @@ const shopifyProjects = [
     mobileBar: "/assets/projects/oneandall-mobile-bar.webp", // sticky bottom toolbar, stays fixed while the page scrolls
     rating: 5,
     quoteKey: "testimonials.oneandall",
-    featured: true, // shown in the hero
   },
   {
     name: "LAIL COLLECTIVE",
@@ -88,16 +144,6 @@ const shopifyProjects = [
     rating: 5,
     quoteKey: "testimonials.lail",
   },
-  {
-    name: "NSG",
-    logo: "/assets/nsg.jpg",
-    typeKey: "work.nsg",
-    desktop: "/assets/projects/nsg-desktop.webp",
-    mobile: "/assets/projects/nsg-mobile.webp",
-    floatIcon: "/assets/projects/nsg-chat.svg",
-    rating: 5,
-    quoteKey: "testimonials.nsg",
-  }
 ];
 
 // Small helper for text that is built on the fly (modal, aria labels)
@@ -185,12 +231,13 @@ function getShopifyProjectTemplate(p) {
     : "";
 
   return `
-    <article class="swiper-slide svc-card svc-project${ba ? " has-ba" : ""}">
+    <article class="swiper-slide svc-card svc-project${ba || p.focus ? " has-ba" : ""}">
       <div class="svc-views">
         <div class="svc-view is-active" data-view="store">
           ${getShopifyMockupTemplate(p)}
         </div>
         ${ba ? `<div class="svc-view" data-view="ba">${getBeforeAfterMockupTemplate(p)}</div>` : ""}
+        ${p.focus ? `<div class="svc-view" data-view="focus"><div class="svc-focus">${p.focus.shots.map((s, i) => `<figure class="svc-focus__ph"><img src="${s}" alt="" loading="lazy"><figcaption data-i18n="shopifyPage.${p.focus.captionsKey}.c${i + 1}"></figcaption></figure>`).join("")}</div></div>` : ""}
       </div>
 
       <div class="svc-project__body">
@@ -208,7 +255,9 @@ function getShopifyProjectTemplate(p) {
             ? `<div class="svc-project__quote">
                 <p data-i18n="shopifyPage.${p.quoteKey}"></p>
               </div>`
-            : ""
+            : p.doneKey
+              ? `<div class="svc-project__done"><i class="fa-solid fa-check" aria-hidden="true"></i><p data-i18n="shopifyPage.${p.doneKey}"></p></div>`
+              : ""
         }
 
         ${
@@ -221,6 +270,18 @@ function getShopifyProjectTemplate(p) {
         }
       </div>
 
+      ${
+        p.focus
+          ? `<div class="svc-tabs swiper-no-swiping" role="tablist">
+              <button class="svc-tab is-active" type="button" role="tab" aria-selected="true" data-view="store">
+                <i class="fa-solid fa-store"></i><span data-i18n="shopifyPage.work.tabStore">Full store</span>
+              </button>
+              <button class="svc-tab" type="button" role="tab" aria-selected="false" data-view="focus">
+                <i class="fa-solid fa-cart-shopping"></i><span data-i18n="shopifyPage.${p.focus.labelKey}">Cart &amp; product page</span>
+              </button>
+            </div>`
+          : ""
+      }
       ${
         ba
           ? `<div class="svc-tabs swiper-no-swiping" role="tablist">

@@ -2030,3 +2030,14 @@ body.rtl .svc-learn__cta .fa-arrow-right { transform: scaleX(-1); }
 /* hero headline: two lines at most */
 .svc-hero__title { font-size: clamp(2rem, 3.6vw, 3.4rem); }
 @media (max-width: 640px) { .svc-hero__title { font-size: clamp(1.35rem, 6.6vw, 1.85rem) !important; } }
+
+/* Focus tab (two phone screens side by side) and "what I did" line */
+.svc-focus { display: flex; justify-content: center; align-items: flex-end; gap: 18px; height: 100%; padding: 14px 10px 4px; }
+.svc-focus__ph { margin: 0; width: 34%; max-width: 170px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.svc-focus__ph img { width: 100%; aspect-ratio: 430 / 1047; object-fit: cover; object-position: top; border-radius: 18px; border: 4px solid #0a0d18; box-shadow: 0 0 0 1px rgba(160, 180, 255, .25), 0 18px 34px rgba(0, 0, 0, .5); background: #fff; }
+.svc-focus__ph:first-child img { transform: rotate(-3deg); }
+.svc-focus__ph:last-child img { transform: rotate(3deg); }
+.svc-focus__ph figcaption { font-size: .74rem; font-weight: 600; color: #cfe0ff; height: 24px; display: inline-flex; align-items: center; padding: 0 10px; border-radius: 999px; background: rgba(0, 81, 255, .16); border: 1px solid rgba(115, 161, 255, .25); white-space: nowrap; }
+.svc-project__done { display: flex; gap: 10px; align-items: flex-start; }
+.svc-project__done i { flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: .62rem; color: #06240f; background: #4ade80; margin-top: 2px; }
+.svc-project__done p { margin: 0; font-size: .9rem; line-height: 1.6; color: rgba(224, 232, 255, .74); }

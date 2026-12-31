@@ -271,3 +271,6 @@
 .bl-cat--ai { color: #d8b4fe; }
 .bl-tab { padding: 0 15px; }
 @media (min-width: 1025px) { .bl-rel .bl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.bl-card__img img { object-position: center; }
+.bl-cover img { max-height: none; aspect-ratio: 16 / 9; object-position: center; }
+@media (max-width: 760px) { .bl-card__img img { object-position: 2% center; } }
