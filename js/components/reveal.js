@@ -9,7 +9,7 @@
   const style = document.createElement("style");
   style.textContent = `.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--rvd,0s)}
   .rv.rv--in{opacity:1;transform:none}
-  .rvs{opacity:0;transform:translateY(22px) scale(.98);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:var(--rvd,0s)}
+  .rvs{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:var(--rvd,0s)}
   .rvs.rv--in{opacity:1;transform:none}`;
   document.head.appendChild(style);
   const io = new IntersectionObserver((entries) => {

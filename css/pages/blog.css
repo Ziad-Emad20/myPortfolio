@@ -267,3 +267,7 @@
     .bl-phead h1 { font-size: clamp(19px, 5.6vw, 23px); }
     .bl-cover img { aspect-ratio: 16 / 9; }
 }
+.bl-cat--freelance { color: #89b7ff; }
+.bl-cat--ai { color: #d8b4fe; }
+.bl-tab { padding: 0 15px; }
+@media (min-width: 1025px) { .bl-rel .bl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

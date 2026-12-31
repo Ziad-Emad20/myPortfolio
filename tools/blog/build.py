@@ -10,7 +10,7 @@ from posts import POSTS  # noqa: E402
 
 SITE = "https://ziademad.co"
 WA = "201225699265"
-CATS = {"owners": "لأصحاب البراندات", "learn": "لو عايز تتعلم"}
+CATS = {"owners": "لأصحاب البراندات", "learn": "اتعلم Shopify", "freelance": "فريلانس", "ai": "AI"}
 MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
 
 def esc(s): return html.escape(s, quote=True)
@@ -26,6 +26,12 @@ def cta(kind, post):
   <span class="bl-cta__ic"><i class="fa-brands fa-shopify" aria-hidden="true"></i></span>
   <div class="bl-cta__tx"><b>عايز حد يراجع متجرك؟</b><span>ابعتلي لينك متجرك على واتساب وأقولك فين اللي مخليه ميبيعش.</span></div>
   <div class="bl-cta__btns"><a class="bl-btn bl-btn--p" href="{wa('أهلاً زياد، قريت مقال «' + post['title'] + '» وعايزك تراجع متجري: ')}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> ابعت لينك متجرك</a><a class="bl-btn bl-btn--g" href="/pages/shopify">شوف المتاجر اللي عملتها</a></div>
+</aside>'''
+    if post["cat"] == "ai":
+        return f'''<aside class="bl-cta bl-cta--course">
+  <span class="bl-cta__img"><img src="/assets/course/velis-d.webp" alt="" width="1173" height="685" loading="lazy" decoding="async"></span>
+  <div class="bl-cta__tx"><b>ابني ستورك بالـ AI</b><span>كورس بتبني فيه ستور حقيقي كامل بالـ AI من البريف لحد النشر، وتطبّق نفس الطريقة على أي براند.</span></div>
+  <div class="bl-cta__btns"><a class="bl-btn bl-btn--p" href="/pages/course?course=ai">شوف كورس الـ AI {ARROW}</a></div>
 </aside>'''
     return f'''<aside class="bl-cta bl-cta--course">
   <span class="bl-cta__img"><img src="/assets/course/course.webp" alt="" width="1400" height="592" loading="lazy" decoding="async"></span>
@@ -161,7 +167,8 @@ def build_post(p):
     related = [q for q in POSTS if q["slug"] != p["slug"]]
     related.sort(key=lambda q: q["cat"] != p["cat"])
     share = wa(p["title"] + " " + url)
-    side_cta = ('<a class="bl-side__cta" href="/pages/course"><b>كورس Shopify بالعربي</b><span>3 متاجر حقيقية لحد أول عميل</span><em>شوف الكورس ' + ARROW + '</em></a>') if p["cat"] == "learn" else \
+    side_cta = ('<a class="bl-side__cta" href="/pages/course"><b>كورس Shopify بالعربي</b><span>3 متاجر حقيقية لحد أول عميل</span><em>شوف الكورس ' + ARROW + '</em></a>') if p["cat"] in ("learn", "freelance") else \
+               ('<a class="bl-side__cta" href="/pages/course?course=ai"><b>ابني ستورك بالـ AI</b><span>ستور حقيقي كامل بالـ AI خطوة بخطوة</span><em>شوف كورس الـ AI ' + ARROW + '</em></a>') if p["cat"] == "ai" else \
                ('<a class="bl-side__cta" href="' + wa("أهلاً زياد، عايزك تراجع متجري: ") + '" target="_blank" rel="noopener"><b>متجرك مش بيبيع؟</b><span>ابعتلي اللينك وأقولك فين المشكلة</span><em><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> كلمني واتساب</em></a>')
     body = f'''  <div class="bl-progress" aria-hidden="true"><i></i></div>
   <main class="bl bl--post" lang="ar" dir="rtl">

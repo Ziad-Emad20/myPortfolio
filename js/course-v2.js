@@ -264,6 +264,7 @@
       <span class="cps__tx"><b>${T.alt.t}</b><small>${T.alt.s}</small></span>
       <a class="cps__cta" href="${wa(T.inst)}" target="_blank" rel="noopener" tabindex="-1"><i class="fa-brands fa-whatsapp"></i> ${T.alt.cta}</a></div>`;
     sticky.classList.add("cps--duo");
+    if (state.mode === "ai") sticky.classList.remove("alt");
     startFlip();
     updateSticky();
   }
@@ -273,6 +274,7 @@
     if (flipT || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const tick = (alt) => {
       flipT = setTimeout(() => {
+        if (state.mode === "ai") { if (sticky) sticky.classList.remove("alt"); return tick(false); }
         if (!sticky || flipHover || document.hidden || !sticky.classList.contains("show")) return tick(alt);
         sticky.classList.toggle("alt", !alt);
         const [m, a] = sticky.querySelectorAll(".cps__bar");

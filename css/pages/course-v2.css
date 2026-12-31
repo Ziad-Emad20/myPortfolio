@@ -927,6 +927,10 @@
 .pg .hero .launch{width:auto;margin-top:10px!important;padding:7px 10px!important}
 .pg .hero .launch b{font-size:13px}}
 @media (max-width:960px) and (min-width:500px){.pg .hero .cimg{aspect-ratio:21/9!important}}
+.pg .final .h2{white-space:normal!important;text-wrap:balance}
+@media (max-width:960px){.pg .final .h2{font-size:clamp(21px,6.2vw,30px)!important}}
+.pg .inst--offer{display:flex;justify-content:space-between;width:100%;margin:12px 0 4px;box-sizing:border-box}
+@media (max-width:960px){.pg .inst--offer{font-size:12px}}
 .pg [hidden]{display:none!important}
 
 body{background:#000}
