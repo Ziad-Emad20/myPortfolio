@@ -1,7 +1,7 @@
 /* First-visit language suggestion: a small, non-blocking card. Shows once, remembers the choice. */
 (function () {
   const ASKED = "langAsked";
-  if (localStorage.getItem(ASKED) || window.__PAGE_LANG_KEY) return; // pages with their own language never ask
+  if (localStorage.getItem(ASKED) || window.__PAGE_LANG_KEY || window.__FIXED_LANG) return; // pages with their own language never ask
 
   const browserAr = (navigator.languages || [navigator.language || ""]).some((l) => /^ar\b/i.test(l || ""));
   const current = localStorage.getItem("lang") === "ar" ? "ar" : "en";

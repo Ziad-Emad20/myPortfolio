@@ -78,7 +78,7 @@ const MEGA_TXT = {
       wa: "Hi Ziad, I'd like to join the course but pay in installments. Is that possible?",
       cur: "EGP",
     },
-    more: { blog: ["pen", "11 posts for brand owners and freelancers"], content: ["play", "YouTube & TikTok · 80K+ followers"], reviews: ["star", "Client and student reviews"], contact: ["mail", "WhatsApp or a message · free consultation"] },
+    more: { blog: ["pen", "10 posts for brand owners and freelancers"], content: ["play", "YouTube & TikTok · 80K+ followers"], reviews: ["star", "Client and student reviews"], contact: ["mail", "WhatsApp or a message · free consultation"] },
     latest: "Latest stores",
   },
 };
@@ -128,6 +128,7 @@ function currentPageKey() {
 }
 
 function navHref(link, onHome) {
+  if (link.page === "blog") return safeGetCurrentLanguage() === "en" ? "/en/blog" : "/blog";
   if (link.page) return link.href;
   return onHome ? `#${link.id}` : link.href;
 }
@@ -145,6 +146,7 @@ function safeGetCurrentLanguage() {
   if (typeof getCurrentLanguage === "function") {
     return getCurrentLanguage();
   }
+  if (window.__FIXED_LANG) return window.__FIXED_LANG;
   return localStorage.getItem(window.__PAGE_LANG_KEY || "lang") || (window.__PAGE_LANG_KEY ? "ar" : "en");
 }
 

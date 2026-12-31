@@ -1,6 +1,9 @@
 // A page can keep its own language (the course page is always Arabic unless
 // the visitor switches it there): it sets window.__PAGE_LANG_KEY in <head>.
+// Blog pages have one language per URL (/blog = Arabic, /en/blog = English):
+// they set window.__FIXED_LANG, and switching language opens the twin page.
 function getCurrentLanguage() {
+  if (window.__FIXED_LANG) return window.__FIXED_LANG;
   const k = window.__PAGE_LANG_KEY;
   if (k) return localStorage.getItem(k) === "en" ? "en" : "ar";
   return localStorage.getItem("lang") || "en";
@@ -41,6 +44,10 @@ function applyLanguage(lang) {
 
 function setLanguage(lang) {
   localStorage.setItem(window.__PAGE_LANG_KEY || "lang", lang);
+  if (window.__FIXED_LANG && window.__ALT_URL && lang !== window.__FIXED_LANG) {
+    location.href = window.__ALT_URL;
+    return;
+  }
 
   applyLanguage(lang);
 }

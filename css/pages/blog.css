@@ -274,3 +274,8 @@
 .bl-card__img img { object-position: center; }
 .bl-cover img { max-height: none; aspect-ratio: 16 / 9; object-position: center; }
 @media (max-width: 760px) { .bl-card__img img { object-position: 2% center; } }
+
+/* English (LTR) articles */
+.bl[dir="ltr"] .bl-progress i, [dir="ltr"] .bl-progress i { transform-origin: left; }
+.bl[dir="ltr"] .bl-arr { transform: scaleX(-1); }
+.bl[dir="ltr"] { letter-spacing: 0; }

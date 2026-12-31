@@ -2,6 +2,8 @@ import asyncio, os, sys
 from playwright.async_api import async_playwright
 sys.path.insert(0, '/home/claude/myportfolio/tools/blog')
 from posts import POSTS
+from posts_en import POSTS_EN
+EN = len(sys.argv) > 1 and sys.argv[1] == 'en'
 R = '/home/claude/myportfolio'
 F = 'file:///tmp/fnt/node_modules/@fontsource'
 CAT = {'owners': ('لأصحاب البراندات', '#ffd166'), 'learn': ('اتعلم Shopify', '#4ade80'), 'freelance': ('فريلانس', '#89b7ff'), 'ai': ('AI', '#d8b4fe')}
@@ -18,6 +20,19 @@ SHORT = {
  'before-you-hire-store-developer': ('قبل ما تدفع', 'لحد يعملك متجر', '10 أسئلة لازم تسألها'),
  'difficult-clients': ('العميل الصعب', 'من غير وجع دماغ', 'إزاي تقفل المشروع'),
 }
+SHORT_EN = {
+ 'shopify-store-not-selling': ('Lots of traffic,', 'few sales?', '10 reasons and how to fix them'),
+ 'which-ai-for-what': ('Which AI', 'for what?', 'ChatGPT, Claude or Gemini'),
+ 'freelancing-first-client': ('Start freelancing', 'land client #1', 'Any skill, step by step'),
+ 'product-page-that-sells': ('The product page', 'that sells', '12 things it needs'),
+ 'ai-prompts-for-store-owners': ('10 AI prompts', 'for store owners', 'Copy and paste'),
+ 'freelance-pricing': ('Price your work', 'with confidence', 'A freelancer\'s guide'),
+ 'increase-average-order-value': ('Raise your', 'average order', '7 methods that work'),
+ 'build-shopify-store-with-ai': ('Build your store', 'with AI, right', 'From brief to launch'),
+ 'before-you-hire-store-developer': ('Before you hire', 'a store developer', '10 questions to ask'),
+ 'difficult-clients': ('Difficult clients', 'without the stress', 'How to finish the project'),
+}
+CAT_EN = {'owners': 'For brand owners', 'learn': 'Learn Shopify', 'freelance': 'Freelancing', 'ai': 'AI'}
 SHOT = {
  'shopify-store-not-selling': ('projects/nsg-desktop.webp', 'projects/nsg-cart.webp'),
  'which-ai-for-what': ('course/velis-d.webp', 'course/velis-m.webp'),
@@ -56,27 +71,38 @@ h1 .a{{color:transparent;background:linear-gradient(90deg,#89b7ff,#3d7bff);-webk
 .base{{width:112%;height:16px;margin:-2px 0 0 -6%;border-radius:2px 2px 16px 16px;background:linear-gradient(180deg,#2c3354,#12162a);transform:perspective(1400px) rotateY(14deg)}}
 .ph{{position:absolute;right:-28px;top:120px;width:150px;height:310px;padding:6px;border-radius:26px;background:#0a0d18;box-shadow:0 0 0 1.5px rgba(160,180,255,.3),0 30px 60px rgba(0,0,0,.6);transform:rotate(5deg)}}
 .ph .scr{{width:100%;height:100%;border-radius:20px;background-size:cover;background-position:top center}}
+
+.c.en{{direction:ltr}}
+.c.en .tx{{right:auto;left:64px}}
+.c.en .dv{{left:auto;right:64px;width:500px}}
+.c.en h1{{font-size:64px;letter-spacing:-1px}}
+.c.en .lap{{transform:perspective(1400px) rotateY(-14deg) rotateX(4deg)}}
+.c.en .base{{transform:perspective(1400px) rotateY(-14deg)}}
+.c.en .ph{{right:auto;left:-28px;transform:rotate(-5deg)}}
+.c.en .by b{{margin-left:4px}}
 .tag{{position:absolute;left:58px;bottom:44px;font:800 20px Pop;color:rgba(224,232,255,.55);direction:ltr}}
 '''
 def page(p):
-    a, b, s = SHORT[p['slug']]; cat, col = CAT[p['cat']]; d, m = SHOT[p['slug']]
-    return f'''<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="c"><div class="grid"></div>
+    a, b, s = (SHORT_EN if EN else SHORT)[p['slug']]; cat, col = CAT[p['cat']]; d, m = SHOT[p['slug']]
+    if EN: cat = CAT_EN[p['cat']]
+    return f'''<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="c{' en' if EN else ''}"><div class="grid"></div>
 <div class="dv"><div class="lap"><div class="scr" style="background-image:url(file://{R}/assets/{d})"></div></div><div class="base"></div>
 <div class="ph"><div class="scr" style="background-image:url(file://{R}/assets/{m})"></div></div></div>
 <div class="tx"><span class="cat" style="color:{col}">{cat}</span><h1><span>{a}</span><span class="a">{b}</span></h1><p class="sub">{s}</p>
-<script>document.fonts.ready.then(()=>{{const h=document.querySelector('h1');let s=70;while(h.scrollWidth>522&&s>40){{s-=2;h.style.fontSize=s+'px'}}document.body.dataset.ok=1}})</script><div class="by"><img src="file://{R}/assets/course/ziad.webp"><span>زياد عماد</span><b>ziademad.co</b></div></div></div></body></html>'''
+<script>document.fonts.ready.then(()=>{{const h=document.querySelector('h1');let s=parseInt(getComputedStyle(h).fontSize);while(h.scrollWidth>522&&s>40){{s-=2;h.style.fontSize=s+'px'}}document.body.dataset.ok=1}})</script><div class="by"><img src="file://{R}/assets/course/ziad.webp"><span>{'Ziad Emad' if EN else 'زياد عماد'}</span><b>ziademad.co</b></div></div></div></body></html>'''
 async def main():
-    os.makedirs(R + '/assets/blog', exist_ok=True)
+    os.makedirs(R + '/assets/blog/en', exist_ok=True)
+    LIST = [dict(q, cat=next(p['cat'] for p in POSTS if p['slug'] == q['slug'])) for q in POSTS_EN] if EN else POSTS
     async with async_playwright() as pw:
         b = await pw.chromium.launch()
         pg = await b.new_page(viewport={'width': 1200, 'height': 675})
-        for p in POSTS:
+        for p in LIST:
             f = f'/tmp/cover-{p["slug"]}.html'; open(f, 'w').write(page(p))
             await pg.goto('file://' + f); await pg.wait_for_function('document.body.dataset.ok'); await pg.wait_for_timeout(200)
             await pg.screenshot(path=f'/tmp/cover-{p["slug"]}.png')
         await b.close()
     from PIL import Image
-    for p in POSTS:
-        Image.open(f'/tmp/cover-{p["slug"]}.png').convert('RGB').save(f'{R}/assets/blog/{p["slug"]}.webp', quality=86)
+    for p in LIST:
+        Image.open(f'/tmp/cover-{p["slug"]}.png').convert('RGB').save(f'{R}/assets/blog/{"en/" if EN else ""}{p["slug"]}.webp', quality=86)
 asyncio.run(main())
 print('done')
