@@ -279,3 +279,8 @@
 .bl[dir="ltr"] .bl-progress i, [dir="ltr"] .bl-progress i { transform-origin: left; }
 .bl[dir="ltr"] .bl-arr { transform: scaleX(-1); }
 .bl[dir="ltr"] { letter-spacing: 0; }
+
+/* hero: who the current tab is for */
+.bl-who, .bl-say { display: inline-block; transition: opacity .18s ease, transform .3s cubic-bezier(.2, .8, .2, 1); }
+.bl-say { display: block; min-height: 3.4em; }
+.bl-who.is-swap, .bl-say.is-swap { opacity: 0; transform: translateY(8px); }

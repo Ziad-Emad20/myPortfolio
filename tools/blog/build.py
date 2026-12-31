@@ -15,8 +15,8 @@ EN_SLUGS = {q["slug"] for q in POSTS_EN}
 
 SITE = "https://ziademad.co"
 WA = "201225699265"
-CATS = {"owners": "لأصحاب البراندات", "learn": "اتعلم Shopify", "freelance": "فريلانس", "ai": "AI"}
-CATS_EN = {"owners": "For brand owners", "learn": "Learn Shopify", "freelance": "Freelancing", "ai": "AI"}
+CATS = {"owners": "لأصحاب المتاجر", "learn": "اتعلم Shopify", "freelance": "فريلانس", "ai": "AI"}
+CATS_EN = {"owners": "For store owners", "learn": "Learn Shopify", "freelance": "Freelancing", "ai": "AI"}
 MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 def en_date(d):
     y, m, dd = d.split("-"); return f"{MONTHS_EN[int(m) - 1]} {int(dd)}, {y}"
@@ -135,6 +135,22 @@ def langp(lang, alt, ar, en):
     return dict(lang=lang, dir="rtl" if lang == "ar" else "ltr", locale="ar_EG" if lang == "ar" else "en_US",
                 bodycls="rtl " if lang == "ar" else "", alt_js=json.dumps(alt), hreflang=hreflang(ar, en))
 
+# Blog hero: who each tab is for (the highlighted words and the line under the title change with the tab)
+WHO_AR = [
+    ("all", "الكل", "لكل اللي شغله أونلاين", "من شغلي على أكتر من 45 متجر و75 عميل في 13 دولة: لأصحاب المتاجر على أي منصة، واللي بيتعلم يبني متاجر، والفريلانسرز في أي مجال، وأي حد عايز يستخدم الـ AI في شغله."),
+    ("owners", "لأصحاب المتاجر", "لأصحاب المتاجر", "عندك براند أو متجر على Shopify أو سلة أو زد أو أي منصة؟ إزاي تزوّد مبيعاتك، وتظبط صفحة المنتج والسلة، وتختار مين يبنيلك متجرك."),
+    ("learn", "اتعلم Shopify", "للي بيتعلم يبني متاجر", "عايز تتعلم بناء المتاجر وتشتغل بيه؟ تبدأ منين، وتتعلم إيه بالترتيب، وإزاي توصل لأول عميل."),
+    ("freelance", "فريلانس", "للفريلانسرز", "لأي فريلانسر في أي مجال: تصميم، برمجة، مونتاج، كتابة أو متاجر. أول عميل، والتسعير، والتعامل مع العملاء الصعبين."),
+    ("ai", "AI", "لشغلك بالـ AI", "لصاحب متجر أو فريلانسر أو أي حد: أنهي أداة تستخدمها في إيه، وبرومبتس جاهزة، وإزاي تبني متجر بالـ AI صح."),
+]
+WHO_EN = [
+    ("all", "All", "for anyone working online", "From my work on 45+ stores with 75+ clients in 13+ countries: for store owners on any platform, freelancers in any field, and anyone who wants to use AI at work."),
+    ("owners", "For store owners", "for store owners", "Running a brand on Shopify, WooCommerce or any other platform? How to grow your sales, fix your product page and cart, and choose who builds your store."),
+    ("learn", "Learn Shopify", "for future store builders", "Want to learn store building and work with it? Where to start, what to learn in order, and how to land your first client."),
+    ("freelance", "Freelancing", "for freelancers", "For freelancers in any field: design, development, video, writing or stores. Your first client, pricing, and handling difficult clients."),
+    ("ai", "AI", "for working with AI", "For store owners, freelancers and everyone else: which AI tool to use for what, ready-made prompts, and building a store with AI the right way."),
+]
+
 def card(p, big=False):
     return f'''<a class="bl-card" href="/blog/{p['slug']}" data-cat="{p['cat']}">
   <span class="bl-card__img"><img src="{p['cover']}" alt="" width="{p['cw']}" height="{p['ch']}" {'fetchpriority="high"' if big else 'loading="lazy"'} decoding="async"></span>
@@ -146,22 +162,22 @@ def card(p, big=False):
 </a>'''
 
 def build_index():
-    title = "مدونة زياد عماد | إزاي تبني متجر Shopify بيبيع"
-    desc = "مقالات عملية بالعربي لأصحاب البراندات واللي عايز يتعلم Shopify: إزاي تزوّد مبيعات متجرك، تبني متجر احترافي، وتبدأ شغل فريلانس."
+    title = "مدونة زياد عماد | نصايح عملية للمتاجر الإلكترونية والفريلانس والـ AI"
+    desc = "مقالات عملية بالعربي لأصحاب المتاجر على Shopify وسلة وزد وأي منصة، واللي بيتعلم يبني متاجر، والفريلانسرز في أي مجال، واللي عايز يستخدم الـ AI في شغله."
     url = SITE + "/blog"
     ld = [{"@context": "https://schema.org", "@type": "Blog", "name": "مدونة زياد عماد", "url": url, "inLanguage": "ar", "author": AUTHOR,
            "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": f"{url}/{p['slug']}", "datePublished": p["date"]} for p in POSTS]},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": SITE + "/"},
               {"@type": "ListItem", "position": 2, "name": "المدونة", "item": url}]}]
-    head = HEAD.format(title=esc(title), desc=esc(desc), kw="مدونة شوبيفاي, تعلم Shopify, زيادة مبيعات المتجر, متجر إلكتروني, فريلانس شوبيفاي",
+    head = HEAD.format(title=esc(title), desc=esc(desc), kw="مدونة متاجر إلكترونية, زيادة مبيعات المتجر, شوبيفاي, سلة, زد, تعلم Shopify, فريلانس, الذكاء الاصطناعي",
                        url=url, ogtype="website", img=SITE + POSTS[0]["cover"], extra="", ld=json.dumps(ld, ensure_ascii=False), **langp("ar", "/en/blog", "/blog", "/en/blog"))
-    tabs = '<button class="bl-tab is-on" type="button" role="tab" aria-selected="true" data-f="all">الكل</button>' + "".join(f'<button class="bl-tab" type="button" role="tab" aria-selected="false" data-f="{k}">{v}</button>' for k, v in CATS.items())
+    tabs = "".join(f'<button class="bl-tab{" is-on" if k == "all" else ""}" type="button" role="tab" aria-selected="{"true" if k == "all" else "false"}" data-f="{k}" data-who="{esc(w)}" data-say="{esc(s)}">{lab}</button>' for k, lab, w, s in WHO_AR)
     body = f'''  <main class="bl" lang="ar" dir="rtl">
     <section class="bl-wrap bl-hero">
       <div class="bl-hero__copy">
-        <h1>اتعلم إزاي تبني متجر <span>بيبيع</span></h1>
-        <p>مقالات عملية بالعربي من شغلي على أكتر من 45 متجر، لأصحاب البراندات واللي عايز يتعلم Shopify.</p>
+        <h1>مقالات عملية <span class="bl-who">{WHO_AR[0][2]}</span></h1>
+        <p class="bl-say">{WHO_AR[0][3]}</p>
       </div>
       <div class="bl-tabs" role="tablist">{tabs}</div>
     </section>
@@ -251,8 +267,8 @@ def card_en(p, big=False):
 </a>'''
 
 def build_index_en():
-    title = "Ziad Emad's Blog | Build a Shopify Store That Sells"
-    desc = "Practical articles for brand owners and freelancers: how to grow your store's sales, build a professional Shopify store, use AI at work and grow as a freelancer."
+    title = "Ziad Emad's Blog | Practical Tips for Online Stores, Freelancing and AI"
+    desc = "Practical articles for store owners on Shopify, WooCommerce or any platform, freelancers in any field, and anyone who wants to use AI at work."
     url = SITE + "/en/blog"
     ld = [{"@context": "https://schema.org", "@type": "Blog", "name": "Ziad Emad's Blog", "url": url, "inLanguage": "en", "author": AUTHOR,
            "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": f"{url}/{p['slug']}", "datePublished": p["date"]} for p in POSTS_EN]},
@@ -262,12 +278,12 @@ def build_index_en():
     head = HEAD.format(title=esc(title), desc=esc(desc), kw="Shopify blog, Shopify tips, increase store sales, ecommerce, freelancing, AI for ecommerce",
                        url=url, ogtype="website", img=SITE + POSTS_EN[0]["cover"], extra="", ld=json.dumps(ld, ensure_ascii=False), **langp("en", "/blog", "/blog", "/en/blog"))
     cats = [k for k in CATS_EN if any(p["cat"] == k for p in POSTS_EN)]
-    tabs = '<button class="bl-tab is-on" type="button" role="tab" aria-selected="true" data-f="all">All</button>' + "".join(f'<button class="bl-tab" type="button" role="tab" aria-selected="false" data-f="{k}">{CATS_EN[k]}</button>' for k in cats)
+    tabs = "".join(f'<button class="bl-tab{" is-on" if k == "all" else ""}" type="button" role="tab" aria-selected="{"true" if k == "all" else "false"}" data-f="{k}" data-who="{esc(w)}" data-say="{esc(s)}">{lab}</button>' for k, lab, w, s in WHO_EN if k == "all" or k in cats)
     body = f'''  <main class="bl" lang="en" dir="ltr">
     <section class="bl-wrap bl-hero">
       <div class="bl-hero__copy">
-        <h1>Learn how to build a store <span>that sells</span></h1>
-        <p>Practical articles from my work on 45+ stores, for brand owners, freelancers and anyone building online.</p>
+        <h1>Practical articles <span class="bl-who">{WHO_EN[0][2]}</span></h1>
+        <p class="bl-say">{WHO_EN[0][3]}</p>
       </div>
       <div class="bl-tabs" role="tablist">{tabs}</div>
     </section>

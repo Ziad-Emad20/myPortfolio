@@ -59,7 +59,7 @@ const MEGA_TXT = {
       wa: "أهلاً زياد، حابب أشترك في الكورس بس عايز أقسّط المبلغ على أكتر من دفعة. ينفع؟",
       cur: "ج",
     },
-    more: { blog: ["pen", "11 مقالة لأصحاب البراندات والفريلانسرز"], content: ["play", "يوتيوب وتيك توك · 80K+ متابع"], reviews: ["star", "آراء العملاء والطلاب"], contact: ["mail", "واتساب أو رسالة · استشارة مجانية"] },
+    more: { blog: ["pen", "11 مقالة لأصحاب المتاجر والفريلانسرز والـ AI"], content: ["play", "يوتيوب وتيك توك · 80K+ متابع"], reviews: ["star", "آراء العملاء والطلاب"], contact: ["mail", "واتساب أو رسالة · استشارة مجانية"] },
     latest: "أحدث المتاجر",
   },
   en: {
@@ -78,7 +78,7 @@ const MEGA_TXT = {
       wa: "Hi Ziad, I'd like to join the course but pay in installments. Is that possible?",
       cur: "EGP",
     },
-    more: { blog: ["pen", "10 posts for brand owners and freelancers"], content: ["play", "YouTube & TikTok · 80K+ followers"], reviews: ["star", "Client and student reviews"], contact: ["mail", "WhatsApp or a message · free consultation"] },
+    more: { blog: ["pen", "10 posts for store owners, freelancers and AI"], content: ["play", "YouTube & TikTok · 80K+ followers"], reviews: ["star", "Client and student reviews"], contact: ["mail", "WhatsApp or a message · free consultation"] },
     latest: "Latest stores",
   },
 };

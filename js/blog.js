@@ -9,6 +9,15 @@
       const f = t.dataset.f;
       tabs.forEach((x) => { x.classList.toggle("is-on", x === t); x.setAttribute("aria-selected", String(x === t)); });
       $all(".bl-card[data-cat]").forEach((c) => { c.hidden = f !== "all" && c.dataset.cat !== f; });
+      // the hero says who this tab is for
+      const who = document.querySelector(".bl-who"), say = document.querySelector(".bl-say");
+      if (who && t.dataset.who) {
+        [who, say].forEach((el) => el && el.classList.add("is-swap"));
+        setTimeout(() => {
+          who.textContent = t.dataset.who; if (say) say.textContent = t.dataset.say;
+          [who, say].forEach((el) => el && el.classList.remove("is-swap"));
+        }, 180);
+      }
     }));
   }
 

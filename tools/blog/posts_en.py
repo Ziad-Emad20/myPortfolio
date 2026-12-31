@@ -5,13 +5,14 @@
 POSTS_EN = [
 {
 "slug": "shopify-store-not-selling",
-"title": "Shopify Store Getting Traffic but No Sales? 10 Reasons and How to Fix Them",
-"desc": "If your Shopify store gets visitors but few orders, the problem is usually small things on the product page, in the cart and around trust. Here are 10 common causes and how to fix each one.",
-"kw": "Shopify store not selling, Shopify conversion rate, increase Shopify sales, Shopify CRO, ecommerce conversion",
+"title": "Online Store Getting Traffic but No Sales? 10 Reasons and How to Fix Them",
+"desc": "If your store on Shopify, WooCommerce or any other platform gets visitors but few orders, the problem is usually small things on the product page, in the cart and around trust. Here are 10 common causes and how to fix each one.",
+"kw": "online store not selling, ecommerce conversion rate, increase online sales, Shopify store not selling, WooCommerce conversion, CRO",
 "read": 7,
 "body": """
 <p>The message I get most from brand owners: <b>"The ads are running and people are visiting, but orders are low."</b> Most of the time the problem isn't the product or the ad. It's the store itself. The visitor lands, hesitates, and leaves.</p>
 <p>The stores I work on usually reach a conversion rate of 3 to 4%, and that gap comes from details you can fix today. These are the 10 reasons I see most often:</p>
+<div class="bx-tip"><b>Any platform:</b> These fixes work whether your store runs on Shopify, WooCommerce, Wix, BigCommerce or anything else. The names differ from platform to platform, but the idea is the same.</div>
 
 <h2 id="speed">1. The store is slow on mobile</h2>
 <p>Most of your customers shop on their phone, and if the page takes too long they're gone before they see the product. Compress images before you upload them, remove apps you don't use (each one adds code to the page), and cut down on big homepage sliders.</p>
@@ -60,7 +61,7 @@ POSTS_EN = [
 "kw": "product page design, high converting product page, Shopify product page, ecommerce product page, CRO",
 "read": 6,
 "body": """
-<p>You can spend a lot on ads and bring in thousands of visitors, and in the end it all comes down to one page: the product page. If that page is weak, your ads are paying to show people a page that pushes them away. These are the things I put on every product page I build:</p>
+<p>You can spend a lot on ads and bring in thousands of visitors, and in the end it all comes down to one page: the product page. If that page is weak, your ads are paying to show people a page that pushes them away. These are the things I put on every product page I build, on any platform:</p>
 
 <h2 id="above">1. The essentials above the fold</h2>
 <p>On mobile, the first screen should show the photo, the name, the price and the buy button. If customers have to scroll to find the price, half of them won't.</p>
@@ -107,11 +108,11 @@ POSTS_EN = [
 {
 "slug": "increase-average-order-value",
 "title": "How to Increase Average Order Value in Your Store (7 Methods That Work)",
-"desc": "Instead of spending more on ads to find new customers, get every customer to spend a little more. Seven practical ways to raise average order value on a Shopify store.",
+"desc": "Instead of spending more on ads to find new customers, get every customer to spend a little more. Seven practical ways to raise average order value on Shopify, WooCommerce or any other platform.",
 "kw": "average order value, increase AOV, upsell, cross-sell, Shopify AOV, increase ecommerce sales",
 "read": 5,
 "body": """
-<p>There are two ways to grow your sales: get more customers, or get each customer to spend more. The first is expensive because it needs ads. The second usually just needs a few changes to your store. These are the ones that actually work:</p>
+<p>There are two ways to grow your sales: get more customers, or get each customer to spend more. The first is expensive because it needs ads. The second usually just needs a few changes to your store. These are the ones that actually work, and most platforms support them natively or through an app:</p>
 
 <h2 id="free-ship">1. Free shipping over a set amount</h2>
 <p>Set your free-shipping threshold a little above your current average order, and show "You're $X away from free shipping" in the cart. People would rather add something than pay for shipping.</p>
@@ -148,7 +149,7 @@ POSTS_EN = [
 "kw": "hire Shopify developer, Shopify developer questions, build an online store, Shopify store cost, ecommerce developer",
 "read": 5,
 "body": """
-<p>Every week a client comes to me whose store was built by someone else. They paid for it, and the store looks nice but doesn't sell, or they can't change anything in it themselves. These questions will protect you from that, whether you work with me or someone else:</p>
+<p>Every week a client comes to me whose store was built by someone else. They paid for it, and the store looks nice but doesn't sell, or they can't change anything in it themselves. These questions will protect you from that, whether you work with me or someone else, and whatever platform your store is built on:</p>
 
 <h2 id="work">1. Can you show me stores you've built, live?</h2>
 <p>Not just screenshots. Ask for links to live stores and open them on your phone. Check the speed and how easy they are to use yourself.</p>
@@ -171,7 +172,7 @@ POSTS_EN = [
 <p>Agree on a clear deadline and milestones you can follow, not "soon."</p>
 
 <h2 id="own">7. Will the store be in my name?</h2>
-<p>The Shopify account, the domain and the theme should be in your name and under your control, not in the developer's account.</p>
+<p>The platform account, the domain and the theme should be in your name and under your control, not in the developer's account.</p>
 
 <h2 id="train">8. Will you teach me to run it?</h2>
 <p>You should be able to add a product, change a price and swap a banner without going back to the developer every time.</p>

@@ -6,7 +6,7 @@ from posts_en import POSTS_EN
 EN = len(sys.argv) > 1 and sys.argv[1] == 'en'
 R = '/home/claude/myportfolio'
 F = 'file:///tmp/fnt/node_modules/@fontsource'
-CAT = {'owners': ('لأصحاب البراندات', '#ffd166'), 'learn': ('اتعلم Shopify', '#4ade80'), 'freelance': ('فريلانس', '#89b7ff'), 'ai': ('AI', '#d8b4fe')}
+CAT = {'owners': ('لأصحاب المتاجر', '#ffd166'), 'learn': ('اتعلم Shopify', '#4ade80'), 'freelance': ('فريلانس', '#89b7ff'), 'ai': ('AI', '#d8b4fe')}
 SHORT = {
  'shopify-store-not-selling': ('زيارات كتير', 'ومبيعات قليلة؟', '10 أسباب وإزاي تصلحها'),
  'which-ai-for-what': ('أنهي AI', 'تستخدم في إيه؟', 'ChatGPT ولا Claude ولا Gemini'),
@@ -32,7 +32,7 @@ SHORT_EN = {
  'before-you-hire-store-developer': ('Before you hire', 'a store developer', '10 questions to ask'),
  'difficult-clients': ('Difficult clients', 'without the stress', 'How to finish the project'),
 }
-CAT_EN = {'owners': 'For brand owners', 'learn': 'Learn Shopify', 'freelance': 'Freelancing', 'ai': 'AI'}
+CAT_EN = {'owners': 'For store owners', 'learn': 'Learn Shopify', 'freelance': 'Freelancing', 'ai': 'AI'}
 SHOT = {
  'shopify-store-not-selling': ('projects/nsg-desktop.webp', 'projects/nsg-cart.webp'),
  'which-ai-for-what': ('course/velis-d.webp', 'course/velis-m.webp'),
