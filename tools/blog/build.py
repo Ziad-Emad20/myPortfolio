@@ -97,13 +97,12 @@ AUTHOR = {"@type": "Person", "name": "Ziad Emad", "url": SITE, "image": SITE + "
           "sameAs": ["https://www.youtube.com/@ziademad2023", "https://www.tiktok.com/@ziademad2023", "https://www.instagram.com/ziiademad_/", "https://www.facebook.com/ZiadEmad2004", "https://www.linkedin.com/in/ziad-emad2004/"]}
 
 def card(p, big=False):
-    return f'''<a class="bl-card{' bl-card--big' if big else ''}"{' data-reveal' if big else ''} href="/blog/{p['slug']}" data-cat="{p['cat']}">
+    return f'''<a class="bl-card" href="/blog/{p['slug']}" data-cat="{p['cat']}">
   <span class="bl-card__img"><img src="{p['cover']}" alt="" width="{p['cw']}" height="{p['ch']}" {'fetchpriority="high"' if big else 'loading="lazy"'} decoding="async"></span>
   <span class="bl-card__body">
-    <span class="bl-meta"><span class="bl-pill bl-pill--{p['cat']}">{CATS[p['cat']]}</span><span>{p['read']} دقايق قراءة</span></span>
+    <span class="bl-meta"><span class="bl-cat bl-cat--{p['cat']}">{CATS[p['cat']]}</span><i>·</i><span>{p['read']} دقايق</span></span>
     <strong>{esc(p['title'])}</strong>
     <span class="bl-card__desc">{esc(p['desc'])}</span>
-    <span class="bl-card__go">اقرا المقال {ARROW}</span>
   </span>
 </a>'''
 
@@ -118,19 +117,18 @@ def build_index():
               {"@type": "ListItem", "position": 2, "name": "المدونة", "item": url}]}]
     head = HEAD.format(title=esc(title), desc=esc(desc), kw="مدونة شوبيفاي, تعلم Shopify, زيادة مبيعات المتجر, متجر إلكتروني, فريلانس شوبيفاي",
                        url=url, ogtype="website", img=SITE + POSTS[0]["cover"], extra="", ld=json.dumps(ld, ensure_ascii=False))
-    feat, rest = POSTS[0], POSTS[1:]
-    tabs = '<button class="bl-tab is-on" type="button" data-f="all">الكل</button>' + "".join(f'<button class="bl-tab" type="button" data-f="{k}">{v}</button>' for k, v in CATS.items())
+    tabs = '<button class="bl-tab is-on" type="button" role="tab" aria-selected="true" data-f="all">الكل</button>' + "".join(f'<button class="bl-tab" type="button" role="tab" aria-selected="false" data-f="{k}">{v}</button>' for k, v in CATS.items())
     body = f'''  <main class="bl" lang="ar" dir="rtl">
     <section class="bl-wrap bl-hero">
-      <span class="bl-kicker"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i> المدونة</span>
-      <h1>اتعلم إزاي تبني متجر <span>بيبيع</span></h1>
-      <p>مقالات عملية بالعربي من شغلي على أكتر من 45 متجر: لو عندك براند وعايز تبيع أكتر، أو عايز تتعلم Shopify وتشتغل بيه.</p>
+      <div class="bl-hero__copy">
+        <h1>اتعلم إزاي تبني متجر <span>بيبيع</span></h1>
+        <p>مقالات عملية بالعربي من شغلي على أكتر من 45 متجر، لأصحاب البراندات واللي عايز يتعلم Shopify.</p>
+      </div>
       <div class="bl-tabs" role="tablist">{tabs}</div>
     </section>
-    <section class="bl-wrap bl-list">
-      {card(feat, True)}
-      <div class="bl-grid{' bl-grid--2' if len(rest) == 2 else ''}">
-        {''.join(card(p) for p in rest)}
+    <section class="bl-wrap">
+      <div class="bl-grid">
+        {''.join(card(p, i == 0) for i, p in enumerate(POSTS))}
       </div>
     </section>
     <section class="bl-wrap bl-duo">
@@ -168,7 +166,7 @@ def build_post(p):
     body = f'''  <div class="bl-progress" aria-hidden="true"><i></i></div>
   <main class="bl bl--post" lang="ar" dir="rtl">
     <header class="bl-wrap bl-phead">
-      <nav class="bl-crumbs" aria-label="breadcrumb"><a href="/">الرئيسية</a><span>/</span><a href="/blog">المدونة</a><span>/</span><span class="bl-pill bl-pill--{p['cat']}">{CATS[p['cat']]}</span></nav>
+      <nav class="bl-crumbs" aria-label="breadcrumb"><a href="/">الرئيسية</a><span>/</span><a href="/blog">المدونة</a><span>/</span><span class="bl-cat bl-cat--{p['cat']}">{CATS[p['cat']]}</span></nav>
       <h1>{esc(p['title'])}</h1>
       <p class="bl-lead">{esc(p['desc'])}</p>
       <div class="bl-by">

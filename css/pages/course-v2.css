@@ -899,6 +899,34 @@
 @media (max-width:960px){.pg .inst{font-size:12px;gap:6px}
 .pg .inst b{font-size:11.5px;padding:0 9px}
 .pg .hero .inst{align-self:stretch;justify-content:space-between}}
+.pg .hero .badge,.pg .final>.badge{display:none!important}
+.pg .final .h2{margin-top:0!important}
+.pg .lec__h .meta .pill+.pill{display:none}
+.pg .hero{padding-top:6px!important;gap:36px!important;align-items:center}
+.pg .hero__copy .h1{margin-top:0!important;font-size:clamp(34px,3.4vw,48px)}
+.pg[dir=ltr] .hero__copy .h1{font-size:clamp(32px,3vw,42px)}
+.pg .hero__copy .lead,.pg .hero__copy>p{margin-top:12px!important}
+.pg .hero__copy .nochips,.pg .hero__copy .chips{margin-top:14px!important}
+.pg .hero__copy .price{margin-top:16px!important}
+.pg .hero__copy .ctas{margin-top:16px!important}
+.pg .hero .cimg{aspect-ratio:5/4!important}
+.pg .hero .launch{margin-top:12px!important;padding:8px 12px!important;border-radius:14px;gap:10px!important;max-width:none;width:max-content}
+.pg .hero .launch__ic{width:34px!important;height:34px!important;border-radius:10px}
+.pg .hero .launch p{display:none}
+.pg .hero .launch small{display:inline;font-size:12px}
+.pg .hero .launch b{display:inline;font-size:14px;margin-inline-start:6px}
+@media (max-width:960px){.pg .hero{padding-top:0!important}
+.pg .hero .cimg{aspect-ratio:16/9!important}
+.pg .hero__copy{margin-top:12px!important}
+.pg .hero__copy .h1{font-size:clamp(20px,6.7vw,28px)!important;line-height:1.3}
+.pg .hero__copy .lead,.pg .hero__copy>p{margin-top:8px!important;font-size:14px}
+.pg .hero__copy .nochips,.pg .hero__copy .chips{margin-top:10px!important}
+.pg .hero__copy .price{margin-top:12px!important}
+.pg .hero__copy .ctas{margin-top:12px!important;gap:8px!important}
+.pg .hero__copy .ctas .btn{height:48px!important}
+.pg .hero .launch{width:auto;margin-top:10px!important;padding:7px 10px!important}
+.pg .hero .launch b{font-size:13px}}
+@media (max-width:960px) and (min-width:500px){.pg .hero .cimg{aspect-ratio:21/9!important}}
 .pg [hidden]{display:none!important}
 
 body{background:#000}

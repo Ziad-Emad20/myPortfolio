@@ -2025,3 +2025,8 @@ body.rtl .svc-learn__cta .fa-arrow-right { transform: scaleX(-1); }
     .svc-learn__cta { align-self: stretch; justify-content: center; }
 }
 @media (min-width: 641px) { .svc-row-hint { display: none; } }
+/* fewer badges above titles */
+.svc-hero .svc-badge, .svc-head .svc-eyebrow { display: none; }
+/* hero headline: two lines at most */
+.svc-hero__title { font-size: clamp(2rem, 3.6vw, 3.4rem); }
+@media (max-width: 640px) { .svc-hero__title { font-size: clamp(1.35rem, 6.6vw, 1.85rem) !important; } }
