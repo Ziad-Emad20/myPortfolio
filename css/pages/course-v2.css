@@ -931,6 +931,7 @@
 @media (max-width:960px){.pg .final .h2{font-size:clamp(21px,6.2vw,30px)!important}}
 .pg .inst--offer{display:flex;justify-content:space-between;width:100%;margin:12px 0 4px;box-sizing:border-box}
 @media (max-width:960px){.pg .inst--offer{font-size:12px}}
+.pg .price s,.pg .aionly__price s{color:rgba(224,232,255,.62)!important}
 .pg [hidden]{display:none!important}
 
 body{background:#000}

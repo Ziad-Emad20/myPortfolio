@@ -328,11 +328,18 @@
   document.addEventListener("languagechange", (e) => render(e.detail === "en" ? "en" : "ar"));
 
   // /pages/course#students (from the home page)
-  if (location.hash === "#students") {
-    const top = () => { const s = $all(".cp-mode:not([hidden]) .studsec")[0]; return s ? s.getBoundingClientRect().top + scrollY - 86 : null; };
-    const go = () => { const y = top(); if (y == null) return; scrollTo({ top: y, behavior: "smooth" }); setTimeout(() => { const y2 = top(); if (y2 != null && Math.abs(y2 - scrollY) > 4) scrollTo({ top: y2 }); }, 1100); };
-    setTimeout(go, document.documentElement.classList.contains("ze-loading") ? 1700 : 400);
+  // deep links from the menu: #students, #curriculum, #pricing, #faq
+  const HASH = { students: ".studsec", curriculum: () => `[data-cur="${state.mode}"]`, pricing: ".offer, .aio", faq: ".faq" };
+  function goHash(smooth) {
+    const k = location.hash.slice(1); if (!HASH[k]) return;
+    const sel = typeof HASH[k] === "function" ? HASH[k]() : HASH[k];
+    const top = () => { const s = (modeEl(state.mode) || host).querySelector(sel) || host.querySelector(sel); return s ? s.getBoundingClientRect().top + scrollY - 92 : null; };
+    const y = top(); if (y == null) return;
+    scrollTo({ top: y, behavior: smooth ? "smooth" : "auto" });
+    setTimeout(() => { const y2 = top(); if (y2 != null && Math.abs(y2 - scrollY) > 4) scrollTo({ top: y2 }); }, 1100);
   }
+  if (location.hash) setTimeout(() => goHash(true), document.documentElement.classList.contains("ze-loading") ? 1700 : 400);
+  window.addEventListener("hashchange", () => goHash(true));
   state.lang = "ar";
   if (lang() === "en") render("en"); else { wireLinks(); lecInit(); enableDrag(); syncDots(); setMode(state.mode); heroGo(); countUp(); }
 })();

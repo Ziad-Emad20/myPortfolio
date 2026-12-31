@@ -421,7 +421,7 @@ function initHomeSlider(rail) {
   const nav = document.createElement("div");
   nav.className = "hm-slider-nav";
   nav.innerHTML = `
-    <div class="hm-dots" role="tablist"></div>
+    <div class="hm-dots"></div>
     <div class="hm-slider-arrows">
       <button class="hm-slider-btn" type="button" data-dir="-1" aria-label="Previous"><i class="hm-chev hm-chev--back ic-arrow" aria-hidden="true"></i></button>
       <button class="hm-slider-btn" type="button" data-dir="1" aria-label="Next"><i class="hm-chev ic-arrow" aria-hidden="true"></i></button>

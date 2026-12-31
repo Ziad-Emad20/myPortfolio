@@ -1808,22 +1808,32 @@ a.hm-platform:hover {
 .hm-dots {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 0;
 }
 
 .hm-pager-dot {
-    width: 8px;
-    height: 8px;
+    position: relative;
+    width: 18px;
+    height: 24px;
     padding: 0;
     border: 0;
-    border-radius: 999px;
     cursor: pointer;
-    background: rgba(224, 232, 255, 0.22);
-    transition: width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.35s ease;
+    background: none;
+    transition: width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.hm-pager-dot.is-active {
-    width: 26px;
+.hm-pager-dot::before {
+    content: "";
+    position: absolute;
+    inset: 8px 5px;
+    border-radius: 999px;
+    background: rgba(224, 232, 255, 0.22);
+    transition: background 0.35s ease;
+}
+
+.hm-pager-dot.is-active { width: 36px; }
+
+.hm-pager-dot.is-active::before {
     background: linear-gradient(90deg, #005fff, #4d8dff);
 }
 

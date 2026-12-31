@@ -24,6 +24,51 @@ const shopifyProjects = [
     focus: { shots: ["/assets/projects/nsg-pdp.webp", "/assets/projects/nsg-cart.webp"], labelKey: "work.tabFocus", captionsKey: "work.nsgFocus" },
   },
   {
+    name: "Legends",
+    logo: "/assets/legends.jpg",
+    typeKey: "work.legends",
+    desktop: "/assets/projects/legends-desktop.webp",
+    mobile: "/assets/projects/legends-mobile.webp",
+    rating: 5,
+    quoteKey: "testimonials.legends",
+  },
+  {
+    name: "BNA · bananaa.joo",
+    logo: "/assets/bananaa.jpg",
+    typeKey: "work.bananaa",
+    desktop: "/assets/projects/bananaa-desktop.webp",
+    mobile: "/assets/projects/bananaa-mobile.webp",
+    rating: 5,
+    quoteKey: "testimonials.bananaa",
+  },
+  {
+    name: "Namarq",
+    logo: "/assets/namarq.jpg",
+    typeKey: "work.namarq",
+    desktop: "/assets/projects/namarq-desktop.webp",
+    mobile: "/assets/projects/namarq-mobile.webp",
+    rating: 5,
+    quoteKey: "testimonials.namarq",
+  },
+  {
+    name: "Essence",
+    logo: "/assets/essence.jpg",
+    typeKey: "work.essence",
+    desktop: "/assets/projects/essence-desktop.webp",
+    mobile: "/assets/projects/essence-mobile.webp",
+    rating: 5,
+    quoteKey: "testimonials.essence",
+  },
+  {
+    name: "Fur N Fit",
+    logo: "/assets/furnfit.jpg",
+    typeKey: "work.furnfit",
+    desktop: "/assets/projects/furnfit-desktop.webp",
+    mobile: "/assets/projects/furnfit-mobile.webp",
+    rating: 5,
+    quoteKey: "testimonials.furnfit",
+  },
+  {
     name: "Ottomani",
     logo: "/assets/ottomani.jpg",
     typeKey: "work.ottomani",
@@ -99,51 +144,6 @@ const shopifyProjects = [
     rating: 5,
     quoteKey: "testimonials.lail",
   },
-  {
-    name: "Legends",
-    logo: "/assets/legends.jpg",
-    typeKey: "work.legends",
-    desktop: "/assets/projects/legends-desktop.webp",
-    mobile: "/assets/projects/legends-mobile.webp",
-    rating: 5,
-    doneKey: "work.legendsDone",
-  },
-  {
-    name: "BNA · bananaa.joo",
-    logo: "/assets/bananaa.jpg",
-    typeKey: "work.bananaa",
-    desktop: "/assets/projects/bananaa-desktop.webp",
-    mobile: "/assets/projects/bananaa-mobile.webp",
-    rating: 5,
-    doneKey: "work.bananaaDone",
-  },
-  {
-    name: "Namarq",
-    logo: "/assets/namarq.jpg",
-    typeKey: "work.namarq",
-    desktop: "/assets/projects/namarq-desktop.webp",
-    mobile: "/assets/projects/namarq-mobile.webp",
-    rating: 5,
-    doneKey: "work.namarqDone",
-  },
-  {
-    name: "Essence",
-    logo: "/assets/essence.jpg",
-    typeKey: "work.essence",
-    desktop: "/assets/projects/essence-desktop.webp",
-    mobile: "/assets/projects/essence-mobile.webp",
-    rating: 5,
-    doneKey: "work.essenceDone",
-  },
-  {
-    name: "Fur N Fit",
-    logo: "/assets/furnfit.jpg",
-    typeKey: "work.furnfit",
-    desktop: "/assets/projects/furnfit-desktop.webp",
-    mobile: "/assets/projects/furnfit-mobile.webp",
-    rating: 5,
-    doneKey: "work.furnfitDone",
-  },
 
 ];
 
@@ -164,14 +164,14 @@ function getShopifyMockupTemplate(p) {
     <div class="svc-mockup" aria-hidden="true">
       <div class="svc-laptop">
         <div class="svc-laptop__screen">
-          <div class="svc-screen" style="background-image:url('${p.desktop}')">
+          <div class="svc-screen" data-bg="${p.desktop}">
             ${p.floatIcon ? `<img class="svc-screen__float" src="${p.floatIcon}" alt="" loading="lazy">` : ""}
           </div>
         </div>
         <div class="svc-laptop__base"></div>
       </div>
       <div class="svc-phone">
-        <div class="svc-screen svc-screen--mobile" style="background-image:url('${p.mobile}')">
+        <div class="svc-screen svc-screen--mobile" data-bg="${p.mobile}">
           ${p.mobileBar ? `<img class="svc-screen__bar" src="${p.mobileBar}" alt="" loading="lazy">` : ""}
           ${p.floatIcon ? `<img class="svc-screen__float" src="${p.floatIcon}" alt="" loading="lazy">` : ""}
         </div>
@@ -797,6 +797,23 @@ function initHeroRotator(hero, featured) {
   if (!document.documentElement.classList.contains("svc-anim-pending")) root._rotator.reveal();
 }
 
+// Card screenshots are large: load each one only when its card nears the screen
+function lazyShopifyBackgrounds(scope) {
+  const els = scope.querySelectorAll("[data-bg]");
+  const set = (el) => {
+    el.style.backgroundImage = `url('${el.dataset.bg}')`;
+    el.removeAttribute("data-bg");
+  };
+  if (!("IntersectionObserver" in window)) return els.forEach(set);
+  const io = new IntersectionObserver(
+    (entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { set(e.target); io.unobserve(e.target); }
+    }),
+    { rootMargin: "300px 600px" }
+  );
+  els.forEach((el) => io.observe(el));
+}
+
 function renderShopifyProjects() {
   // Hero mockup
   const hero = document.getElementById("shopify-hero-mockup");
@@ -811,6 +828,7 @@ function renderShopifyProjects() {
   if (!container) return;
 
   container.innerHTML = shopifyProjects.map(getShopifyProjectTemplate).join("");
+  lazyShopifyBackgrounds(container);
   container.querySelectorAll(".svc-mockup").forEach((m) => (m.dataset.needsFocus = "true"));
   container.querySelectorAll(".svc-project").forEach((card) => {
     bindProjectCard(card);
