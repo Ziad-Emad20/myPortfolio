@@ -1,4 +1,8 @@
+// A page can keep its own language (the course page is always Arabic unless
+// the visitor switches it there): it sets window.__PAGE_LANG_KEY in <head>.
 function getCurrentLanguage() {
+  const k = window.__PAGE_LANG_KEY;
+  if (k) return localStorage.getItem(k) === "en" ? "en" : "ar";
   return localStorage.getItem("lang") || "en";
 }
 
@@ -36,7 +40,7 @@ function applyLanguage(lang) {
 }
 
 function setLanguage(lang) {
-  localStorage.setItem("lang", lang);
+  localStorage.setItem(window.__PAGE_LANG_KEY || "lang", lang);
 
   applyLanguage(lang);
 }

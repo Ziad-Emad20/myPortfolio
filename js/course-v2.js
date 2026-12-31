@@ -30,7 +30,7 @@
   const state = { lang: null, mode: new URLSearchParams(location.search).get("course") === "ai" ? "ai" : "bundle" };
 
   const wa = (t) => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
-  const lang = () => (localStorage.getItem("lang") === "en" ? "en" : "ar");
+  const lang = () => (localStorage.getItem(window.__PAGE_LANG_KEY || "lang") === "en" ? "en" : "ar");
   const $all = (sel, el = host) => Array.from(el.querySelectorAll(sel));
 
   function modeEl(m) { return host.querySelector(`.cp-mode[data-mode="${m}"]`); }

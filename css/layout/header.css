@@ -429,3 +429,58 @@ body.rtl .mobile-menu { direction: rtl; }
 @media (max-width: 1100px) and (min-width: 901px) { .mega { grid-template-columns: 1fr 1fr; } .mg-feat { display: none; } }
 @media (max-width: 900px) { .mega-wrap { display: none; } .nav-drop::after { display: none; } }
 @media (prefers-reduced-motion: reduce) { .mega, .mega.is-on .mg-col > *, .mega.is-on .mg-feat { transition: none; animation: none; } }
+
+/* =========================================================
+   Site motion — one language on every page
+   ease: cubic-bezier(.2,.8,.2,1) · fade-up 26px · stagger .08s
+   Hero: copy fades up in order, visuals rise (transform only,
+   so the main image still paints at once). Driven by reveal.js
+   (adds html.mo-go after the loader leaves).
+   ========================================================= */
+:root { --mo-ease: cubic-bezier(.2, .8, .2, 1); }
+@keyframes moUp { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes moRise { from { transform: translateY(22px); } to { transform: none; } }
+@keyframes moZoom { from { transform: scale(.95) translateY(14px); } to { transform: none; } }
+@keyframes moHold { from { opacity: 0; } to { opacity: 1; } }
+@keyframes moFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes moShine { 0% { transform: translateX(-120%) skewX(-20deg); } 55%, 100% { transform: translateX(260%) skewX(-20deg); } }
+
+@media (prefers-reduced-motion: no-preference) {
+    /* faded hero parts wait for the entrance (CSS failsafe shows them after 3s anyway) */
+    html:not(.mo-go) :is(.hm-hero__copy > :not(.hm-hero__title):not(.hm-hero__photo-mobile), .hm-stats,
+        .svc-hero__content > :not(.svc-hero__title), .svc-stats,
+        .contact-header > *, .bl-hero__copy > :not(h1), .bl-tabs, .bl-phead > :not(h1):not(.bl-cover)) {
+        animation: moHold 0s 3s both;
+    }
+    html.mo-go .mo-h { animation: moUp .75s var(--mo-ease) var(--mo-d, 0s) both; }
+    html.mo-go .mo-h--rise { animation-name: moRise; }
+    html.mo-go .mo-h--zoom { animation: moZoom .9s var(--mo-ease) var(--mo-d, .08s) both; }
+
+    /* living details */
+    .mo-float { animation: moFloat 6s ease-in-out infinite; }
+    :is(.hm-btn--primary, .svc-btn--primary, .send-btn, .bl-cta .bl-btn, .mega .mg-go) { position: relative; overflow: hidden; isolation: isolate; }
+    :is(.hm-btn--primary, .svc-btn--primary, .send-btn)::after {
+        content: ""; position: absolute; inset: -2px auto -2px 0; width: 38%; pointer-events: none; z-index: 1;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .28), transparent);
+        transform: translateX(-120%) skewX(-20deg); animation: moShine 4.8s ease-in-out infinite;
+    }
+    :is(.hm-btn, .svc-btn, .send-btn) { transition: transform .25s var(--mo-ease), box-shadow .25s, filter .25s, background .25s, border-color .25s; }
+    :is(.hm-btn, .svc-btn, .send-btn):hover { transform: translateY(-2px); }
+    :is(.hm-btn--primary, .svc-btn--primary, .send-btn):hover { box-shadow: 0 16px 40px rgba(0, 68, 255, .45); }
+    @media (hover: hover) {
+        :is(.hm-offer, .hm-tile, .hm-course, .svc-feature, .svc-step, .svc-package, .svc-learn, .bl-card, .bl-duo__c) {
+            transition: transform .35s var(--mo-ease), border-color .3s, box-shadow .35s;
+        }
+        :is(.hm-offer, .hm-tile, .hm-course, .svc-feature, .svc-step, .svc-package, .svc-learn, .bl-card, .bl-duo__c):hover {
+            transform: translateY(-4px);
+            box-shadow: 0 24px 50px rgba(0, 0, 0, .45), 0 0 0 1px rgba(124, 151, 255, .25);
+        }
+    }
+}
+
+/* course menu: a little more room so course names stay on one line */
+.mega[data-mega="course"] { grid-template-columns: 1fr 1.18fr .95fr; }
+.mega .mg-tx b { white-space: nowrap; }
+.mega .mg-price { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.15; }
+.mega .mg-price small { margin: 0; }
+@media (max-width: 1100px) and (min-width: 901px) { .mega[data-mega="course"] { grid-template-columns: 1fr 1fr; } }

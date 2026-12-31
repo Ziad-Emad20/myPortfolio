@@ -145,7 +145,7 @@ function safeGetCurrentLanguage() {
   if (typeof getCurrentLanguage === "function") {
     return getCurrentLanguage();
   }
-  return localStorage.getItem("lang") || "en";
+  return localStorage.getItem(window.__PAGE_LANG_KEY || "lang") || (window.__PAGE_LANG_KEY ? "ar" : "en");
 }
 
 function safeSetLanguage(lang) {

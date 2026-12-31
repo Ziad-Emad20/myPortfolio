@@ -530,7 +530,7 @@ function focusActiveSlide(swiper) {
   swiper.slides.forEach((slide, i) => setCardFocus(slide, i === swiper.activeIndex));
 }
 
-// Called by service-animations.js when a block has finished animating in
+// Called by reveal.js (site motion) when a block has finished animating in
 window.svcRevealMockups = function (scope) {
   if (!scope) return;
   const rotator = scope.matches && scope.matches(".svc-rotator") ? scope : scope.querySelector && scope.querySelector(".svc-rotator");
@@ -546,7 +546,7 @@ function observeShopifyMockups(root) {
   const mockups = root.querySelectorAll(".svc-mockup");
 
   // If the page isn't running entrance animations, mockups count as revealed right away
-  const waitForReveal = document.documentElement.classList.contains("svc-anim-pending");
+  const waitForReveal = document.documentElement.classList.contains("mo-motion");
   mockups.forEach((m) => {
     m.dataset.revealed = waitForReveal ? "false" : "true";
   });
@@ -794,7 +794,7 @@ function initHeroRotator(hero, featured) {
   document.addEventListener("visibilitychange", () => (document.hidden ? pause() : resume()));
 
   // Without the entrance animation guard, start right away
-  if (!document.documentElement.classList.contains("svc-anim-pending")) root._rotator.reveal();
+  if (!document.documentElement.classList.contains("mo-motion")) root._rotator.reveal();
 }
 
 // Card screenshots are large: load each one only when its card nears the screen
