@@ -145,7 +145,7 @@ WHO_AR = [
 ]
 WHO_EN = [
     ("all", "All", "for anyone working online", "From my work on 45+ stores with 75+ clients in 13+ countries: for store owners on any platform, freelancers in any field, and anyone who wants to use AI at work."),
-    ("owners", "For store owners", "for store owners", "Running a brand on Shopify, WooCommerce or any other platform? How to grow your sales, fix your product page and cart, and choose who builds your store."),
+    ("owners", "For store owners", "for store owners", "Running a brand on Shopify, Salla, Zid or any other platform? How to grow your sales, fix your product page and cart, and choose who builds your store."),
     ("learn", "Learn Shopify", "for future store builders", "Want to learn store building and work with it? Where to start, what to learn in order, and how to land your first client."),
     ("freelance", "Freelancing", "for freelancers", "For freelancers in any field: design, development, video, writing or stores. Your first client, pricing, and handling difficult clients."),
     ("ai", "AI", "for working with AI", "For store owners, freelancers and everyone else: which AI tool to use for what, ready-made prompts, and building a store with AI the right way."),
@@ -268,7 +268,7 @@ def card_en(p, big=False):
 
 def build_index_en():
     title = "Ziad Emad's Blog | Practical Tips for Online Stores, Freelancing and AI"
-    desc = "Practical articles for store owners on Shopify, WooCommerce or any platform, freelancers in any field, and anyone who wants to use AI at work."
+    desc = "Practical articles for store owners on Shopify, Salla, Zid or any platform, freelancers in any field, and anyone who wants to use AI at work."
     url = SITE + "/en/blog"
     ld = [{"@context": "https://schema.org", "@type": "Blog", "name": "Ziad Emad's Blog", "url": url, "inLanguage": "en", "author": AUTHOR,
            "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": f"{url}/{p['slug']}", "datePublished": p["date"]} for p in POSTS_EN]},

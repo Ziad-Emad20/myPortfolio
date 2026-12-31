@@ -6,13 +6,13 @@ POSTS_EN = [
 {
 "slug": "shopify-store-not-selling",
 "title": "Online Store Getting Traffic but No Sales? 10 Reasons and How to Fix Them",
-"desc": "If your store on Shopify, WooCommerce or any other platform gets visitors but few orders, the problem is usually small things on the product page, in the cart and around trust. Here are 10 common causes and how to fix each one.",
-"kw": "online store not selling, ecommerce conversion rate, increase online sales, Shopify store not selling, WooCommerce conversion, CRO",
+"desc": "If your store on Shopify, Salla, Zid or any other platform gets visitors but few orders, the problem is usually small things on the product page, in the cart and around trust. Here are 10 common causes and how to fix each one.",
+"kw": "online store not selling, ecommerce conversion rate, increase online sales, Shopify store not selling, Salla store, Zid store, CRO",
 "read": 7,
 "body": """
 <p>The message I get most from brand owners: <b>"The ads are running and people are visiting, but orders are low."</b> Most of the time the problem isn't the product or the ad. It's the store itself. The visitor lands, hesitates, and leaves.</p>
 <p>The stores I work on usually reach a conversion rate of 3 to 4%, and that gap comes from details you can fix today. These are the 10 reasons I see most often:</p>
-<div class="bx-tip"><b>Any platform:</b> These fixes work whether your store runs on Shopify, WooCommerce, Wix, BigCommerce or anything else. The names differ from platform to platform, but the idea is the same.</div>
+<div class="bx-tip"><b>Any platform:</b> These fixes work whether your store runs on Shopify, Salla, Zid or any other platform. The names differ from platform to platform, but the idea is the same.</div>
 
 <h2 id="speed">1. The store is slow on mobile</h2>
 <p>Most of your customers shop on their phone, and if the page takes too long they're gone before they see the product. Compress images before you upload them, remove apps you don't use (each one adds code to the page), and cut down on big homepage sliders.</p>
@@ -108,7 +108,7 @@ POSTS_EN = [
 {
 "slug": "increase-average-order-value",
 "title": "How to Increase Average Order Value in Your Store (7 Methods That Work)",
-"desc": "Instead of spending more on ads to find new customers, get every customer to spend a little more. Seven practical ways to raise average order value on Shopify, WooCommerce or any other platform.",
+"desc": "Instead of spending more on ads to find new customers, get every customer to spend a little more. Seven practical ways to raise average order value on Shopify, Salla, Zid or any other platform.",
 "kw": "average order value, increase AOV, upsell, cross-sell, Shopify AOV, increase ecommerce sales",
 "read": 5,
 "body": """
