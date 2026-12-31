@@ -7,6 +7,7 @@ const navLinks = [
   { id: "work", labelKey: "nav.work", fallback: "Work", href: "/#work" },
   { id: "content", labelKey: "nav.content", fallback: "Content", href: "/#content" },
   { page: "course", labelKey: "nav.course", fallback: "Course", href: "/pages/course" },
+  { page: "blog", labelKey: "nav.blog", fallback: "Blog", href: "/blog" },
   { id: "reviews", labelKey: "nav.reviews", fallback: "Reviews", href: "/#reviews" },
   { page: "contact", labelKey: "nav.contact", fallback: "Contact", href: "/pages/contact" },
 ];
@@ -21,6 +22,7 @@ function currentPageKey() {
   if (path.endsWith("/pages/course")) return "course";
   if (path.endsWith("/pages/contact")) return "contact";
   if (path.endsWith("/pages/shopify")) return "shopify";
+  if (/\/blog(\/|$)/.test(path)) return "blog";
   return "";
 }
 

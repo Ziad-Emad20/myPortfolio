@@ -1959,3 +1959,69 @@ body.rtl .svc-project__quote p::before {
         height: 1.45rem;
     }
 }
+
+/* =========================
+   v3: learn-it-yourself card + compact mobile layouts
+   ========================= */
+.svc-learn {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: 34px;
+    padding: 22px;
+    color: #fff;
+    text-decoration: none;
+    overflow: hidden;
+    background:
+        radial-gradient(110% 120% at 0% 50%, rgba(0, 81, 255, 0.22), transparent 60%),
+        linear-gradient(180deg, rgba(6, 10, 30, 0.95), rgba(2, 4, 18, 0.98));
+    transition: transform .35s ease, border-color .35s ease;
+}
+.svc-learn:hover { transform: translateY(-4px); border-color: rgba(120, 150, 255, 0.3); }
+.svc-learn__img { position: relative; display: block; aspect-ratio: 16 / 10; border-radius: 20px; overflow: hidden; border: 1px solid rgba(124, 151, 255, .16); }
+.svc-learn__img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s ease; }
+.svc-learn:hover .svc-learn__img img { transform: scale(1.04); }
+.svc-learn__copy { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; min-width: 0; }
+.svc-learn__tag { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 13px; border-radius: 999px; font-size: .8rem; font-weight: 600; color: #89b7ff; background: rgba(0, 81, 255, .12); border: 1px solid rgba(115, 161, 255, .22); }
+.svc-learn strong { font-size: 1.85rem; line-height: 1.2; font-weight: 700; }
+.svc-learn__text { font-size: .98rem; line-height: 1.6; color: rgba(224, 232, 255, .7); }
+.svc-learn__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.svc-learn__chips span { height: 30px; display: inline-flex; align-items: center; padding: 0 12px; border-radius: 999px; font-size: .8rem; color: #b8f5cc; background: rgba(74, 222, 128, .07); border: 1px solid rgba(74, 222, 128, .22); }
+.svc-learn__cta { margin-top: 6px; gap: 10px; }
+body.rtl .svc-learn__cta .fa-arrow-right { transform: scaleX(-1); }
+
+@media (max-width: 1024px) {
+    .svc-learn { grid-template-columns: 1fr; gap: 20px; }
+}
+
+@media (max-width: 640px) {
+    /* features: icon beside the text, half the height */
+    .svc-grid { grid-template-columns: 1fr; gap: 10px; }
+    .svc-feature { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; align-items: start; padding: 15px 16px; }
+    .svc-feature .svc-icon { grid-row: 1 / 3; width: 44px; height: 44px; margin: 0; border-radius: 13px; font-size: 1.05rem; }
+    .svc-feature h3 { margin: 2px 0 4px; font-size: 1rem; }
+    .svc-feature p { font-size: .84rem; line-height: 1.5; }
+
+    /* steps and packages: swipe rows that peek */
+    .svc-steps, .svc-packages {
+        display: flex; gap: 12px; max-width: none; margin: 0 -16px; padding: 4px 16px 16px;
+        overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; scrollbar-width: none;
+        -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+    }
+    .svc-steps::-webkit-scrollbar, .svc-packages::-webkit-scrollbar { display: none; }
+    .svc-steps > .svc-step { flex: 0 0 72%; scroll-snap-align: start; padding: 18px 16px; }
+    .svc-step__num { margin-bottom: 10px; font-size: 2.1rem; }
+    .svc-packages > .svc-package { flex: 0 0 84%; scroll-snap-align: start; }
+    .svc-row-hint { display: flex; justify-content: center; gap: 6px; margin-top: 2px; }
+    .svc-row-hint i { width: 6px; height: 6px; border-radius: 999px; background: rgba(137, 183, 255, .3); transition: width .3s, background .3s; }
+    .svc-row-hint i.on { width: 18px; background: #3d7bff; }
+
+    .svc-learn { padding: 14px; gap: 16px; border-radius: var(--card-radius-md); }
+    .svc-learn__img { border-radius: 16px; }
+    .svc-learn__copy { gap: 10px; }
+    .svc-learn strong { font-size: 1.35rem; }
+    .svc-learn__text { font-size: .88rem; }
+    .svc-learn__chips span { height: 27px; font-size: .74rem; padding: 0 10px; }
+    .svc-learn__cta { align-self: stretch; justify-content: center; }
+}
+@media (min-width: 641px) { .svc-row-hint { display: none; } }

@@ -6,13 +6,17 @@
       wait: "أهلاً زياد، عايز أنضم لويت ليست كورس بناء متاجر Shopify (الباقة الكاملة).",
       ai: "أهلاً زياد، عايز أنضم لويت ليست كورس Build Your Store with AI.",
       q: "أهلاً زياد، عندي سؤال عن الكورس.",
-      stickyB: { t: "كورس بناء متاجر Shopify", s: "الباقة الكاملة · الكورس + AI + 3 ثيمات", p: "3,499", o: "6,999", cur: "ج.م", l: "الإطلاق 20 أبريل – 30 مايو", cta: "احجز مكانك", sub: "الباقة الكاملة" },
+      inst: "أهلاً زياد، حابب أشترك في الكورس بس عايز أقسّط المبلغ على أكتر من دفعة. ينفع؟",
+      alt: { t: "مش قادر تدفع مرة واحدة؟", s: "قسّط المبلغ على أكتر من دفعة · كلمنا ونظبطها معاك", cta: "قسّطها معانا" },
+      stickyB: { t: "كورس بناء متاجر Shopify", s: "الباقة الكاملة · الكورس والـ AI و3 ثيمات", p: "3,499", o: "6,999", cur: "ج.م", l: "الإطلاق 20 أبريل – 30 مايو", cta: "احجز مكانك", sub: "الباقة الكاملة" },
       stickyA: { t: "ابني ستورك بالـ AI", s: "كورس الـ AI · ستور كامل على ثيم مجاني", p: "1,499", o: "2,499", cur: "ج.م", l: "ترقية للباقة بالفرق بس", cta: "احجز كورس الـ AI", sub: "كورس الـ AI" },
     },
     en: {
       wait: "Hi Ziad, I'd like to join the waitlist for the Shopify Store Building course (full bundle).",
       ai: "Hi Ziad, I'd like to join the waitlist for the Build Your Store with AI course.",
       q: "Hi Ziad, I have a question about the course.",
+      inst: "Hi Ziad, I'd like to join the course but pay in installments. Is that possible?",
+      alt: { t: "Can’t pay all at once?", s: "Split it into installments · message us and we’ll sort it out", cta: "Pay in installments" },
       stickyB: { t: "Shopify Store Building course", s: "Full bundle · Course + AI + 3 themes", p: "3,499", o: "6,999", cur: "EGP", l: "Launch 20 April – 30 May", cta: "Join the waitlist", sub: "Full bundle" },
       stickyA: { t: "Build your store with AI", s: "AI course · a full store on a free theme", p: "1,499", o: "2,499", cur: "EGP", l: "Upgrade later, pay the difference", cta: "Join for the AI course", sub: "AI course" },
     },
@@ -55,6 +59,7 @@
         if (a.classList.contains("btn--g") && a.closest(".ctas") && a.closest(".hero")) { a.href = "#cp-cur"; a.dataset.go = "cur"; return; }
         if (a.classList.contains("btn--p")) { a.href = wa(m === "ai" ? T.ai : T.wait); a.target = "_blank"; a.rel = "noopener"; }
       });
+      root.querySelectorAll("a.inst").forEach((a) => { a.href = wa(T.inst); a.target = "_blank"; a.rel = "noopener"; });
       root.querySelectorAll("a.stud--you").forEach((a) => { a.href = "#cp-final"; a.removeAttribute("target"); a.dataset.go = "final"; });
     });
     // instagram links in student heads and popups
@@ -254,8 +259,31 @@
       <span class="cps__tx"><b>${S.t}</b><small>${S.s}</small></span>
       <span class="cps__pr"><b>${S.p}<small>${S.cur}</small></b><s>${S.o}</s><span class="cps__m">${S.sub}</span></span>
       <span class="cps__ln"><i class="fa-regular ${state.mode === "ai" ? "fa-circle-up" : "fa-calendar"}"></i> ${S.l}</span>
-      <a class="cps__cta" href="${wa(state.mode === "ai" ? T.ai : T.wait)}" target="_blank" rel="noopener">${S.cta} ${ARROW}</a></div>`;
+      <a class="cps__cta" href="${wa(state.mode === "ai" ? T.ai : T.wait)}" target="_blank" rel="noopener">${S.cta} ${ARROW}</a></div>
+      <div class="cps__bar cps__bar--alt" aria-hidden="true"><span class="cps__ic"><i class="fa-regular fa-calendar-check"></i></span>
+      <span class="cps__tx"><b>${T.alt.t}</b><small>${T.alt.s}</small></span>
+      <a class="cps__cta" href="${wa(T.inst)}" target="_blank" rel="noopener" tabindex="-1"><i class="fa-brands fa-whatsapp"></i> ${T.alt.cta}</a></div>`;
+    sticky.classList.add("cps--duo");
+    startFlip();
     updateSticky();
+  }
+  // rotate the sticky bar between the price and the installments nudge
+  let flipT, flipHover = false;
+  function startFlip() {
+    if (flipT || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const tick = (alt) => {
+      flipT = setTimeout(() => {
+        if (!sticky || flipHover || document.hidden || !sticky.classList.contains("show")) return tick(alt);
+        sticky.classList.toggle("alt", !alt);
+        const [m, a] = sticky.querySelectorAll(".cps__bar");
+        if (m && a) { m.setAttribute("aria-hidden", String(!alt)); a.setAttribute("aria-hidden", String(alt));
+          m.querySelector(".cps__cta").tabIndex = alt ? 0 : -1; a.querySelector(".cps__cta").tabIndex = alt ? -1 : 0; }
+        tick(!alt);
+      }, alt ? 4500 : 7000);
+    };
+    sticky.addEventListener("mouseenter", () => { flipHover = true; });
+    sticky.addEventListener("mouseleave", () => { flipHover = false; });
+    tick(false);
   }
   function updateSticky() {
     if (!sticky) return;
@@ -297,6 +325,12 @@
   hook(); document.addEventListener("DOMContentLoaded", hook);
   document.addEventListener("languagechange", (e) => render(e.detail === "en" ? "en" : "ar"));
 
+  // /pages/course#students (from the home page)
+  if (location.hash === "#students") {
+    const top = () => { const s = $all(".cp-mode:not([hidden]) .studsec")[0]; return s ? s.getBoundingClientRect().top + scrollY - 86 : null; };
+    const go = () => { const y = top(); if (y == null) return; scrollTo({ top: y, behavior: "smooth" }); setTimeout(() => { const y2 = top(); if (y2 != null && Math.abs(y2 - scrollY) > 4) scrollTo({ top: y2 }); }, 1100); };
+    setTimeout(go, document.documentElement.classList.contains("ze-loading") ? 1700 : 400);
+  }
   state.lang = "ar";
   if (lang() === "en") render("en"); else { wireLinks(); lecInit(); enableDrag(); syncDots(); setMode(state.mode); heroGo(); countUp(); }
 })();

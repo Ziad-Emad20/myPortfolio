@@ -12,7 +12,7 @@
       ctaSecondary: "See my work",
       stat1: "Stores launched",
       stat2: "Countries",
-      stat3: "Multilingual stores",
+      stat3: "Avg. conversion rate",
     },
     features: {
       eyebrow: "What you get",
@@ -66,6 +66,7 @@
         c5: "Shipping & returns details",
       },
     },
+    learn: { tag: "ZE Academy", title: "Rather build stores like these yourself?", text: "A recorded Shopify course in Arabic: you build 3 real stores, from zero to your first client.", c1: "No experience needed", c2: "3 real stores", c3: "+ AI course", cta: "See the course" },
     process: {
       eyebrow: "How it works",
       title: "From idea to launch in 4 steps",
@@ -169,7 +170,7 @@
       ctaSecondary: "شوف أعمالي",
       stat1: "متجر اتسلّم",
       stat2: "دولة",
-      stat3: "متاجر بأكتر من لغة",
+      stat3: "معدل التحويل",
     },
     features: {
       eyebrow: "هتاخد إيه",
@@ -223,6 +224,7 @@
         c5: "تفاصيل الشحن والاستبدال",
       },
     },
+    learn: { tag: "ZE Academy", title: "عايز تبني متاجر زي دي بنفسك؟", text: "كورس Shopify مسجّل بالعربي: هتبني 3 متاجر حقيقية من الصفر لحد أول عميل.", c1: "من غير خبرة", c2: "3 متاجر حقيقية", c3: "ومعاه كورس الـ AI", cta: "شوف الكورس" },
     process: {
       eyebrow: "إزاي بنشتغل",
       title: "من الفكرة للإطلاق في 4 خطوات",

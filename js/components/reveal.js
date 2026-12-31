@@ -5,7 +5,7 @@
   if (!("IntersectionObserver" in window)) return;
   const BLOCKS = [".cp .sec > .head", ".cp .sec > .card", ".cp .sec > .offer", ".cp .sec > .velis", ".cp .final", ".cp .studhead",
     ".contact-header", ".contact-card", "#footer-container .footer-inner", "[data-reveal]"].join(",");
-  const ROWS = [".cp .out", ".cp .stages", ".cp .studs", ".cp .proj", ".cp .revs", ".cp .faq", ".cp .fors", ".cp .istats", ".cp .lecs", ".cp .velis__facts"].join(",");
+  const ROWS = [".cp .out", ".cp .stages", ".cp .studs", ".cp .proj", ".cp .revs", ".cp .faq", ".cp .fors", ".cp .istats", ".cp .lecs", ".cp .velis__facts", ".bl-grid", ".bl-duo"].join(",");
   const style = document.createElement("style");
   style.textContent = `.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--rvd,0s)}
   .rv.rv--in{opacity:1;transform:none}

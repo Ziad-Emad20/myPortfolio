@@ -3,6 +3,7 @@ const translations = {
     "nav": {
       "services": "Services",
       "shopifyWork": "Shopify Work",
+      "blog": "Blog",
       "courses": "Courses",
       "contact": "Contact",
       "freeConsultation": "Free Consultation",
@@ -142,6 +143,7 @@ const translations = {
     "nav": {
       "services": "الخدمات",
       "shopifyWork": "أعمال شوبيفاي",
+      "blog": "المدونة",
       "courses": "الكورسات",
       "contact": "تواصل",
       "freeConsultation": "استشارة مجانية",
