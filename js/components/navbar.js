@@ -54,7 +54,7 @@ const MEGA_TXT = {
     course: {
       feat: { pill: "الإطلاق 20 أبريل – 30 مايو", t: "كورس بناء متاجر Shopify", s: "3 متاجر حقيقية من الصفر لحد أول عميل، ومعاه كورس الـ AI و3 ثيمات.", go: "شوف الكورس كامل" },
       h1: "اختار الكورس", h2: "قبل ما تحجز",
-      rows1: [["cap", "الباقة الكاملة", "الكورس والـ AI و3 ثيمات", "/pages/course#pricing", "", "3,499"], ["wand", "ابني ستورك بالـ AI", "ستور حقيقي كامل بالـ AI", "/pages/course?course=ai", "", "1,499"], ["cal", "تقسيط الباقة الكاملة", "ادفع على أكتر من دفعة · كلمنا", "wa", "g"]],
+      rows1: [["cap", "الباقة الكاملة", "الكورس والـ AI و3 ثيمات", "/pages/course", "", "3,499"], ["wand", "ابني ستورك بالـ AI", "ستور حقيقي كامل بالـ AI", "/pages/course?course=ai", "", "1,499"], ["cal", "تقسيط الباقة الكاملة", "ادفع على أكتر من دفعة · كلمنا", "wa", "g"]],
       rows2: [["trophy", "أفضل طلاب 2026", "ومتاجرهم اللي بنوها", "/pages/course#students", "y"], ["list", "المنهج", "19 محاضرة على 4 مراحل", "/pages/course#curriculum"], ["help", "أسئلة شائعة", "مسجّل؟ محتاج لابتوب قوي؟ الضمان؟", "/pages/course#faq"]],
       wa: "أهلاً زياد، حابب أشترك في الكورس بس عايز أقسّط المبلغ على أكتر من دفعة. ينفع؟",
       cur: "ج",
@@ -73,7 +73,7 @@ const MEGA_TXT = {
     course: {
       feat: { pill: "Launch 20 April – 30 May", t: "Shopify Store Building course", s: "3 real stores from zero to your first client, plus the AI course and 3 themes.", go: "See the full course" },
       h1: "Pick a course", h2: "Before you book",
-      rows1: [["cap", "Full bundle", "Course, AI and 3 themes", "/pages/course#pricing", "", "3,499"], ["wand", "Build your store with AI", "A full real store with AI", "/pages/course?course=ai", "", "1,499"], ["cal", "Pay the bundle in installments", "Split it into payments · message us", "wa", "g"]],
+      rows1: [["cap", "Full bundle", "Course, AI and 3 themes", "/pages/course", "", "3,499"], ["wand", "Build your store with AI", "A full real store with AI", "/pages/course?course=ai", "", "1,499"], ["cal", "Pay the bundle in installments", "Split it into payments · message us", "wa", "g"]],
       rows2: [["trophy", "Top students 2026", "And the stores they built", "/pages/course#students", "y"], ["list", "Curriculum", "19 lectures in 4 stages", "/pages/course#curriculum"], ["help", "FAQ", "Recorded? Need a strong laptop? Guarantee?", "/pages/course#faq"]],
       wa: "Hi Ziad, I'd like to join the course but pay in installments. Is that possible?",
       cur: "EGP",
@@ -224,7 +224,7 @@ function getNavbarTemplate() {
   const menuLinks = navLinks
     .map((link) => {
       const active = link.page && link.page === pageKey;
-      if (link.menu) return megaMobile(link.menu, lang, t(link.labelKey, link.fallback), link.menu === "work" ? pageKey !== "course" : pageKey === "course");
+      if (link.menu) return megaMobile(link.menu, lang, t(link.labelKey, link.fallback), link.menu === "work" ? pageKey === "shopify" : pageKey === "course");
       const key = link.page || link.id;
       const m = MT[key];
       return `<a href="${navHref(link, onHome)}" class="mobile-menu-link${active ? " is-active" : ""}"${active ? ' aria-current="page"' : ""}>${m ? `<span class="mg-ic">${ICONS[m[0]]}</span><span class="mg-tx"><b>${t(link.labelKey, link.fallback)}</b><small>${m[1]}</small></span>` : t(link.labelKey, link.fallback)}</a>`;
@@ -394,6 +394,13 @@ function bindMega(root, header) {
     const acc = h.closest(".mm-acc"), open = !acc.classList.contains("is-open");
     root.querySelectorAll(".mm-acc").forEach((x) => { x.classList.remove("is-open"); x.querySelector(".mm-acc__h").setAttribute("aria-expanded", "false"); });
     acc.classList.toggle("is-open", open); h.setAttribute("aria-expanded", String(open));
+    // keep the opened section in view inside the menu
+    if (open) requestAnimationFrame(() => {
+      const menu = acc.closest(".mobile-menu");
+      if (!menu) return;
+      const top = acc.getBoundingClientRect().top - menu.getBoundingClientRect().top + menu.scrollTop - 8;
+      menu.scrollTo({ top, behavior: "smooth" });
+    });
   }));
 }
 
