@@ -18,7 +18,7 @@
       inst: "Hi Ziad, I'd like to join the course but pay in installments. Is that possible?",
       alt: { t: "Can’t pay all at once?", s: "Split it into installments · message us and we’ll sort it out", cta: "Pay in installments" },
       stickyB: { t: "Shopify Store Building course", s: "Full bundle · Course + AI + 3 themes", p: "3,499", o: "6,999", cur: "EGP", l: "Launch 20 April – 30 May", cta: "Join the waitlist", sub: "Full bundle" },
-      stickyA: { t: "Build your store with AI", s: "AI course · a full store on a free theme", p: "1,499", o: "2,499", cur: "EGP", l: "Upgrade later, pay the difference", cta: "Join for the AI course", sub: "AI course" },
+      stickyA: { t: "Build your store with AI", s: "AI course · a full store on a free theme", p: "1,499", o: "2,499", cur: "EGP", l: "Upgrade later, pay the difference", cta: "Join the waitlist", sub: "AI course" },
     },
   };
   const IG = ["youssef_ehab207", "tarekdemerdash.ecom", "div.riadramadan"];

@@ -1051,4 +1051,29 @@ body{background:#000}
   .cps[dir=rtl] .cps__pr{align-items:flex-start}
   .cps__pr b{font-size:20px;line-height:1.1}.cps__pr span{font-size:11px;color:rgba(224,232,255,.55)}
   .cps__cta{height:44px;padding:0 16px;font-size:14px}
+  /* price block: label on top, price and old price on one line */
+  .cps__bar{background:rgba(6,10,30,.97)}
+  .cps__pr{display:grid;grid-template-columns:auto auto 1fr;column-gap:7px;row-gap:1px;align-items:baseline}
+  .cps__pr .cps__m{grid-row:1;grid-column:1 / -1;font-size:11px;font-weight:600;color:#89b7ff;line-height:1.2}
+  .cps__pr b{grid-row:2;grid-column:1}
+  .cps__pr s{grid-row:2;grid-column:2;font-size:12px}
+}
+/* sticky bar never wider than the screen */
+.cps--duo{grid-template-columns:minmax(0,1fr)}
+.cps__bar{min-width:0}
+@media (max-width:600px){
+  .cps__pr{min-width:0}
+  .cps__cta{flex-shrink:0;white-space:nowrap}
+}
+@media (max-width:380px){
+  .cps__ic{display:none}
+  .cps__cta{padding:0 12px;font-size:13px}
+  .cps__pr b{font-size:18px}
+}
+/* stage store card on mobile: the "see the store" pill sits under the text, never over it */
+@media (max-width:960px){
+  .pg .stshop{display:grid!important;grid-template-columns:70px 1fr;column-gap:10px;row-gap:6px;align-items:start}
+  .pg .stshop>img,.pg .stshop>.stshop__ic{grid-row:1 / span 2}
+  .pg .stshop>span:not(.stshop__by):not(.stshop__ic){grid-column:2;min-width:0}
+  .pg .stshop--btn .stshop__by,.pg .stshop--ai .stshop__by{position:static!important;grid-column:2;justify-self:start;display:inline-flex;font-size:10.5px;padding:4px 9px}
 }
