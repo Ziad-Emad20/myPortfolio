@@ -109,8 +109,14 @@ function megaPanel(key, lang) {
 function megaMobile(key, lang, label, open) {
   const T = MEGA_TXT[lang] || MEGA_TXT.en, M = T[key];
   const featHref = key === "work" ? "/pages/shopify#work" : "/pages/course";
-  return `<div class="mm-acc${open ? " is-open" : ""}">
-    <button class="mm-acc__h" type="button" aria-expanded="${open}">${label}${CHEV}</button>
+  const sub = { ar: { work: "المتاجر اللي عملتها والخدمات", course: "كورس Shopify · كورس الـ AI · التقسيط" },
+                en: { work: "Stores I've built and services", course: "Shopify course · AI course · installments" } }[lang === "ar" ? "ar" : "en"][key];
+  return `<div class="mm-acc mm-acc--${key}${open ? " is-open" : ""}">
+    <button class="mm-acc__h" type="button" aria-expanded="${open}">
+      <span class="mm-acc__ic">${ICONS[key === "work" ? "store" : "cap"]}</span>
+      <span class="mm-acc__tx"><b>${label}</b><small>${sub}</small></span>
+      <span class="mm-acc__chev">${CHEV}</span>
+    </button>
     <div class="mm-acc__b">
       <a class="mm-feat" href="${featHref}"><b>${M.feat.t}</b><span>${M.feat.go} ${GO}</span></a>
       ${M.rows1.concat(M.rows2).map((r) => megaRow(r, M.wa, M.cur)).join("")}
