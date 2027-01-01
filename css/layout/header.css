@@ -504,3 +504,14 @@ body.rtl .mobile-menu { direction: rtl; }
 .mm-acc.is-open .mm-acc__chev .nav-chev { transform: rotate(180deg); }
 .mm-acc.is-open .mm-acc__b { padding: 0 4px 8px; }
 .mm-acc .mm-feat { margin-top: 0; }
+
+/* mobile menu: "explore more" grid under the two main sections */
+.mm-more { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(124, 151, 255, .14); }
+.mm-more__h { display: block; padding: 0 6px 8px; font-size: 12px; font-weight: 600; letter-spacing: .3px; color: rgba(224, 232, 255, .5); }
+.mm-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mobile-menu .mobile-menu-link.mm-tile { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 8px; min-height: 0; height: auto; padding: 12px; border-radius: 16px; background: rgba(255, 255, 255, .035); border: 1px solid rgba(124, 151, 255, .14); transition: background .2s, border-color .2s; }
+.mobile-menu .mobile-menu-link.mm-tile:active, .mobile-menu .mobile-menu-link.mm-tile.is-active { background: rgba(0, 81, 255, .12); border-color: rgba(115, 161, 255, .35); }
+.mm-tile .mg-ic { width: 34px; height: 34px; border-radius: 10px; }
+.mm-tile .mg-tx b { font-size: 14.5px; }
+.mm-tile .mg-tx small { font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.mm-tile .mg-tx { width: 100%; }

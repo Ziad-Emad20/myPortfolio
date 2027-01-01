@@ -59,7 +59,7 @@ const MEGA_TXT = {
       wa: "أهلاً زياد، حابب أشترك في الكورس بس عايز أقسّط المبلغ على أكتر من دفعة. ينفع؟",
       cur: "ج",
     },
-    more: { blog: ["pen", "11 مقالة لأصحاب المتاجر والفريلانسرز والـ AI"], content: ["play", "يوتيوب وتيك توك · 80K+ متابع"], reviews: ["star", "آراء العملاء والطلاب"], contact: ["mail", "واتساب أو رسالة · استشارة مجانية"] },
+    more: { blog: ["pen", "11 مقالة عملية"], content: ["play", "يوتيوب وتيك توك · 80K+"], reviews: ["star", "آراء العملاء والطلاب"], contact: ["mail", "استشارة مجانية"] },
     latest: "أحدث المتاجر",
   },
   en: {
@@ -78,7 +78,7 @@ const MEGA_TXT = {
       wa: "Hi Ziad, I'd like to join the course but pay in installments. Is that possible?",
       cur: "EGP",
     },
-    more: { blog: ["pen", "10 posts for store owners, freelancers and AI"], content: ["play", "YouTube & TikTok · 80K+ followers"], reviews: ["star", "Client and student reviews"], contact: ["mail", "WhatsApp or a message · free consultation"] },
+    more: { blog: ["pen", "10 practical posts"], content: ["play", "YouTube & TikTok · 80K+"], reviews: ["star", "Clients and students"], contact: ["mail", "Free consultation"] },
     latest: "Latest stores",
   },
 };
@@ -227,15 +227,18 @@ function getNavbarTemplate() {
   const megas = `<div class="mega-wrap">${megaPanel("work", lang)}${megaPanel("course", lang)}</div>`;
 
   const MT = (MEGA_TXT[lang] || MEGA_TXT.en).more;
-  const menuLinks = navLinks
+  // mobile: the two main sections first (Work, Course), then the rest as a tidy 2x2 grid
+  const accs = navLinks.filter((l) => l.menu)
+    .map((link) => megaMobile(link.menu, lang, t(link.labelKey, link.fallback), link.menu === "work" ? pageKey === "shopify" : pageKey === "course"))
+    .join("");
+  const tiles = navLinks.filter((l) => !l.menu)
     .map((link) => {
       const active = link.page && link.page === pageKey;
-      if (link.menu) return megaMobile(link.menu, lang, t(link.labelKey, link.fallback), link.menu === "work" ? pageKey === "shopify" : pageKey === "course");
-      const key = link.page || link.id;
-      const m = MT[key];
-      return `<a href="${navHref(link, onHome)}" class="mobile-menu-link${active ? " is-active" : ""}"${active ? ' aria-current="page"' : ""}>${m ? `<span class="mg-ic">${ICONS[m[0]]}</span><span class="mg-tx"><b>${t(link.labelKey, link.fallback)}</b><small>${m[1]}</small></span>` : t(link.labelKey, link.fallback)}</a>`;
+      const m = MT[link.page || link.id];
+      return `<a href="${navHref(link, onHome)}" class="mobile-menu-link mm-tile${active ? " is-active" : ""}"${active ? ' aria-current="page"' : ""}>${m ? `<span class="mg-ic">${ICONS[m[0]]}</span>` : ""}<span class="mg-tx"><b>${t(link.labelKey, link.fallback)}</b>${m ? `<small>${m[1]}</small>` : ""}</span></a>`;
     })
     .join("");
+  const menuLinks = `${accs}<div class="mm-more"><span class="mm-more__h">${lang === "ar" ? "اكتشف كمان" : "Explore more"}</span><div class="mm-tiles">${tiles}</div></div>`;
 
 
   return `
